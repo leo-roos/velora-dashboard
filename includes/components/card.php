@@ -27,21 +27,29 @@
             <?php if(isset($inputs)): ?>
             <form>
                 <div class="inputs">
-                    <?php
-                    foreach ($inputs as $key => $value): ?>
-                    <?php $inputId = htmlspecialchars("$id-input"); ?>
-                    <div class="input">
-                        <input
-                            placeholder="<?= htmlspecialchars($value["default"]) ?>"
-                            type="<?= htmlspecialchars($value["type"]) ?>"
-                            name="<?= $inputId ?>"
-                            id="<?= $inputId ?>"
-                            min="<?= htmlspecialchars($value["min"]) ?>"
-                            <?php if (isset($value["data-account"])): ?>
-                                data-account="<?= htmlspecialchars($value["data-account"]) ?>"
+                    <?php foreach ($inputs as $key => $value): ?>
+                        <?php $inputId = htmlspecialchars("$id-input"); ?>
+                        <div class="input">
+                            <?php if($value["type"] != "select"): ?>
+                                <input
+                                    placeholder="<?= htmlspecialchars($value["default"]) ?>"
+                                    type="<?= htmlspecialchars($value["type"]) ?>"
+                                    name="<?= $inputId ?>"
+                                    id="<?= $inputId ?>"
+                                    min="<?= htmlspecialchars($value["min"]) ?>"
+                                    <?php if (isset($value["data-account"])): ?>
+                                        data-account="<?= htmlspecialchars($value["data-account"]) ?>"
+                                    <?php endif; ?>
+                                >
+                            <?php else: ?>
+                                <select>
+                                    <option value="">--Please choose an option--</option>
+                                    <?php foreach ($value["options"] as $key2 => $value2): ?>
+                                        <option value="<?= htmlspecialchars($key2) ?>" <?= $value2["default"] == 1 ? "selected" : "" ?>><?= htmlspecialchars($value2["label"]) ?></option>
+                                    <?php endforeach; ?>
+                                </select>
                             <?php endif; ?>
-                        >
-                    </div>
+                        </div>
                     <?php endforeach; ?>
                 </div>
                 <div class="save">

@@ -27,6 +27,7 @@ $page;
 
 $serverData = file_get_contents("http://localhost:5173/velora-dashboard/api/server/");
 $serverData = json_decode($serverData);
+sort($serverData->jobs);
 
 foreach ($serverData->players as $key => $value) {
     if ($value->id == $playerValue) {
@@ -168,7 +169,7 @@ addDataUpdater(function() {
                     </button>
                 </div>
 
-                <div class="title"></div>
+                <!-- <div class="title"></div> -->
 
                 <div class="page-container">
                     <div class="info">
@@ -183,6 +184,7 @@ addDataUpdater(function() {
                     </div>
 
                     <div class="page" id="overview">
+                        <div class="title">Status</div>
                         <div class="row column-1">
                             <?php renderCard([
                                 "id" => "health-status",
@@ -225,6 +227,8 @@ addDataUpdater(function() {
                                 })
                             </script>
                         </div>
+
+                        <div class="title">Player Accounts</div>
                         <div class="row column-3">
                             <?php renderCard([
                                 "id" => "account-cash",
@@ -295,7 +299,7 @@ addDataUpdater(function() {
                                         } else if (input.id == "account-black_money-input") {
                                             value = playerData.accounts.black_money.value;
                                         }
-                                        if (input.value != playerData.accounts.money.value) {
+                                        if (input.value != value) {
                                             if (!changeDetected) {
                                                 changeDetected = true;
                                                 input.classList.add("changes")
@@ -351,53 +355,156 @@ addDataUpdater(function() {
                                     })   
                                 }
                             </script>
-                            <!-- <div class="stat">
-                                <div class="top">
-                                    <i class="fa-light fa-wallet"></i>
-                                    <div class="title">Cash</div>
-                                </div>
-                                <div class="value">$12,500</div>
-                            </div> -->
-                            <!-- <div class="stat">
-                                <div class="top">
-                                    <i class="fa-light fa-bank"></i>
-                                    <div class="title">Bank</div>
-                                </div>
-                                <div class="value">$12,500</div>
-                            </div>
-                            <div class="stat">
-                                <div class="top">
-                                    <i class="fa-light fa-money-bill-wheat"></i>
-                                    <div class="title">Dirty Money</div>
-                                </div>
-                                <div class="value">$12,500</div>
-                            </div> -->
                         </div>
-                        <!-- <div class="row column-2">
-                            <div class="stat">
-                                <div class="top">
-                                    <i class="fa-light fa-briefcase"></i>
-                                    <div class="title">Job</div>
-                                </div>
-                                <div class="value">Police (police) - Rookie (6)</div>
-                            </div>
-                            <div class="stat">
-                                <div class="top">
-                                    <i class="fa-light fa-masks-theater"></i>
-                                    <div class="title">Gang</div>
-                                </div>
-                                <div class="value">Bloods (bloods) - Recruit (1)</div>
-                            </div>
+
+                        <div class="title">Job</div>
+                        <div class="row column-2">
+                            <?php
+                            
+                            $jobOptions = [];
+                            $jobGradeOptions = [];
+
+                            foreach ($serverData->jobs as $key => $value) {
+                                $jobOptions[$value->name] = [
+                                    "label" => "$value->label ($value->name)",
+                                    "default" => $playerData->job->name == $value->name ? true : false,
+                                ];
+                                if ($playerData->job->name == $value->name) {
+                                    foreach ($value->grades as $key2 => $value2) {
+                                        $jobGradeOptions[$value2->name] = [
+                                            "label" => "$value2->label ($value2->grade)",
+                                            "default" => $playerData->job->grade == $value2->grade ? true : false,
+                                        ];
+                                    }
+                                }
+                            }
+
+                            renderCard([
+                                "id" => "job",
+                                "title" => "Job",
+                                "icon" => "fa-light fa-briefcase",
+                                "inputs" => [
+                                    [
+                                        "title" => "",
+                                        "type" => "select",
+                                        "min" => 0,
+                                        "default" => $playerData->job->name,
+                                        "options" => $jobOptions
+                                    ]
+                                ],
+                            ]);
+
+                            renderCard([
+                                "id" => "job-grade",
+                                "title" => "Job Grade",
+                                "icon" => "fa-light fa-graduation-cap",
+                                "inputs" => [
+                                    [
+                                        "title" => "",
+                                        "type" => "select",
+                                        "min" => 0,
+                                        "default" => $playerData->job->grade,
+                                        "options" => $jobGradeOptions
+                                    ]
+                                ],
+                            ]); ?>
+
+                            <script>
+                                let inputsJob = [
+                                    document.querySelector(".stat#job"),
+                                    document.querySelector(".stat#job-grade"),
+                                ];
+                                for (let index = 0; index < inputsJob.length; index++) {
+                                    const inputEl = inputsJob[index];
+                                    let changeDetected = false;
+                                    const formEl = inputEl.querySelector(".value form");
+                                    const inputsEl = formEl.querySelectorAll(".inputs .input select");
+                                    const saveEl = formEl.querySelector(".save button");
+                                    function checkChange(input) {
+                                        if (input.value == "") {
+                                            changeDetected = false;
+                                            input.classList.remove("changes")
+                                            saveEl.classList.remove("changes")
+                                            return
+                                        }
+                                        let job;
+                                        let jobGrade;
+                                        console.log(inputEl)
+                                        if (inputEl.id == "job") {
+                                            job = playerData.job.name;
+                                            console.log(input.value)
+                                            console.log(job)
+                                            if (input.value != job) {
+                                                if (!changeDetected) {
+                                                    changeDetected = true;
+                                                    input.classList.add("changes")
+                                                    saveEl.classList.add("changes")
+                                                }
+                                            } else {
+                                                changeDetected = false;
+                                                input.classList.remove("changes")
+                                                saveEl.classList.remove("changes")
+                                            }
+                                        } else if (inputEl.id == "job-grade") {
+                                            jobGrade = playerData.job.gradeName;
+                                            if (input.value != jobGrade) {
+                                                if (!changeDetected) {
+                                                    changeDetected = true;
+                                                    input.classList.add("changes")
+                                                    saveEl.classList.add("changes")
+                                                }
+                                            } else {
+                                                changeDetected = false;
+                                                input.classList.remove("changes")
+                                                saveEl.classList.remove("changes")
+                                            }
+                                        }
+                                    }
+                                    inputsEl.forEach(input => {
+                                        input.addEventListener("change", function(event) {
+                                            checkChange(input);
+                                        })
+                                    });
+                                    // formEl.addEventListener("submit", async function(event) {
+                                    //     event.preventDefault();
+                                    //     if (!changeDetected) return;
+                                    //     console.log(inputsEl[0].getAttribute("data-account"))
+                                    //     const url = new URL("http://localhost:5173/velora-dashboard/api/server/action/");
+                                    //     const response = await fetch(url, {
+                                    //         method: "POST",
+                                    //         headers: {
+                                    //             "Content-Type": "application/json",
+                                    //         },
+                                    //         body: JSON.stringify({
+                                    //             action: "modify-account",
+                                    //             playerId: playerData.id,
+                                    //             type: inputsEl[0].getAttribute("data-account"),
+                                    //             value: inputsEl[0].value,
+                                    //         }),
+                                    //     });
+                                    //     const text = await response.text();
+                                    //     console.log("Response body:", text);
+                                    //     setServerData();
+                                    //     formEl.reset();
+                                    // })
+
+                                    addDataUpdater(function() {
+                                        inputsEl.forEach(input => {
+                                            // if (input.id == "account-cash-input") {
+                                            //     input.placeholder = playerData.accounts.money.value
+                                            // }
+                                            // if (input.id == "account-bank-input") {
+                                            //     input.placeholder = playerData.accounts.bank.value
+                                            // }
+                                            // if (input.id == "account-black_money-input") {
+                                            //     input.placeholder = playerData.accounts.black_money.value
+                                            // }
+                                            checkChange(input);
+                                        });
+                                    })   
+                                }
+                            </script>
                         </div>
-                        <div class="row column-1">
-                            <div class="stat">
-                                <div class="top">
-                                    <i class="fa-light fa-address-card"></i>
-                                    <div class="title">Character Name</div>
-                                </div>
-                                <div class="value">Leo Andersson</div>
-                            </div>
-                        </div> -->
                     </div>
                     <div class="page" id="inventory"></div>
                     <div class="page" id="vehicles"></div>
@@ -423,7 +530,7 @@ filters.forEach(filter => {
         activeFilter = filter.id;
         filter.classList.add("active");
         document.querySelector(`.page#${activeFilter}`).classList.add("active");
-        pageTitle.textContent = filter.textContent;
+        //pageTitle.textContent = filter.textContent;
     })
 });
 pages.forEach(page => {
@@ -431,7 +538,7 @@ pages.forEach(page => {
         page.classList.add("active")
     }
 });
-pageTitle.textContent = document.querySelector(`.filters .filter#${activeFilter}`).textContent;
+//pageTitle.textContent = document.querySelector(`.filters .filter#${activeFilter}`).textContent;
 </script>
 
 <script src="<?php echo BASE_URL . '/assets/script/main.js?v=' . filemtime($_SERVER['DOCUMENT_ROOT'] . parse_url(BASE_URL, PHP_URL_PATH) . '/assets/script/main.js'); ?>"></script>

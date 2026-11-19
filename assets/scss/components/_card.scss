@@ -54,7 +54,7 @@
 
                 .input {
                     width: 100%;
-                    input {
+                    select, input {
                         width: 100%;
                         background: transparent;
                         border: 1px solid var(--border-color);
@@ -68,6 +68,18 @@
                             background-color: var(--background-color);
                         }
 
+                        transition: cubic-bezier(0.175, 0.885, 0.32, 1.275) .25s;
+                    }
+                    select {
+                        &:hover,
+                        &:focus-visible {
+                            background-color: transparent;
+                        }
+                        &.changes {
+                            border-color: var(--border-color-2);
+                        }
+                    }
+                    input {
                         &.changes {
                             border-color: var(--border-color-2);
                             background-color: var(--border-color);
@@ -78,8 +90,6 @@
                                 background-color: var(--background-color);
                             }
                         }
-
-                        transition: cubic-bezier(0.175, 0.885, 0.32, 1.275) .25s;
 
                         /* Chrome, Safari, Edge, Opera */
                         &::-webkit-outer-spin-button,
