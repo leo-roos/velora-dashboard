@@ -121,3 +121,31 @@
         }
     }
 }
+
+.dashboard .content.player, .page-container .page#inventory {
+    form#inventory-form {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+
+        .item {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            gap: 5px;
+
+            label {
+                // display: block;
+                min-width: 100px;
+            }
+
+            input {
+                // display: inline-block;
+            }
+
+            .actions {
+                // margin-left: auto;
+            }
+        }
+    }
+}

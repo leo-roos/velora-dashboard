@@ -13,7 +13,7 @@ async function setServerData() {
         func();
     });
 
-    console.log(data);
+    // console.log(data);
 }
 
 document.addEventListener("DOMContentLoaded", async function() {

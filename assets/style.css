@@ -4,6 +4,72 @@
   --background-color: #ffffff15;
 }
 
+select, input {
+  background: transparent;
+  border: 1px solid var(--border-color);
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: #fff;
+}
+select:hover, select:focus-visible, input:hover, input:focus-visible {
+  outline: none;
+  background-color: var(--background-color);
+}
+select, input {
+  transition: cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
+}
+
+select:hover, select:focus-visible {
+  background-color: transparent;
+}
+select.changes {
+  border-color: var(--border-color-2);
+}
+
+input.changes {
+  border-color: var(--border-color-2);
+  background-color: var(--border-color);
+}
+input.changes:hover, input.changes:focus-visible {
+  outline: none;
+  background-color: var(--background-color);
+}
+input {
+  /* Chrome, Safari, Edge, Opera */
+}
+input::-webkit-outer-spin-button, input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input {
+  /* Firefox */
+}
+input[type=number] {
+  -moz-appearance: textfield;
+}
+
+button {
+  cursor: not-allowed;
+  background: transparent;
+  border: 1px solid var(--border-color);
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: rgba(255, 255, 255, 0.5764705882);
+}
+button.changes {
+  cursor: pointer;
+  color: #fff;
+  border-color: var(--border-color-2);
+  background-color: var(--border-color);
+}
+button.changes:hover, button.changes:focus-visible {
+  outline: none;
+  background-color: var(--background-color);
+}
+button {
+  transition: cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
+}
+
 * {
   box-sizing: border-box;
   font-family: Poppins;
@@ -251,7 +317,7 @@ body {
   gap: 10px;
 }
 
-.search {
+.content.players .search, .content.player .players .search {
   background: transparent;
   color: #fff;
   padding: 10px 15px;
@@ -259,13 +325,13 @@ body {
   border: 1px solid var(--border-color);
   border-radius: 5px;
 }
-.search:focus {
+.content.players .search:focus, .content.player .players .search:focus {
   border-color: rgba(255, 255, 255, 0.5843137255);
 }
-.search {
+.content.players .search, .content.player .players .search {
   transition: border-color cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
 }
-.search:focus-visible {
+.content.players .search:focus-visible, .content.player .players .search:focus-visible {
   outline: none;
 }
 
@@ -426,6 +492,20 @@ body {
   width: calc(100% / 6);
 }
 
+.dashboard .content.player form#inventory-form, .page-container .page#inventory form#inventory-form {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.dashboard .content.player form#inventory-form .item, .page-container .page#inventory form#inventory-form .item {
+  display: flex;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.dashboard .content.player form#inventory-form .item label, .page-container .page#inventory form#inventory-form .item label {
+  min-width: 100px;
+}
 .dashboard {
   display: flex;
   flex-direction: column;
@@ -555,45 +635,6 @@ body {
 }
 .stat .value form .inputs .input select, .stat .value form .inputs .input input {
   width: 100%;
-  background: transparent;
-  border: 1px solid var(--border-color);
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: #fff;
-}
-.stat .value form .inputs .input select:hover, .stat .value form .inputs .input select:focus-visible, .stat .value form .inputs .input input:hover, .stat .value form .inputs .input input:focus-visible {
-  outline: none;
-  background-color: var(--background-color);
-}
-.stat .value form .inputs .input select, .stat .value form .inputs .input input {
-  transition: cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
-}
-.stat .value form .inputs .input select:hover, .stat .value form .inputs .input select:focus-visible {
-  background-color: transparent;
-}
-.stat .value form .inputs .input select.changes {
-  border-color: var(--border-color-2);
-}
-.stat .value form .inputs .input input.changes {
-  border-color: var(--border-color-2);
-  background-color: var(--border-color);
-}
-.stat .value form .inputs .input input.changes:hover, .stat .value form .inputs .input input.changes:focus-visible {
-  outline: none;
-  background-color: var(--background-color);
-}
-.stat .value form .inputs .input input {
-  /* Chrome, Safari, Edge, Opera */
-}
-.stat .value form .inputs .input input::-webkit-outer-spin-button, .stat .value form .inputs .input input::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
-}
-.stat .value form .inputs .input input {
-  /* Firefox */
-}
-.stat .value form .inputs .input input[type=number] {
-  -moz-appearance: textfield;
 }
 .stat .value form .save {
   margin-left: auto;

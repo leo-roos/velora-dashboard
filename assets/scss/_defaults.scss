@@ -1,0 +1,72 @@
+select, input {
+    background: transparent;
+    border: 1px solid var(--border-color);
+    padding: 5px 10px;
+    border-radius: 5px;
+    color: #fff;
+
+    &:hover,
+    &:focus-visible {
+        outline: none;
+        background-color: var(--background-color);
+    }
+
+    transition: cubic-bezier(0.175, 0.885, 0.32, 1.275) .25s;
+}
+select {
+    &:hover,
+    &:focus-visible {
+        background-color: transparent;
+    }
+    &.changes {
+        border-color: var(--border-color-2);
+    }
+}
+input {
+    &.changes {
+        border-color: var(--border-color-2);
+        background-color: var(--border-color);
+
+        &:hover,
+        &:focus-visible {
+            outline: none;
+            background-color: var(--background-color);
+        }
+    }
+
+    /* Chrome, Safari, Edge, Opera */
+    &::-webkit-outer-spin-button,
+    &::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+    }
+
+    /* Firefox */
+    &[type=number] {
+    -moz-appearance: textfield;
+    }
+}
+
+button {
+    cursor: not-allowed;
+    background: transparent;
+    border: 1px solid var(--border-color);
+    padding: 5px 10px;
+    border-radius: 5px;
+    color: #ffffff93;
+
+    &.changes {
+        cursor: pointer;
+        color: #fff;
+        border-color: var(--border-color-2);
+        background-color: var(--border-color);
+
+        &:hover,
+        &:focus-visible {
+            outline: none;
+            background-color: var(--background-color);
+        }
+    }
+
+    transition: cubic-bezier(0.175, 0.885, 0.32, 1.275) .25s;
+}

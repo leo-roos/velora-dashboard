@@ -429,11 +429,11 @@ addDataUpdater(function() {
                                         }
                                         let job;
                                         let jobGrade;
-                                        console.log(inputEl)
+                                        // console.log(inputEl)
                                         if (inputEl.id == "job") {
                                             job = playerData.job.name;
-                                            console.log(input.value)
-                                            console.log(job)
+                                            // console.log(input.value)
+                                            // console.log(job)
                                             if (input.value != job) {
                                                 if (!changeDetected) {
                                                     changeDetected = true;
@@ -506,7 +506,156 @@ addDataUpdater(function() {
                             </script>
                         </div>
                     </div>
-                    <div class="page" id="inventory"></div>
+                    <div class="page" id="inventory">
+                        <!-- <div class="title">Inventory</div> -->
+                        <div class="search">
+                            <input type="text" placeholder="Search...">
+                        </div>
+                        <form id="inventory-form">
+                            <?php 
+                            $inventory = (array) $playerData->inventory;
+                            ksort($inventory);
+                            ?>
+                            <?php foreach ($inventory as $item => $amount): ?>
+                                <div class="item">
+                                    <label for="inventory-item-<?= $item ?>"><?= $item ?></label>
+                                    <input type="number" value="<?= $amount ?>" name="inventory-item-<?= $item ?>" id="inventory-item-<?= $item ?>">
+
+                                    <div class="actions">
+                                        <button type="submit">Save Changes</button>
+                                    </div>
+                                </div>
+                            <?php endforeach; ?>
+                        </form>
+                        <script>
+                            let inventoryForm = document.querySelector("form#inventory-form");
+                            while (inventoryForm.firstChild) {
+                                inventoryForm.removeChild(inventoryForm.firstChild);
+                            }
+                            for (const item in playerData.inventory) {
+                                if (!Object.hasOwn(playerData.inventory, item)) continue;
+                                
+                                const value = playerData.inventory[item];
+                                
+                                const innerHTML = `
+                                <div class="item">
+                                    <label for="inventory-item-${item}">${item}</label>
+                                    <input type="number" value="${value}" name="inventory-item-${item}" id="inventory-item-${item}">
+
+                                    <div class="actions">
+                                        <button type="submit">Save Changes</button>
+                                    </div>
+                                </div>
+                                `;
+                                inventoryForm.innerHTML += innerHTML;
+                            }
+
+                            [...inventoryForm.children]
+                                .sort((a, b) => a.textContent.localeCompare(b.textContent))
+                                .forEach(node => inventoryForm.appendChild(node));
+
+                            function setEvents() {
+                                const inputs = inventoryForm.querySelectorAll(".item input");
+                                console.log(inputs)
+                                for (let index = 0; index < inputs.length; index++) {
+                                    const input = inputs[index];
+                                    console.log(input);
+
+                                    input.addEventListener("change", function(event) {
+                                        console.log(input.value)
+                                    })
+                                }
+                            }
+
+                            setEvents();
+                            addDataUpdater(function() {
+                                // setEvents();
+                            })
+                        </script>
+                        <!-- <script>
+                            let inputs = [
+                                document.querySelector(".stat#account-cash"),
+                                document.querySelector(".stat#account-bank"),
+                                document.querySelector(".stat#account-black_money"),
+                            ];
+                            for (let index = 0; index < inputs.length; index++) {
+                                const inputEl = inputs[index];
+                                let changeDetected = false;
+                                const formEl = inputEl.querySelector(".value form");
+                                const inputsEl = formEl.querySelectorAll(".inputs .input input");
+                                const saveEl = formEl.querySelector(".save button");
+                                function checkChange(input) {
+                                    if (input.value == "") {
+                                        changeDetected = false;
+                                        input.classList.remove("changes")
+                                        saveEl.classList.remove("changes")
+                                        return
+                                    }
+                                    let value;
+                                    if (input.id == "account-cash-input") {
+                                        value = playerData.accounts.money.value;
+                                    } else if (input.id == "account-bank-input") {
+                                        value = playerData.accounts.bank.value;
+                                    } else if (input.id == "account-black_money-input") {
+                                        value = playerData.accounts.black_money.value;
+                                    }
+                                    if (input.value != value) {
+                                        if (!changeDetected) {
+                                            changeDetected = true;
+                                            input.classList.add("changes")
+                                            saveEl.classList.add("changes")
+                                        }
+                                    } else {
+                                        changeDetected = false;
+                                        input.classList.remove("changes")
+                                        saveEl.classList.remove("changes")
+                                    }
+                                }
+                                inputsEl.forEach(input => {
+                                    input.addEventListener("input", function(event) {
+                                        checkChange(input);
+                                    })
+                                });
+                                formEl.addEventListener("submit", async function(event) {
+                                    event.preventDefault();
+                                    if (!changeDetected) return;
+                                    console.log(inputsEl[0].getAttribute("data-account"))
+                                    const url = new URL("http://localhost:5173/velora-dashboard/api/server/action/");
+                                    const response = await fetch(url, {
+                                        method: "POST",
+                                        headers: {
+                                            "Content-Type": "application/json",
+                                        },
+                                        body: JSON.stringify({
+                                            action: "modify-account",
+                                            playerId: playerData.id,
+                                            type: inputsEl[0].getAttribute("data-account"),
+                                            value: inputsEl[0].value,
+                                        }),
+                                    });
+                                    const text = await response.text();
+                                    console.log("Response body:", text);
+                                    setServerData();
+                                    formEl.reset();
+                                })
+
+                                addDataUpdater(function() {
+                                    inputsEl.forEach(input => {
+                                        if (input.id == "account-cash-input") {
+                                            input.placeholder = playerData.accounts.money.value
+                                        }
+                                        if (input.id == "account-bank-input") {
+                                            input.placeholder = playerData.accounts.bank.value
+                                        }
+                                        if (input.id == "account-black_money-input") {
+                                            input.placeholder = playerData.accounts.black_money.value
+                                        }
+                                        checkChange(input);
+                                    });
+                                })   
+                            }
+                        </script> -->
+                    </div>
                     <div class="page" id="vehicles"></div>
                     <div class="page" id="identifiers"></div>
                 </div>
@@ -516,7 +665,8 @@ addDataUpdater(function() {
 </div>
 
 <script>
-let activeFilter = "overview";
+// let activeFilter = "overview";
+let activeFilter = "inventory";
 const pageTitle = document.querySelector(".content.player .title");
 const filters = document.querySelectorAll(".content.player .filters .filter");
 const pages = document.querySelectorAll(".content.player .page");
