@@ -371,7 +371,7 @@ addDataUpdater(function() {
                                 ];
                                 if ($playerData->job->name == $value->name) {
                                     foreach ($value->grades as $key2 => $value2) {
-                                        $jobGradeOptions[$value2->name] = [
+                                        $jobGradeOptions[$value2->grade] = [
                                             "label" => "$value2->label ($value2->grade)",
                                             "default" => $playerData->job->grade == $value2->grade ? true : false,
                                         ];
@@ -429,11 +429,8 @@ addDataUpdater(function() {
                                         }
                                         let job;
                                         let jobGrade;
-                                        // console.log(inputEl)
                                         if (inputEl.id == "job") {
                                             job = playerData.job.name;
-                                            // console.log(input.value)
-                                            // console.log(job)
                                             if (input.value != job) {
                                                 if (!changeDetected) {
                                                     changeDetected = true;
@@ -446,7 +443,7 @@ addDataUpdater(function() {
                                                 saveEl.classList.remove("changes")
                                             }
                                         } else if (inputEl.id == "job-grade") {
-                                            jobGrade = playerData.job.gradeName;
+                                            jobGrade = playerData.job.grade;
                                             if (input.value != jobGrade) {
                                                 if (!changeDetected) {
                                                     changeDetected = true;
@@ -463,6 +460,48 @@ addDataUpdater(function() {
                                     inputsEl.forEach(input => {
                                         input.addEventListener("change", function(event) {
                                             checkChange(input);
+                                        })
+
+                                        if (index == 0) {
+                                            input.addEventListener("change", function(event) {
+                                                job = playerData.job.name;
+                                                if (input.value != job) {
+                                                    const inputEl = inputsJob[1];
+                                                    const formEl = inputEl.querySelector(".value form");
+                                                    const inputsEl = formEl.querySelectorAll(".inputs .input select");
+
+                                                    const optionsList = [
+                                                        { text: "--Please choose an option--", value: "" },
+                                                    ];
+                                                    for (let index = 0; index < serverData.jobs.length; index++) {
+                                                        const job = serverData.jobs[index];
+                                                        if (job.name == input.value) {
+                                                            for (let index2 = 0; index2 < job.grades.length; index2++) {
+                                                                const grade = job.grades[index2];
+                                                                optionsList.push(
+                                                                    { text: `${grade.label} (${grade.grade})`, value: grade.grade }
+                                                                )
+                                                            }
+                                                        }
+                                                    }
+
+                                                    inputsEl.forEach((select) => {
+                                                        select.innerHTML = "";
+
+                                                        optionsList.forEach((opt) => {-
+                                                            select.add(new Option(opt.text, opt.value));
+                                                        });
+                                                    });
+                                                }
+                                                checkChange(input);
+                                            })
+                                        }
+                                        
+                                        formEl.addEventListener("submit", async function(event) {
+                                            event.preventDefault();
+                                            if (!changeDetected) return;
+                                            
+                                            
                                         })
                                     });
                                     // formEl.addEventListener("submit", async function(event) {
@@ -665,8 +704,8 @@ addDataUpdater(function() {
 </div>
 
 <script>
-// let activeFilter = "overview";
-let activeFilter = "inventory";
+let activeFilter = "overview";
+// let activeFilter = "inventory";
 const pageTitle = document.querySelector(".content.player .title");
 const filters = document.querySelectorAll(".content.player .filters .filter");
 const pages = document.querySelectorAll(".content.player .page");
