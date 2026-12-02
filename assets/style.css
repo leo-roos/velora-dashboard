@@ -364,6 +364,9 @@ body {
 .content#players .item:hover i, .content#players .item:hover .label {
   color: #fff;
 }
+.content#players .no-content {
+  padding: 10px;
+}
 
 .dashboard .content.player {
   display: flex;
