@@ -18,30 +18,23 @@ if (file_exists($cacheFile)) {
 }
 
 $data = json_decode(file_get_contents("php://input"));
-$action = $data->action;
-$playerId = $data->playerId;
 
 header('Content-Type: application/json; charset=utf-8');
-if ($action == "modify-account") {
-    $type = $data->type;
-    $value = $data->value;
+$url = "https://fivem.lajo.dev/velora/api/action";
 
-    $url = "https://fivem.lajo.dev/velora/api/action";
+$options = [
+    "http" => [
+        "method" => "POST",
+        "header" =>
+            "Authorization: Bearer " . API_KEY . "\r\n" .
+            "Content-Type: application/json\r\n" .
+            "Accept: application/json\r\n",
+        "content" => json_encode($data),
+    ]
+];
 
-    $options = [
-        "http" => [
-            "method" => "POST",
-            "header" =>
-                "Authorization: Bearer " . API_KEY . "\r\n" .
-                "Content-Type: application/json\r\n" .
-                "Accept: application/json\r\n",
-            "content" => json_encode($data),
-        ]
-    ];
+$context = stream_context_create($options);
+$response = file_get_contents($url, false, $context);
+$result = json_decode($response);
 
-    $context = stream_context_create($options);
-    $response = file_get_contents($url, false, $context);
-    $result = json_decode($response);
-
-    print_r($result);
-}
+print_r($result);

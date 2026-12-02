@@ -427,10 +427,9 @@ addDataUpdater(function() {
                                             saveEl.classList.remove("changes")
                                             return
                                         }
-                                        let job;
+                                        let job = playerData.job.name;
                                         let jobGrade;
                                         if (inputEl.id == "job") {
-                                            job = playerData.job.name;
                                             if (input.value != job) {
                                                 if (!changeDetected) {
                                                     changeDetected = true;
@@ -444,7 +443,8 @@ addDataUpdater(function() {
                                             }
                                         } else if (inputEl.id == "job-grade") {
                                             jobGrade = playerData.job.grade;
-                                            if (input.value != jobGrade) {
+                                            const jobInput = inputsJob[0].querySelector(".value form .inputs .input select");
+                                            if (input.value != jobGrade || jobInput.value != job) {
                                                 if (!changeDetected) {
                                                     changeDetected = true;
                                                     input.classList.add("changes")
@@ -464,80 +464,80 @@ addDataUpdater(function() {
 
                                         if (index == 0) {
                                             input.addEventListener("change", function(event) {
-                                                job = playerData.job.name;
-                                                if (input.value != job) {
-                                                    const inputEl = inputsJob[1];
-                                                    const formEl = inputEl.querySelector(".value form");
-                                                    const inputsEl = formEl.querySelectorAll(".inputs .input select");
+                                                const inputEl = inputsJob[1];
+                                                const formEl = inputEl.querySelector(".value form");
+                                                const inputsEl = formEl.querySelectorAll(".inputs .input select");
 
-                                                    const optionsList = [
-                                                        { text: "--Please choose an option--", value: "" },
-                                                    ];
-                                                    for (let index = 0; index < serverData.jobs.length; index++) {
-                                                        const job = serverData.jobs[index];
-                                                        if (job.name == input.value) {
-                                                            for (let index2 = 0; index2 < job.grades.length; index2++) {
-                                                                const grade = job.grades[index2];
-                                                                optionsList.push(
-                                                                    { text: `${grade.label} (${grade.grade})`, value: grade.grade }
-                                                                )
-                                                            }
+                                                const optionsList = [
+                                                    { text: "--Please choose an option--", value: "" },
+                                                ];
+                                                for (let index = 0; index < serverData.jobs.length; index++) {
+                                                    const job = serverData.jobs[index];
+                                                    if (job.name == input.value) {
+                                                        for (let index2 = 0; index2 < job.grades.length; index2++) {
+                                                            const grade = job.grades[index2];
+                                                            optionsList.push(
+                                                                { text: `${grade.label} (${grade.grade})`, value: grade.grade, selected: grade.grade == 0}
+                                                            );
                                                         }
                                                     }
-
-                                                    inputsEl.forEach((select) => {
-                                                        select.innerHTML = "";
-
-                                                        optionsList.forEach((opt) => {-
-                                                            select.add(new Option(opt.text, opt.value));
-                                                        });
-                                                    });
                                                 }
-                                                checkChange(input);
+
+                                                optionsList.sort((a,b) => a.value - b.value);
+
+                                                inputsEl.forEach((select) => {
+                                                    select.innerHTML = "";
+
+                                                    optionsList.forEach((opt) => {
+                                                        select.add(new Option(opt.text, opt.value, opt.selected, opt.selected));
+                                                    });
+                                                });
                                             })
                                         }
                                         
                                         formEl.addEventListener("submit", async function(event) {
                                             event.preventDefault();
                                             if (!changeDetected) return;
+
+                                            const jobInput = inputsJob[0].querySelector(".value form .inputs .input select");
+                                            const jobGradeInput = inputsJob[1].querySelector(".value form .inputs .input select");
                                             
+                                            const url = new URL("http://localhost:5173/velora-dashboard/api/server/action/");
+                                            const response = await fetch(url, {
+                                                method: "POST",
+                                                headers: {
+                                                    "Content-Type": "application/json",
+                                                },
+                                                body: JSON.stringify({
+                                                    action: "modify-job",
+                                                    playerId: playerData.id,
+                                                    job: jobInput.value,
+                                                    grade: jobGradeInput.value,
+                                                }),
+                                            });
+                                            const text = await response.text();
+                                            console.log("Response body:", text);
+                                            await setServerData();
+
+                                            inputsEl.forEach(input => {
+                                                if (inputEl.id == "job") {
+                                                    inputsEl.forEach((select) => {
+                                                        Array.from(input.options).forEach(option => {
+                                                            option.selected = option.value == playerData.job.name;
+                                                        });
+                                                    });
+                                                } else if (inputEl.id == "job-grade") {
+                                                    
+                                                }
+                                                checkChange(input);
+                                            });
                                             
+                                            // formEl.reset();
                                         })
                                     });
-                                    // formEl.addEventListener("submit", async function(event) {
-                                    //     event.preventDefault();
-                                    //     if (!changeDetected) return;
-                                    //     console.log(inputsEl[0].getAttribute("data-account"))
-                                    //     const url = new URL("http://localhost:5173/velora-dashboard/api/server/action/");
-                                    //     const response = await fetch(url, {
-                                    //         method: "POST",
-                                    //         headers: {
-                                    //             "Content-Type": "application/json",
-                                    //         },
-                                    //         body: JSON.stringify({
-                                    //             action: "modify-account",
-                                    //             playerId: playerData.id,
-                                    //             type: inputsEl[0].getAttribute("data-account"),
-                                    //             value: inputsEl[0].value,
-                                    //         }),
-                                    //     });
-                                    //     const text = await response.text();
-                                    //     console.log("Response body:", text);
-                                    //     setServerData();
-                                    //     formEl.reset();
-                                    // })
 
                                     addDataUpdater(function() {
                                         inputsEl.forEach(input => {
-                                            // if (input.id == "account-cash-input") {
-                                            //     input.placeholder = playerData.accounts.money.value
-                                            // }
-                                            // if (input.id == "account-bank-input") {
-                                            //     input.placeholder = playerData.accounts.bank.value
-                                            // }
-                                            // if (input.id == "account-black_money-input") {
-                                            //     input.placeholder = playerData.accounts.black_money.value
-                                            // }
                                             checkChange(input);
                                         });
                                     })   
