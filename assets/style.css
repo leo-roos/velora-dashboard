@@ -492,6 +492,17 @@ body {
   width: calc(100% / 6);
 }
 
+.dashboard .content.player .action, .page-container .page#overview .action {
+  cursor: pointer;
+  color: #fff;
+  border-color: var(--border-color-2);
+  background-color: var(--background-color);
+}
+.dashboard .content.player .action:hover, .dashboard .content.player .action:focus-visible, .page-container .page#overview .action:hover, .page-container .page#overview .action:focus-visible {
+  outline: none;
+  background-color: var(--border-color-2);
+}
+
 .dashboard .content.player form#inventory-form, .page-container .page#inventory form#inventory-form {
   display: flex;
   flex-direction: column;

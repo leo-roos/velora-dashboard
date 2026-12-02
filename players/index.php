@@ -544,6 +544,34 @@ addDataUpdater(function() {
                                 }
                             </script>
                         </div>
+                        
+                        <div class="title">Quick Actions</div>
+                        <div class="row column-6">
+                            <button data-action="kick" class="action">Kick</button>
+                            <button data-action="ban" class="action">Ban</button>
+                            <button data-action="community-service" class="action">Community Service</button>
+                            <button data-action="ban" class="action">Ban</button>
+                            <button data-action="kill" class="action">Kill</button>
+                            <button data-action="revive" class="action">Revive</button>
+                        </div>
+                        <div class="row column-6">
+                            <button data-action="heal" class="action">Heal</button>
+                            <button data-action="armour" class="action">Full armour</button>
+                            <button class="action">example</button>
+                            <button class="action">example</button>
+                            <button class="action">example</button>
+                            <button class="action">example</button>
+                        </div>
+
+                        <script>
+                            const actions = document.querySelectorAll(".page#overview .action");
+
+                            actions.forEach(action => {
+                                action.addEventListener("click", function(event) {
+                                    console.log("clicked " + action.getAttribute("data-action"))
+                                })
+                            });
+                        </script>
                     </div>
                     <div class="page" id="inventory">
                         <!-- <div class="title">Inventory</div> -->
@@ -715,11 +743,9 @@ filters.forEach(filter => {
     filter.addEventListener("click", function() {
         document.querySelector(`.filters .filter#${activeFilter}`).classList.remove("active");
         document.querySelector(`.page#${activeFilter}`).classList.remove("active");
-        console.log(document.querySelector(`.filters .filter#${activeFilter}`))
         activeFilter = filter.id;
         filter.classList.add("active");
         document.querySelector(`.page#${activeFilter}`).classList.add("active");
-        //pageTitle.textContent = filter.textContent;
     })
 });
 pages.forEach(page => {
@@ -727,7 +753,6 @@ pages.forEach(page => {
         page.classList.add("active")
     }
 });
-//pageTitle.textContent = document.querySelector(`.filters .filter#${activeFilter}`).textContent;
 </script>
 
 <script src="<?php echo BASE_URL . '/assets/script/main.js?v=' . filemtime($_SERVER['DOCUMENT_ROOT'] . parse_url(BASE_URL, PHP_URL_PATH) . '/assets/script/main.js'); ?>"></script>

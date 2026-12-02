@@ -122,6 +122,21 @@
     }
 }
 
+.dashboard .content.player, .page-container .page#overview {
+    .action {
+        cursor: pointer;
+        color: #fff;
+        border-color: var(--border-color-2);
+        background-color: var(--background-color);
+
+        &:hover,
+        &:focus-visible {
+            outline: none;
+            background-color: var(--border-color-2);
+        }
+    }
+}
+
 .dashboard .content.player, .page-container .page#inventory {
     form#inventory-form {
         display: flex;
