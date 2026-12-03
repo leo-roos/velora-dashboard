@@ -101,7 +101,7 @@
             & > .title {
                 font-size: 16px;
                 font-weight: 600;
-                &:not(:first-child) {
+                &:not(:first) {
                     margin-top: 10px;
                 }
             }
@@ -141,28 +141,86 @@
 }
 
 .dashboard .content.player, .page-container .page#inventory {
+    .title {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        
+        .right {
+            margin-left: auto;
+            display: flex;
+            flex-direction: row;
+            gap: 10px;
+        }
+    }
+    .search-inventory-container {
+        display: flex;
+        #search-inventory-input {
+            width: 100%;
+            background: transparent;
+            color: #fff;
+            padding: 5px 10px;
+            box-sizing: content-box;
+            border: 1px solid var(--border-color);
+            border-radius: 5px;
+
+            &:focus {
+                border-color: #ffffff95;
+            }
+            transition: border-color cubic-bezier(0.175, 0.885, 0.32, 1.275) .25s;
+            &:focus-visible {
+                outline: none;
+            }
+        }
+    }
+
+    #no-content {
+        .hidden {
+            display: none;
+        }
+    }
+
+    overflow-y: hidden;
     form#inventory-form {
         display: flex;
         flex-direction: column;
         gap: 5px;
+        overflow-y: scroll;
+        &.hidden {
+            display: none;
+        }
 
         .item {
             display: flex;
             flex-direction: row;
-            flex-wrap: wrap;
+            // flex-wrap: wrap;
             gap: 5px;
+            align-items: center;
+
+            &.hidden {
+                display: none;
+            }
 
             label {
                 // display: block;
-                min-width: 100px;
+                // min-width: 100px;
+                flex-grow: 1;
             }
 
             input {
                 // display: inline-block;
+                margin-left: auto;
             }
 
             .actions {
                 // margin-left: auto;
+            }
+
+            padding: 5px 10px;
+            transition: background-color cubic-bezier(0.175, 0.885, 0.32, 1.275) .25s;
+            border-radius: 5px;
+            &:hover {
+                background-color: var(--background-color);
             }
         }
     }

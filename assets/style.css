@@ -26,11 +26,11 @@ select.changes {
   border-color: var(--border-color-2);
 }
 
-input.changes {
+input[type=submit].changes, input.changes {
   border-color: var(--border-color-2);
   background-color: var(--border-color);
 }
-input.changes:hover, input.changes:focus-visible {
+input[type=submit].changes:hover, input[type=submit].changes:focus-visible, input.changes:hover, input.changes:focus-visible {
   outline: none;
   background-color: var(--background-color);
 }
@@ -48,7 +48,7 @@ input[type=number] {
   -moz-appearance: textfield;
 }
 
-button {
+input[type=submit], button {
   cursor: not-allowed;
   background: transparent;
   border: 1px solid var(--border-color);
@@ -56,17 +56,17 @@ button {
   border-radius: 5px;
   color: rgba(255, 255, 255, 0.5764705882);
 }
-button.changes {
+input[type=submit].changes, button.changes {
   cursor: pointer;
   color: #fff;
   border-color: var(--border-color-2);
   background-color: var(--border-color);
 }
-button.changes:hover, button.changes:focus-visible {
+input[type=submit].changes:hover, input[type=submit].changes:focus-visible, button.changes:hover, button.changes:focus-visible {
   outline: none;
   background-color: var(--background-color);
 }
-button {
+input[type=submit], button {
   transition: cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
 }
 
@@ -460,7 +460,7 @@ body {
   font-size: 16px;
   font-weight: 600;
 }
-.dashboard .content.player .page-container .page > .title:not(:first-child) {
+.dashboard .content.player .page-container .page > .title:not(:first) {
   margin-top: 10px;
 }
 .dashboard .content.player .page-container .page {
@@ -509,20 +509,77 @@ body {
   background-color: var(--border-color-2);
 }
 
+.dashboard .content.player .title, .page-container .page#inventory .title {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+.dashboard .content.player .title .right, .page-container .page#inventory .title .right {
+  margin-left: auto;
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+}
+.dashboard .content.player .search-inventory-container, .page-container .page#inventory .search-inventory-container {
+  display: flex;
+}
+.dashboard .content.player .search-inventory-container #search-inventory-input, .page-container .page#inventory .search-inventory-container #search-inventory-input {
+  width: 100%;
+  background: transparent;
+  color: #fff;
+  padding: 5px 10px;
+  box-sizing: content-box;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+}
+.dashboard .content.player .search-inventory-container #search-inventory-input:focus, .page-container .page#inventory .search-inventory-container #search-inventory-input:focus {
+  border-color: rgba(255, 255, 255, 0.5843137255);
+}
+.dashboard .content.player .search-inventory-container #search-inventory-input, .page-container .page#inventory .search-inventory-container #search-inventory-input {
+  transition: border-color cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
+}
+.dashboard .content.player .search-inventory-container #search-inventory-input:focus-visible, .page-container .page#inventory .search-inventory-container #search-inventory-input:focus-visible {
+  outline: none;
+}
+.dashboard .content.player #no-content .hidden, .page-container .page#inventory #no-content .hidden {
+  display: none;
+}
+.dashboard .content.player, .page-container .page#inventory {
+  overflow-y: hidden;
+}
 .dashboard .content.player form#inventory-form, .page-container .page#inventory form#inventory-form {
   display: flex;
   flex-direction: column;
   gap: 5px;
+  overflow-y: scroll;
+}
+.dashboard .content.player form#inventory-form.hidden, .page-container .page#inventory form#inventory-form.hidden {
+  display: none;
 }
 .dashboard .content.player form#inventory-form .item, .page-container .page#inventory form#inventory-form .item {
   display: flex;
   flex-direction: row;
-  flex-wrap: wrap;
   gap: 5px;
+  align-items: center;
+}
+.dashboard .content.player form#inventory-form .item.hidden, .page-container .page#inventory form#inventory-form .item.hidden {
+  display: none;
 }
 .dashboard .content.player form#inventory-form .item label, .page-container .page#inventory form#inventory-form .item label {
-  min-width: 100px;
+  flex-grow: 1;
 }
+.dashboard .content.player form#inventory-form .item input, .page-container .page#inventory form#inventory-form .item input {
+  margin-left: auto;
+}
+.dashboard .content.player form#inventory-form .item, .page-container .page#inventory form#inventory-form .item {
+  padding: 5px 10px;
+  transition: background-color cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
+  border-radius: 5px;
+}
+.dashboard .content.player form#inventory-form .item:hover, .page-container .page#inventory form#inventory-form .item:hover {
+  background-color: var(--background-color);
+}
+
 .dashboard {
   display: flex;
   flex-direction: column;

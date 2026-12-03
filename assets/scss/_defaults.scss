@@ -23,7 +23,7 @@ select {
     }
 }
 input {
-    &.changes {
+    &[type=submit].changes, &.changes {
         border-color: var(--border-color-2);
         background-color: var(--border-color);
 
@@ -37,17 +37,17 @@ input {
     /* Chrome, Safari, Edge, Opera */
     &::-webkit-outer-spin-button,
     &::-webkit-inner-spin-button {
-    -webkit-appearance: none;
-    margin: 0;
+        -webkit-appearance: none;
+        margin: 0;
     }
 
     /* Firefox */
     &[type=number] {
-    -moz-appearance: textfield;
+        -moz-appearance: textfield;
     }
 }
 
-button {
+input[type=submit], button {
     cursor: not-allowed;
     background: transparent;
     border: 1px solid var(--border-color);
