@@ -541,7 +541,7 @@ body {
 .dashboard .content.player .search-inventory-container #search-inventory-input:focus-visible, .page-container .page#inventory .search-inventory-container #search-inventory-input:focus-visible {
   outline: none;
 }
-.dashboard .content.player #no-content .hidden, .page-container .page#inventory #no-content .hidden {
+.dashboard .content.player #no-content.hidden, .page-container .page#inventory #no-content.hidden {
   display: none;
 }
 .dashboard .content.player, .page-container .page#inventory {
