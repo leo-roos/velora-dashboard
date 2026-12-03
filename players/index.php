@@ -531,8 +531,6 @@ addDataUpdater(function() {
                                                 }
                                                 checkChange(input);
                                             });
-                                            
-                                            // formEl.reset();
                                         })
                                     });
 
@@ -542,6 +540,32 @@ addDataUpdater(function() {
                                         });
                                     })   
                                 }
+
+                                document.addEventListener("DOMContentLoaded", async function() {
+                                    const inputEl = inputsJob[0];
+                                    const formEl = inputEl.querySelector(".value form");
+                                    const inputsEl = formEl.querySelectorAll(".inputs .input select");
+
+                                    const optionsList = [
+                                        { text: "--Please choose an option--", value: "" },
+                                    ];
+                                    for (let index = 0; index < serverData.jobs.length; index++) {
+                                        const job = serverData.jobs[index];
+                                        optionsList.push(
+                                            { text: `${job.label} (${job.name})`, value: job.name, selected: job.name == playerData.job.name}
+                                        );
+                                    }
+
+                                    optionsList.sort((a, b) => a.text.localeCompare(b.text));
+
+                                    inputsEl.forEach((select) => {
+                                        select.innerHTML = "";
+
+                                        optionsList.forEach((opt) => {
+                                            select.add(new Option(opt.text, opt.value, opt.selected, opt.selected));
+                                        });
+                                    });
+                                })
                             </script>
                         </div>
                         
