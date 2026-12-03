@@ -643,6 +643,33 @@ addDataUpdater(function() {
 
                             inventoryForm.addEventListener("submit", async function(event) {
                                 event.preventDefault();
+                                let items = [];
+                                [...inventoryForm.children].forEach(child => {
+                                    const input = child.querySelector("input");
+                                    const item = input.getAttribute("data-item");
+                                    const isChanged = input.getAttribute("data-changedetected");
+                                    if (isChanged == 1) {
+                                        items.push({
+                                            name: item,
+                                            value: input.value
+                                        })
+                                    }
+                                });
+                                const url = new URL("http://localhost:5173/velora-dashboard/api/server/action/");
+                                const response = await fetch(url, {
+                                    method: "POST",
+                                    headers: {
+                                        "Content-Type": "application/json",
+                                    },
+                                    body: JSON.stringify({
+                                        action: "modify-inventory",
+                                        playerId: playerData.id,
+                                        changed: items,
+                                    }),
+                                });
+                                const text = await response.text();
+                                console.log("Response body:", text);
+                                await setServerData();
                             })
 
                             inventoryForm.addEventListener("reset", async function(event) {
@@ -701,9 +728,13 @@ addDataUpdater(function() {
                             
                             addInputsInventory();
                             updateInventoryForm();
-                            // addDataUpdater(function() {
-                                
-                            // })
+                            addDataUpdater(function() {
+                                [...inventoryForm.children].forEach(child => {
+                                    const input = child.querySelector("input");
+                                    const item = playerData.inventory.find((element) => element.name == input.getAttribute("data-item"));
+                                    input.placeholder = item.value;
+                                });
+                            })
 
                             searchInventoryInput.addEventListener("input", function() {
                                 updateInventoryForm();

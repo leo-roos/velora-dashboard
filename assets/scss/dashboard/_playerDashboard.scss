@@ -193,7 +193,6 @@
         .item {
             display: flex;
             flex-direction: row;
-            // flex-wrap: wrap;
             gap: 5px;
             align-items: center;
 
@@ -202,18 +201,11 @@
             }
 
             label {
-                // display: block;
-                // min-width: 100px;
                 flex-grow: 1;
             }
 
             input {
-                // display: inline-block;
                 margin-left: auto;
-            }
-
-            .actions {
-                // margin-left: auto;
             }
 
             padding: 5px 10px;
