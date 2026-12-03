@@ -598,7 +598,7 @@ addDataUpdater(function() {
                         </script>
                     </div>
                     <div class="page" id="inventory">
-                        <!-- <div class="title">Inventory</div> -->
+                        <div class="title">Inventory</div>
                         <div class="search">
                             <input type="text" placeholder="Search...">
                         </div>

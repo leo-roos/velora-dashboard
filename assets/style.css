@@ -419,6 +419,7 @@ body {
   font-weight: 600;
 }
 .dashboard .content.player .page-container {
+  overflow: scroll;
   display: flex;
   flex-direction: column;
   padding: 10px;
