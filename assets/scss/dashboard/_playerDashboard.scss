@@ -100,7 +100,9 @@
             & > .title {
                 font-size: 16px;
                 font-weight: 600;
-                margin-top: 10px;
+                &:not(:first-child) {
+                    margin-top: 10px;
+                }
             }
 
             gap: 10px;
