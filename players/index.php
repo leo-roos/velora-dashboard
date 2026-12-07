@@ -155,7 +155,7 @@ addDataUpdater(function() {
             </div>
             <div class="container">
                 <div class="filters">
-                    <button class="filter active">
+                    <button class="filter">
                         Overview
                     </button>
                     <button class="filter">
@@ -852,6 +852,11 @@ filters.forEach(filter => {
 pages.forEach(page => {
     if (page.id == activeFilter) {
         page.classList.add("active")
+    }
+});
+filters.forEach(filter => {
+    if (filter.id == activeFilter) {
+        filter.classList.add("active")
     }
 });
 </script>
