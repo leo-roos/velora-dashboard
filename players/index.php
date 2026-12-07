@@ -72,6 +72,15 @@ addDataUpdater(function() {
 </script>
 
 <div id="container">
+    <div class="modal-container">
+        <div class="modal">
+            <div class="modal-title">modal title</div>
+            <div class="modal-content">
+                aaaaaaaaa
+            </div>
+        </div>
+    </div>
+    
     <?php include_once __DIR__ . '/../includes/sidebar.php'; ?>
     <main class="dashboard">
         <?php include_once __DIR__ . '/../includes/dashboard/header.php'; ?>
@@ -571,8 +580,8 @@ addDataUpdater(function() {
                         
                         <div class="title">Quick Actions</div>
                         <div class="row column-6">
-                            <button data-action="kick" class="action">Kick</button>
                             <button data-action="ban" class="action">Ban</button>
+                            <button data-action="kick" class="action">Kick</button>
                             <button data-action="community-service" class="action">Community Service</button>
                             <button data-action="ban" class="action">Ban</button>
                             <button data-action="kill" class="action">Kill</button>
@@ -592,7 +601,7 @@ addDataUpdater(function() {
 
                             actions.forEach(action => {
                                 action.addEventListener("click", function(event) {
-                                    console.log("clicked " + action.getAttribute("data-action"))
+                                    
                                 })
                             });
                         </script>
@@ -740,89 +749,6 @@ addDataUpdater(function() {
                                 updateInventoryForm();
                             });
                         </script>
-                        <!-- <script>
-                            let inputs = [
-                                document.querySelector(".stat#account-cash"),
-                                document.querySelector(".stat#account-bank"),
-                                document.querySelector(".stat#account-black_money"),
-                            ];
-                            for (let index = 0; index < inputs.length; index++) {
-                                const inputEl = inputs[index];
-                                let changeDetected = false;
-                                const formEl = inputEl.querySelector(".value form");
-                                const inputsEl = formEl.querySelectorAll(".inputs .input input");
-                                const saveEl = formEl.querySelector(".save button");
-                                function checkChange(input) {
-                                    if (input.value == "") {
-                                        changeDetected = false;
-                                        input.classList.remove("changes")
-                                        saveEl.classList.remove("changes")
-                                        return
-                                    }
-                                    let value;
-                                    if (input.id == "account-cash-input") {
-                                        value = playerData.accounts.money.value;
-                                    } else if (input.id == "account-bank-input") {
-                                        value = playerData.accounts.bank.value;
-                                    } else if (input.id == "account-black_money-input") {
-                                        value = playerData.accounts.black_money.value;
-                                    }
-                                    if (input.value != value) {
-                                        if (!changeDetected) {
-                                            changeDetected = true;
-                                            input.classList.add("changes")
-                                            saveEl.classList.add("changes")
-                                        }
-                                    } else {
-                                        changeDetected = false;
-                                        input.classList.remove("changes")
-                                        saveEl.classList.remove("changes")
-                                    }
-                                }
-                                inputsEl.forEach(input => {
-                                    input.addEventListener("input", function(event) {
-                                        checkChange(input);
-                                    })
-                                });
-                                formEl.addEventListener("submit", async function(event) {
-                                    event.preventDefault();
-                                    if (!changeDetected) return;
-                                    console.log(inputsEl[0].getAttribute("data-account"))
-                                    const url = new URL("http://localhost:5173/velora-dashboard/api/server/action/");
-                                    const response = await fetch(url, {
-                                        method: "POST",
-                                        headers: {
-                                            "Content-Type": "application/json",
-                                        },
-                                        body: JSON.stringify({
-                                            action: "modify-account",
-                                            playerId: playerData.id,
-                                            type: inputsEl[0].getAttribute("data-account"),
-                                            value: inputsEl[0].value,
-                                        }),
-                                    });
-                                    const text = await response.text();
-                                    console.log("Response body:", text);
-                                    setServerData();
-                                    formEl.reset();
-                                })
-
-                                addDataUpdater(function() {
-                                    inputsEl.forEach(input => {
-                                        if (input.id == "account-cash-input") {
-                                            input.placeholder = playerData.accounts.money.value
-                                        }
-                                        if (input.id == "account-bank-input") {
-                                            input.placeholder = playerData.accounts.bank.value
-                                        }
-                                        if (input.id == "account-black_money-input") {
-                                            input.placeholder = playerData.accounts.black_money.value
-                                        }
-                                        checkChange(input);
-                                    });
-                                })   
-                            }
-                        </script> -->
                     </div>
                     <div class="page" id="vehicles"></div>
                     <div class="page" id="identifiers"></div>
@@ -833,8 +759,8 @@ addDataUpdater(function() {
 </div>
 
 <script>
-// let activeFilter = "overview";
-let activeFilter = "inventory";
+let activeFilter = "overview";
+// let activeFilter = "inventory";
 const pageTitle = document.querySelector(".content.player .title");
 const filters = document.querySelectorAll(".content.player .filters .filter");
 const pages = document.querySelectorAll(".content.player .page");
