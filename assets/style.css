@@ -580,6 +580,23 @@ body {
   background-color: var(--background-color);
 }
 
+@keyframes fadeInModal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes fadeOutModal {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    display: none;
+  }
+}
 .modal-container {
   z-index: 99999;
   position: fixed;
@@ -590,16 +607,82 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  background-color: rgba(0, 0, 0, 0.5294117647);
+  backdrop-filter: blur(1px);
+}
+.modal-container.hidden {
+  animation: fadeOutModal 0.5s forwards;
   pointer-events: none;
+}
+.modal-container:not(.hidden) {
+  animation: fadeInModal 0.5s forwards;
+}
+.modal-container.preload {
+  display: none;
 }
 .modal-container .modal {
   position: relative;
-  width: 50%;
-  height: 50%;
-  background-color: var(--border-color);
+  width: 30%;
+  min-height: 10%;
+  background-color: #09090b;
+  border: 1px solid var(--border-color);
   border-radius: 5px;
-  padding: 10px;
-  backdrop-filter: blur(2px);
+  padding: 15px;
+  backdrop-filter: blur(5px);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.modal-container .modal .close {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  line-height: 1;
+  color: #fff;
+  cursor: pointer;
+  padding: 5px;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  font-weight: 600;
+  font-size: 20px;
+}
+.modal-container .modal .close:hover {
+  color: red;
+}
+.modal-container .modal .close {
+  transition: color cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
+}
+.modal-container .modal .modal-title {
+  font-weight: 600;
+  font-size: 22px;
+  text-transform: capitalize;
+}
+.modal-container .modal .modal-content {
+  flex-grow: 1;
+}
+.modal-container .modal .modal-content form {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.modal-container .modal .modal-content form label, .modal-container .modal .modal-content form input, .modal-container .modal .modal-content form select {
+  max-width: 100%;
+  max-height: 50px;
+  overflow: hidden;
+  transition: all 0.25s ease-in-out;
+}
+.modal-container .modal .modal-content form input[type=submit] {
+  margin-top: auto;
+}
+.modal-container .modal .modal-content form .hidden {
+  max-height: 0;
+  opacity: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-top: -5px;
+  pointer-events: none;
 }
 
 .dashboard {
