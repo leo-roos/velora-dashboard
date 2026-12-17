@@ -109,14 +109,22 @@ addDataUpdater(function() {
         const modalTitle = modal.querySelector(".modal-title");
         const modalContent = modal.querySelector(".modal-content");
 
+        let modalCleared = false;
+        function clearModal() {
+            modalTitle.textContent = "";
+            modalContent.innerHTML = "";
+            modalCleared = true;
+        }
         function openModal() {
+            if (!modalCleared) {
+                clearModal();
+            }
+            modalCleared = false;
             modalContainer.classList.remove("hidden");
             modalContainer.classList.remove("preload");
         }
         function closeModal() {
             modalContainer.classList.add("hidden");
-            modalTitle.textContent = "";
-            modalContent.innerHTML = "";
         }
         modal.querySelector(".close").addEventListener("click", function() {
             closeModal()
@@ -648,6 +656,7 @@ addDataUpdater(function() {
 
                             actions.forEach(action => {
                                 action.addEventListener("click", function(event) {
+                                    clearModal();
                                     if (action.getAttribute("data-action") == "ban") {
                                         modalTitle.textContent = `Ban player (${playerData.id})`;
                                         modalContent.innerHTML = `
@@ -905,9 +914,16 @@ addDataUpdater(function() {
                                     .sort((a, b) => a.textContent.localeCompare(b.textContent))
                                     .forEach(node => inventoryForm.appendChild(node));
 
-                                const inputs = inventoryForm.querySelectorAll(".item input");
+                                const items = inventoryForm.querySelectorAll(".item");
                                 for (let index = 0; index < inputs.length; index++) {
-                                    const input = inputs[index];
+                                    const item = items[index];
+                                    const input = item.querySelector("input");
+
+                                    item.addEventListener("click", function(event) {
+                                        if (event.target == item) {
+                                            input.select();
+                                        }
+                                    })
 
                                     input.addEventListener("input", function() {
                                         const value = parseInt(input.value);
