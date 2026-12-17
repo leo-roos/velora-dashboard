@@ -671,7 +671,7 @@ addDataUpdater(function() {
     <label class="hidden" for="ban-length-custom">Ban Length (custom)</label>
     <input class="hidden" type="text" name="ban-length-custom" placeholder="1y 1M 1w 1d 12h 10m">
 
-    <label for="additional-info">Additional info (clips)</label>
+    <label for="additional-info">Additional info</label>
     <input type="text" name="additional-info" placeholder="clip URL">
     
     <input type="submit" value="Ban Player">
