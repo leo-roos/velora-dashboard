@@ -2,20 +2,20 @@
 function loadBanForm() {
     modalTitle.textContent = `Ban player (${playerData.id})`;
     modalContent.innerHTML = `<?php require "forms/ban/index.php"; ?>`;
-    const banForm = modalContent.querySelector("form#ban-form");
-    const banReasonEl = banForm.querySelector("input[name=ban-reason]");
-    const banLengthEl = modalContent.querySelector("select[name=ban-length]");
-    const customBanLengthEls = modalContent.querySelectorAll(
+    const formEl = modalContent.querySelector("form#ban-form");
+    const reasonEl = formEl.querySelector("input[name=ban-reason]");
+    const lengthEl = modalContent.querySelector("select[name=ban-length]");
+    const customLengthEls = modalContent.querySelectorAll(
         "label[for=ban-length-custom], input[name=ban-length-custom]");
-    const customBanLengthInput = customBanLengthEls[1];
-    const additionalInfoEl = banForm.querySelector("input[name=additional-info]");
-    const banFormSubmit = banForm.querySelector("input[type=submit]");
-    let banFormChanged = false;
+    const customLengtInput = customLengthEls[1];
+    const additionalInfoEl = formEl.querySelector("input[name=additional-info]");
+    const formElSubmit = formEl.querySelector("input[type=submit]");
+    let formElChanged = false;
 
     function isValidBanLength() {
-        let stringValue = customBanLengthInput.value;
-        if (banLengthEl.value != "custom") {
-            stringValue = banLengthEl.value;
+        let stringValue = customLengtInput.value;
+        if (lengthEl.value != "custom") {
+            stringValue = lengthEl.value;
         }
         const values = stringValue.split(" ");
         let valid = true;
@@ -67,47 +67,48 @@ function loadBanForm() {
             return valid;
         }
     }
-    banReasonEl.addEventListener("input", function(event) {
-        banReasonEl.classList.toggle("changes", banReasonEl.value != "");
-        banFormChanged = banReasonEl.value != "";
-        if (banLengthEl.value == "custom") {
-            banFormChanged = banFormChanged && isValidBanLength();
-        }
+    reasonEl.addEventListener("input", function(event) {
+        reasonEl.classList.toggle("changes", reasonEl.value != "");
 
-        banFormSubmit.classList.toggle("changes", banFormChanged)
+        formElChanged = reasonEl.value != "";
+        if (lengthEl.value == "custom") {
+            formElChanged = formElChanged && isValidBanLength();
+        }
+        formElSubmit.classList.toggle("changes", formElChanged)
     })
-    banLengthEl.addEventListener("change", function(event) {
-        banFormChanged = banReasonEl.value != "";
-        if (banLengthEl.value == "custom") {
-            customBanLengthEls.forEach(el => {
+    lengthEl.addEventListener("change", function(event) {
+        formElChanged = reasonEl.value != "";
+        if (lengthEl.value == "custom") {
+            customLengthEls.forEach(el => {
                 el.classList.remove("hidden");
             });
-            banFormChanged = banFormChanged && isValidBanLength();
+            formElChanged = formElChanged && isValidBanLength();
         } else {
-            customBanLengthEls.forEach(el => {
+            customLengthEls.forEach(el => {
                 el.classList.add("hidden");
             });
         }
-        banFormSubmit.classList.toggle("changes", banFormChanged)
+        formElSubmit.classList.toggle("changes", formElChanged)
     })
-    customBanLengthInput.addEventListener("input", function(event) {
+    customLengtInput.addEventListener("input", function(event) {
         const isValid = isValidBanLength();
-        banFormChanged = banReasonEl.value != "" && isValid;
-        customBanLengthInput.classList.toggle("invalid", !isValid)
-        banFormSubmit.classList.toggle("changes", banFormChanged)
+        customLengtInput.classList.toggle("invalid", !isValid)
+        
+        formElChanged = reasonEl.value != "" && isValid;
+        formElSubmit.classList.toggle("changes", formElChanged)
     })
-    banForm.addEventListener("submit", async function(event) {
+    formEl.addEventListener("submit", async function(event) {
         event.preventDefault();
         timeInHours = isValidBanLength();
 
-        if (banLengthEl.value == "p") {
+        if (lengthEl.value == "p") {
             timeInHours = 10 * 24 * 365;
         }
-        if (!timeInHours || banReasonEl.value == "") return;
+        if (!timeInHours || reasonEl.value == "") return;
 
         const actionData = {
             playerId: playerData.id,
-            reason: banReasonEl.value,
+            reason: reasonEl.value,
             time: timeInHours,
             additional_info: additionalInfoEl.value,
         }
