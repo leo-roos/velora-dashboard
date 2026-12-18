@@ -131,34 +131,9 @@ addDataUpdater(function() {
                 <input class="search" type="search" name="search" id="search" placeholder="player name" required autocomplete="off">
 
                 <div class="content" id="players">
-                    <a href="./1" class="item">Leo (1)</a>
-                    <a href="./1" class="item">Leo (1)</a>
-                    <a href="./1" class="item">Leo (1)</a>
-                    <a href="./1" class="item">Leo (1)</a>
-                    <a href="./1" class="item">Leo (1)</a>
-                    <a href="./1" class="item">Leo (1)</a>
-                    <a href="./1" class="item">Leo (1)</a>
-                    <a href="./1" class="item">Leo (1)</a>
-                    <a href="./1" class="item">Leo (1)</a>
-                    <a href="./1" class="item">Leo (1)</a>
-                    <a href="./1" class="item">Leo (1)</a>
-                    <a href="./1" class="item">Leo (1)</a>
-                    <a href="./1" class="item">Leo (1)</a>
-                    <a href="./1" class="item">Leo (1)</a>
-                    <a href="./1" class="item">Leo (1)</a>
-                    <a href="./1" class="item">Leo (1)</a>
-                    <a href="./1" class="item">Leo (1)</a>
-                    <a href="./1" class="item">Leo (1)</a>
-                    <a href="./1" class="item">Leo (1)</a>
-                    <a href="./1" class="item">Leo (1)</a>
-                    <a href="./1" class="item">Leo (1)</a>
-                    <a href="./1" class="item">Leo (1)</a>
-                    <a href="./1" class="item">Leo (1)</a>
-                    <a href="./1" class="item">Leo (1)</a>
-                    <a href="./1" class="item">Leo (1)</a>
-                    <a href="./1" class="item">Leo (1)</a>
-                    <a href="./1" class="item">Leo (1)</a>
-                    <a href="./1" class="item">Leo (1)</a>
+                    <?php foreach ($serverData->players as $player): ?>
+                        <a href="./<?= $player->id ?>" class="item"><?= $player->name ?> (<?= $player->id ?>)</a>
+                    <?php endforeach; ?>
                 </div>
 
                 <script>
