@@ -466,52 +466,30 @@ addDataUpdater(function() {
                                     document.querySelector(".stat#job"),
                                     document.querySelector(".stat#job-grade"),
                                 ];
+                                const jobInput = inputsJob[0].querySelector("select");
+                                const jobGradeInput = inputsJob[1].querySelector("select");
+
                                 for (let index = 0; index < inputsJob.length; index++) {
                                     const inputEl = inputsJob[index];
                                     let changeDetected = false;
                                     const formEl = inputEl.querySelector(".value form");
                                     const inputsEl = formEl.querySelectorAll(".inputs .input select");
                                     const saveEl = formEl.querySelector(".save button");
-                                    function checkChange(input) {
-                                        if (input.value == "") {
-                                            changeDetected = false;
-                                            input.classList.remove("changes")
-                                            saveEl.classList.remove("changes")
-                                            return
-                                        }
-                                        let job = playerData.job.name;
-                                        let jobGrade;
-                                        if (inputEl.id == "job") {
-                                            if (input.value != job) {
-                                                if (!changeDetected) {
-                                                    changeDetected = true;
-                                                    input.classList.add("changes")
-                                                    saveEl.classList.add("changes")
-                                                }
-                                            } else {
-                                                changeDetected = false;
-                                                input.classList.remove("changes")
-                                                saveEl.classList.remove("changes")
-                                            }
-                                        } else if (inputEl.id == "job-grade") {
-                                            jobGrade = playerData.job.grade;
-                                            const jobInput = inputsJob[0].querySelector(".value form .inputs .input select");
-                                            if (input.value != jobGrade || jobInput.value != job) {
-                                                if (!changeDetected) {
-                                                    changeDetected = true;
-                                                    input.classList.add("changes")
-                                                    saveEl.classList.add("changes")
-                                                }
-                                            } else {
-                                                changeDetected = false;
-                                                input.classList.remove("changes")
-                                                saveEl.classList.remove("changes")
-                                            }
-                                        }
+                                    function checkChange() {
+                                        const jobChanged = jobInput.value !== playerData.job.name;
+                                        const gradeChanged = jobGradeInput.value != playerData.job.grade || jobChanged;
+
+                                        [[jobInput, jobChanged], [jobGradeInput, gradeChanged]].forEach(([input, changed]) => {
+                                            const save = input.closest("form").querySelector(".save button");
+
+                                            input.classList.toggle("changes", changed);
+                                            save.classList.toggle("changes", changed);
+                                        });
+                                        changeDetected = jobChanged && gradeChanged;
                                     }
                                     inputsEl.forEach(input => {
                                         input.addEventListener("change", function(event) {
-                                            checkChange(input);
+                                            checkChange();
                                         })
 
                                         if (index == 0) {
@@ -549,6 +527,7 @@ addDataUpdater(function() {
                                         
                                         formEl.addEventListener("submit", async function(event) {
                                             event.preventDefault();
+                                            checkChange();
                                             if (!changeDetected) return;
 
                                             const jobInput = inputsJob[0].querySelector(".value form .inputs .input select");
@@ -581,15 +560,13 @@ addDataUpdater(function() {
                                                 } else if (inputEl.id == "job-grade") {
                                                     
                                                 }
-                                                checkChange(input);
                                             });
+                                            checkChange();
                                         })
                                     });
 
                                     addDataUpdater(function() {
-                                        inputsEl.forEach(input => {
-                                            checkChange(input);
-                                        });
+                                        checkChange();
                                     })   
                                 }
 
