@@ -71,6 +71,7 @@ addDataUpdater(function() {
 })
 </script>
 
+<?php require_once "actions.php" ?>
 <?php require_once "functions.php" ?>
 
 <div id="container">
@@ -650,9 +651,9 @@ addDataUpdater(function() {
                             <button data-action="ban" class="action">Ban</button>
                             <button data-action="kick" class="action">Kick</button>
                             <button data-action="community-service" class="action">Community Service</button>
-                            <button data-action="ban" class="action">Ban</button>
-                            <button data-action="kill" class="action">Kill</button>
-                            <button data-action="revive" class="action">Revive</button>
+                            <button class="action"></button>
+                            <button class="action"></button>
+                            <button class="action"></button>
                         </div>
                         <div class="row column-6">
                             <button data-action="heal" class="action">Heal</button>

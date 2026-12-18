@@ -4,14 +4,21 @@
 
 <script>
 document.querySelectorAll(".page#overview .action").forEach(action => {
-    action.addEventListener("click", () => {
+    action.addEventListener("click", async () => {
         clearModal();
 
-        if (action.dataset.action === "ban") loadBanForm();
-        if (action.dataset.action === "kick") loadKickForm();
-        if (action.dataset.action === "community-service") loadCommunityServiceForm();
-    
-        openModal();
+        let open = true;
+
+        switch (action.dataset.action) {
+            case "ban": loadBanForm(); break;
+            case "kick": loadKickForm(); break;
+            case "community-service": loadCommunityServiceForm(); break;
+            case "heal": await healPlayer(); open = false; break;
+            case "armour": await giveArmourPlayer(); open = false; break;
+            default: open = false;
+        }
+
+        if (open) openModal();
     });
 });
 </script>
