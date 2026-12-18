@@ -11,11 +11,6 @@ if (!$isFromServer) {
 }
 
 require __DIR__ . "/../../../config.php";
-$cacheFile = __DIR__ . "/../../../cache/apidata.json";
-
-if (file_exists($cacheFile)) {
-    $cacheData = file_get_contents($cacheFile);
-}
 
 $data = json_decode(file_get_contents("php://input"));
 
@@ -35,6 +30,4 @@ $options = [
 
 $context = stream_context_create($options);
 $response = file_get_contents($url, false, $context);
-$result = json_decode($response);
-
-print_r($result);
+print_r($response);

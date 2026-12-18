@@ -75,31 +75,8 @@ addDataUpdater(function() {
     <div class="modal-container hidden preload">
         <div class="modal">
             <div class="close">X</div>
-            <div class="modal-title">Ban player</div>
-            <div class="modal-content">
-                <form id="ban-form">
-                    <label for="ban-reason">Ban Reason</label>
-                    <input type="text" name="ban-reason" placeholder="Mass RDM">
-                    
-                    <label for="ban-length">Ban Length</label>
-                    <select name="ban-length">
-                        <option value="1h">1 Hour</option>
-                        <option value="6h">6 Hours</option>
-                        <option value="12h">12 Hours</option>
-                        <option value="1d">1 Day</option>
-                        <option value="3d">3 Days</option>
-                        <option value="1w">1 Week</option>
-                        <option value="1m">1 Month</option>
-                        <option value="p">Permanent</option>
-                        <option value="custom">Custom</option>
-                    </select>
-
-                    <label class="hidden" for="ban-length-custom">Ban Length (custom)</label>
-                    <input class="hidden" type="text" name="ban-length-custom" placeholder="1y 1m 1w 1d 12h 30m 10s">
-                    
-                    <input type="submit" value="Ban Player">
-                </form>
-            </div>
+            <div class="modal-title"></div>
+            <div class="modal-content"></div>
         </div>
     </div>
 
@@ -658,158 +635,13 @@ addDataUpdater(function() {
                                 action.addEventListener("click", function(event) {
                                     clearModal();
                                     if (action.getAttribute("data-action") == "ban") {
-                                        modalTitle.textContent = `Ban player (${playerData.id})`;
-                                        modalContent.innerHTML = `
-<form id="ban-form">
-    <label for="ban-reason">Ban Reason</label>
-    <input type="text" name="ban-reason" placeholder="Mass RDM">
-
-    <label for="ban-length">Ban Length</label>
-    <select name="ban-length">
-        <option value="1h">1 Hour</option>
-        <option value="6h">6 Hours</option>
-        <option value="12h">12 Hours</option>
-        <option value="1d">1 Day</option>
-        <option value="3d">3 Days</option>
-        <option value="1w">1 Week</option>
-        <option value="1m">1 Month</option>
-        <option value="p">Permanent</option>
-        <option value="custom">Custom</option>
-    </select>
-
-    <label class="hidden" for="ban-length-custom">Ban Length (custom)</label>
-    <input class="hidden" type="text" name="ban-length-custom" placeholder="1y 1M 1w 1d 12h 10m">
-
-    <label for="additional-info">Additional info</label>
-    <input type="text" name="additional-info" placeholder="clip URL">
-    
-    <input type="submit" value="Ban Player">
-</form>`;
-                                        const banForm = modalContent.querySelector("form#ban-form");
-                                        const banReasonEl = banForm.querySelector("input[name=ban-reason]");
-                                        const banLengthEl = modalContent.querySelector("select[name=ban-length]");
-                                        const customBanLengthEls = modalContent.querySelectorAll("label[for=ban-length-custom], input[name=ban-length-custom]");
-                                        const customBanLengthInput = customBanLengthEls[1];
-                                        const additionalInfoEl = banForm.querySelector("input[name=additional-info]");
-                                        const banFormSubmit = banForm.querySelector("input[type=submit]");
-                                        let banFormChanged = false;
-                                        function isValidBanLength() {
-                                            let stringValue = customBanLengthInput.value;
-                                            if (banLengthEl.value != "custom") {
-                                                stringValue = banLengthEl.value;
-                                            }
-                                            const values = stringValue.split(" ");
-                                            let valid = true;
-                                            let timeInHours = 0;
-                                            values.forEach(value => {
-                                                const chars = value.split('');
-                                                let time = "";
-                                                let type = "";
-                                                for (let index = 0; index < chars.length; index++) {
-                                                    const char = chars[index];
-                                                    if(!isNaN(Number.parseInt(char))) {
-                                                        time += char;
-                                                    } else {
-                                                        const validTypes = {
-                                                            "m": 1 / 60,
-                                                            "h": 1,
-                                                            "d": 24,
-                                                            "w": 24 * 7,
-                                                            "M": 24 * 30,
-                                                            "y": 24 * 365
-                                                        }
-                                                        if (!validTypes[char.toLowerCase()]) {
-                                                            valid = false;
-                                                            break;
-                                                        }
-                                                        if (type == "") {
-                                                            if (char == "M") {
-                                                                timeInHours += time * validTypes[char];
-                                                            } else {
-                                                                timeInHours += time * validTypes[char.toLowerCase()];
-                                                            }
-                                                            type = char;
-                                                        }
-                                                    }
-                                                }
-                                                if (value != "" && (time == "" || type == "")) {
-                                                    valid = false;
-                                                }
-                                            });
-                                            if (stringValue == ""){
-                                                valid = false;
-                                            };
-                                            if (valid) {
-                                                if (timeInHours > 24 * 365 * 10) {
-                                                    timeInHours = 24 * 365 * 10;
-                                                }
-                                                return timeInHours;
-                                            } else {
-                                                return valid;
-                                            }
-                                        }
-                                        banReasonEl.addEventListener("input", function(event) {
-                                            banReasonEl.classList.toggle("changes", banReasonEl.value != "");
-                                            banFormChanged = banReasonEl.value != "";
-                                            if (banLengthEl.value == "custom") {
-                                                banFormChanged = banFormChanged && isValidBanLength();
-                                            }
-
-                                            banFormSubmit.classList.toggle("changes", banFormChanged)
-                                        })
-                                        banLengthEl.addEventListener("change", function(event) {
-                                            banFormChanged = banReasonEl.value != "";
-                                            if (banLengthEl.value == "custom") {
-                                                customBanLengthEls.forEach(el => {
-                                                    el.classList.remove("hidden");
-                                                });
-                                                banFormChanged = banFormChanged && isValidBanLength();
-                                            } else {
-                                                customBanLengthEls.forEach(el => {
-                                                    el.classList.add("hidden");
-                                                });
-                                            }
-                                            banFormSubmit.classList.toggle("changes", banFormChanged)
-                                        })
-                                        customBanLengthInput.addEventListener("input", function(event) {
-                                            const isValid = isValidBanLength();
-                                            banFormChanged = banReasonEl.value != "" && isValid;
-                                            customBanLengthInput.classList.toggle("invalid", !isValid)
-                                            banFormSubmit.classList.toggle("changes", banFormChanged)
-                                        })
-                                        banForm.addEventListener("submit", async function(event) {
-                                            event.preventDefault();
-                                            timeInHours = isValidBanLength();
-
-                                            if (banLengthEl.value == "p") {
-                                                timeInHours = 10 * 24 * 365;
-                                            }
-                                            if (!timeInHours || banReasonEl.value == "") return;
-                                            console.log(timeInHours);
-                                            
-                                            const url = new URL("http://localhost:5173/velora-dashboard/api/server/action/");
-                                            const response = await fetch(url, {
-                                                method: "POST",
-                                                headers: {
-                                                    "Content-Type": "application/json",
-                                                },
-                                                body: JSON.stringify({
-                                                    action: "ban-player",
-                                                    playerId: playerData.id,
-                                                    reason: banReasonEl.value,
-                                                    time: timeInHours,
-                                                    additional_info: additionalInfoEl.value,
-                                                }),
-                                            });
-                                            const text = await response.text();
-                                            console.log("Response body:", text);
-                                            await setServerData();
-                                        })
+                                        loadBanForm();
                                     }
                                     openModal();
                                 })
                             });
                         </script>
+                        <?php require "forms/ban/script.php"; ?>
                     </div>
                     <div class="page" id="inventory">
                         <div class="title">
@@ -968,6 +800,7 @@ addDataUpdater(function() {
             </div>
         </div>
     </main>
+	<?php include_once __DIR__ . '/../includes/notifications.php'; ?>
 </div>
 
 <script>
@@ -998,5 +831,7 @@ filters.forEach(filter => {
     }
 });
 </script>
+
+<?php include_once __DIR__ . '/action.php'; ?>
 
 <script src="<?php echo BASE_URL . '/assets/script/main.js?v=' . filemtime($_SERVER['DOCUMENT_ROOT'] . parse_url(BASE_URL, PHP_URL_PATH) . '/assets/script/main.js'); ?>"></script>

@@ -239,3 +239,82 @@ body {
         }
     }
 }
+
+@keyframes slideInNotification {
+    from {
+        transform: translateX(100%);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slideOutNotification {
+    from {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    to {
+        transform: translateX(100%);
+        opacity: 0;
+        display: none;
+    }
+}
+
+#notifications {
+    position: absolute;
+    pointer-events: none;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+
+    display: flex;
+    flex-direction: column;
+    align-items: end;
+    justify-content: end;
+    gap: 5px;
+    overflow: hidden;
+
+    padding: 10px 15px;
+
+    .notification {
+        pointer-events: auto;
+        background-color: #131212a7;
+        padding: 5px 10px;
+        border-radius: 2px;
+        border: 1px solid var(--background-color);
+        backdrop-filter: blur(2px);
+
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+
+        animation: slideInNotification 1s forwards;
+
+        &.slideOut {
+            animation: slideOutNotification .35s forwards;
+        }
+
+        .bar {
+            position: relative;
+            display: block;
+            width: 100%;
+            background-color: var(--border-color-2);
+            height: 2px;
+            border-radius: 10px;
+
+            .progress {
+                position: absolute;
+                height: 100%;
+                width: 0%;
+                background-color: red;
+                border-radius: 10px;
+
+                transition: width cubic-bezier(0.175, 0.885, 0.32, 1.275) .25s;
+            }
+        }
+    }
+}
