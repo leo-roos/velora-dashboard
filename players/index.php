@@ -111,6 +111,12 @@ addDataUpdater(function() {
                 closeModal();
             }
         })
+       
+        document.addEventListener('keydown', (event) => {
+            if (event.key === "Escape" && modalCleared == false) {
+                closeModal()
+            }
+        });
     </script>
     
     <?php include_once __DIR__ . '/../includes/sidebar.php'; ?>
@@ -628,20 +634,7 @@ addDataUpdater(function() {
                             <button class="action">example</button>
                         </div>
 
-                        <script>
-                            const actions = document.querySelectorAll(".page#overview .action");
-
-                            actions.forEach(action => {
-                                action.addEventListener("click", function(event) {
-                                    clearModal();
-                                    if (action.getAttribute("data-action") == "ban") {
-                                        loadBanForm();
-                                    }
-                                    openModal();
-                                })
-                            });
-                        </script>
-                        <?php require "forms/ban/script.php"; ?>
+                        <?php require_once "forms/index.php"; ?>
                     </div>
                     <div class="page" id="inventory">
                         <div class="title">
