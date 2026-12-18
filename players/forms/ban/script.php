@@ -104,7 +104,6 @@ function loadBanForm() {
             timeInHours = 10 * 24 * 365;
         }
         if (!timeInHours || banReasonEl.value == "") return;
-        console.log(timeInHours);
 
         const actionData = {
             playerId: playerData.id,
@@ -112,17 +111,15 @@ function loadBanForm() {
             time: timeInHours,
             additional_info: additionalInfoEl.value,
         }
-        const json = await sendAction("ban-player", actionData, (response) => {
-            return false;
-        }, (response) => {
-            return false;
-        });
+        const json = await sendAction("ban-player", actionData);
         console.log("Response body:", json);
 
         if (json.data.code == "PLAYER_BANNED") {
             console.log(json.message)
             createNotification("Player banned", "You have banned Leo for 7 days.", 1000);
         }
+
+        closeModal();
 
         await setServerData();
     })
