@@ -71,6 +71,8 @@ addDataUpdater(function() {
 })
 </script>
 
+<?php require_once "functions.php" ?>
+
 <div id="container">
     <div class="modal-container hidden preload">
         <div class="modal">
@@ -225,8 +227,35 @@ addDataUpdater(function() {
                                 src="https://cdn.discordapp.com/avatars/485097247420317708/c7714d4a467ce699f5d07e719f1e0813.png?size=1024">
                         </div>
                         <div class="right">
-                            <div class="name"><?php echo htmlspecialchars($playerData->name) ?></div>
-                            <div class="id">Player Id: <?php echo htmlspecialchars($playerData->id) ?></div>
+                            <div class="player">
+                                <div class="name"><?php echo htmlspecialchars($playerData->name) ?></div>
+                                <div class="id">Player Id: <?php echo htmlspecialchars($playerData->id) ?></div>
+                            </div>
+
+                            <div class="badges">
+                                <?php include "badges/admin.php"; ?>
+                                <?php include "badges/banned.php"; ?>
+                                <?php include "badges/community-service.php"; ?>
+                                <?php include "badges/vip.php"; ?>
+                            </div>
+
+                            <script>
+                                const badgesEl = document.querySelector(".content.player .container .page-container .info .right .badges");
+                                badgesEl.innerHTML = "";
+                                const badges = {
+                                    "admin": `<?php include "badges/admin.php" ?>`,
+                                    "banned": `<?php include "badges/banned.php" ?>`,
+                                    "community-service": `<?php include "badges/community-service.php" ?>`,
+                                    "vip": `<?php include "badges/vip.php" ?>`,
+                                };
+
+                                const isCommunityService = hasCommunityService(playerData.id);
+                                if (isCommunityService) {
+                                    const element = badges["community-service"];
+                                    badgesEl.innerHTML += element;
+                                    badgesEl.querySelector(".community-service").textContent = `Community Service (${isCommunityService}x left)`;
+                                }
+                            </script>
                         </div>
                     </div>
 
