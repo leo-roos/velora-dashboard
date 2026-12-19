@@ -102,9 +102,9 @@ addDataUpdater(function() {
             case "recentBansList":
                 content = card.querySelector(".content");
                 innerHTML = "";
-                serverData.recentBans.forEach(player => {
+                serverData.recentBans.forEach(ban => {
                     innerHTML += `
-                    <a href="players/${player.id}" class="item">${player.name} (${player.id})</a>
+                    <a href="bans/${ban.id}" class="item">${ban.player_name} (${ban.ban_reason}) expires </a>
                     `;
                 });
                 if (content.innerHTML != innerHTML) {
