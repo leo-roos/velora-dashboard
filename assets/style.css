@@ -646,7 +646,6 @@ body {
 .dashboard .content.player .title, .page-container .page#inventory .title {
   display: flex;
   flex-direction: row;
-  align-items: center;
 }
 .dashboard .content.player .title .right, .page-container .page#inventory .title .right {
   margin-left: auto;

@@ -92,6 +92,36 @@ $_SESSION['discord_data'] = $resultsUser;
 $_SESSION['discord_data']['discriminator'] ??= '0';
 $_SESSION['valid_till'] = time() + $results['expires_in'];
 
+$data = [
+	"discord_id" => $resultsUser["id"],
+];
+$url = "https://fivem.lajo.dev/velora/api/get-player";
+$options = [
+    "http" => [
+        "method" => "POST",
+        "header" =>
+            "Authorization: Bearer " . API_KEY . "\r\n" .
+            "Content-Type: application/json\r\n" .
+            "Accept: application/json\r\n",
+        "content" => json_encode($data),
+    ]
+];
+
+$context = stream_context_create($options);
+$response = file_get_contents($url, false, $context);
+$data = json_decode($response);
+if (isset($data->data->player_id)) {
+	$_SESSION["player_id"] = $data->data->player_id;
+} else {
+	$message = "Invalid discord ID. Please contact the developer.";
+	if (isset($data->message)) {
+		$message = $data->message;
+	}
+	echo $message;
+	session_unset();
+	session_destroy();
+	exit();
+}
 
 // Add the user to the Discord server using the bot token
 // $urlUser = "https://discord.com/api/v10/guilds/" . DISCORD_GUILD_ID . "/members/" . $_SESSION['user_id'];

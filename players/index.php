@@ -258,6 +258,7 @@ addDataUpdater(function() {
 
 <script>
 let activeFilter = "overview";
+// let activeFilter = "identifiers";
 // let activeFilter = "inventory";
 const pageTitle = document.querySelector(".content.player .title");
 const filters = document.querySelectorAll(".content.player .filters .filter");

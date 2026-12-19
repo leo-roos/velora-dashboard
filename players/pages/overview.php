@@ -4,7 +4,7 @@
         "id" => "health-status",
         "title" => "Health",
         "icon" => "fa-light fa-heart",
-        "progress" => ($playerData->health/$playerData->maxHealth)*100,
+        "progress" => ($playerData->health/$playerData->max_health)*100,
         "progress_color" => "#ff0000",
     ]) ?>
 
@@ -14,7 +14,7 @@
         const healthStatusText = healthStatusValue.querySelector(".text");
         const healthStatusBar = healthStatusValue.querySelector(".bar .progress");
         addDataUpdater(function() {
-            let health = Math.round((playerData.health/playerData.maxHealth)*100);
+            let health = Math.round((playerData.health/playerData.max_health)*100);
             healthStatusText.textContent = `${health}%`;
             healthStatusBar.style.width = `${health}%`;
         })
@@ -25,7 +25,7 @@
         "id" => "armour-status",
         "title" => "Armour",
         "icon" => "fa-light fa-shield",
-        "progress" => ($playerData->health/$playerData->maxHealth)*100,
+        "progress" => ($playerData->health/$playerData->max_health)*100,
         "progress_color" => "#004cff",
     ]) ?>
 
@@ -35,7 +35,7 @@
         const armourStatusText = armourStatusValue.querySelector(".text");
         const armourStatusBar = armourStatusValue.querySelector(".bar .progress");
         addDataUpdater(function() {
-            let armour = Math.round((playerData.health/playerData.maxHealth)*100);
+            let armour = Math.round((playerData.health/playerData.max_health)*100);
             armourStatusText.textContent = `${armour}%`;
             armourStatusBar.style.width = `${armour}%`;
         })
@@ -370,9 +370,9 @@
     <button class="action"></button>
 </div>
 <div class="row column-6">
+    <button data-action="revive" class="action">Revive</button>
     <button data-action="heal" class="action">Heal</button>
     <button data-action="armour" class="action">Full armour</button>
-    <button class="action">example</button>
     <button class="action">example</button>
     <button class="action">example</button>
     <button class="action">example</button>
