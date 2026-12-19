@@ -14,7 +14,7 @@ require __DIR__ . "/../../../config.php";
 
 session_start();
 $data = json_decode(file_get_contents("php://input"));
-$data->player_id = $_SESSION["player_id"];
+$data->staff_id = $_SESSION["player_id"];
 
 header('Content-Type: application/json; charset=utf-8');
 $url = "https://fivem.lajo.dev/velora/api/action";
