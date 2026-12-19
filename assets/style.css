@@ -436,6 +436,33 @@ body {
   padding: 10px;
 }
 
+.player-identifiers {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.player-identifiers .identifier {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+}
+.player-identifiers button {
+  cursor: pointer;
+  background-color: var(--background-color);
+  border: 1px solid var(--border-color);
+  padding: 5px 10px;
+  border-radius: 5px;
+  color: #fff;
+}
+.player-identifiers button:hover, .player-identifiers button:focus-visible {
+  outline: none;
+  background-color: var(--border-color);
+}
+.player-identifiers button {
+  transition: cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
+}
+
 .dashboard .content.player {
   display: flex;
   flex-direction: row;
