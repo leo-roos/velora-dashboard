@@ -22,7 +22,7 @@ $usersArray = [];
 
 <div class="users">
     <div class="title">
-        Användarkonton
+        Admin accounts
     </div>
     <div class="items">
         <?php
