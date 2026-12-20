@@ -1,7 +1,7 @@
 @use "mainDashboard";
 @use "playersDashboard";
 @use "playerDashboard";
-@use "logBookDashboard";
+@use "logbook/index";
 
 .dashboard {
     display: flex;
