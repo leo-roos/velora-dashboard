@@ -9,15 +9,14 @@ if (!isset($_SESSION['discord_data'])) {
 }
 
 $splittedString = explode("/", parse_url($_SERVER['REQUEST_URI'], PHP_URL_PATH));
-if (!isset($splittedString[4])) {
+if (!isset($splittedString[3])) {
     header("Location: " . BASE_URL . "/?page=logbook");
     exit();
 }
 
-$actionType = filter_var($splittedString[3], FILTER_SANITIZE_STRING);
-$actionId = intval(filter_var($splittedString[4], FILTER_SANITIZE_NUMBER_INT));
+$actionId = intval(filter_var($splittedString[3], FILTER_SANITIZE_NUMBER_INT));
 
-if (!isset($actionType) || !isset($actionId) || empty($actionId) || $actionId == 0) {
+if (!isset($actionId) || empty($actionId) || $actionId == 0) {
     header("Location: " . BASE_URL . "/?page=logbook");
     exit();
 }
@@ -99,7 +98,7 @@ function addDataUpdater(func) {
                 <div class="stat">
                     <script>
                         const statEl = document.currentScript.parentElement;
-                        const actionDate = new Date(logData.action_date);
+                        const actionDate = new Date(logData.action_date * 1000);
                         const dateToday = new Date();
                         
                         const diffInSeconds = Math.floor((Date.now() - actionDate) / 1000);

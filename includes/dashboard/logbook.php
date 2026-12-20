@@ -68,8 +68,8 @@ function updateLogs() {
             );
         })
         .forEach((log) => {
-            const actionInfoURL = `logs/bans/${log.action_id}`;
-            const actionDate = new Date(log.action_date);
+            const actionInfoURL = `logs/${log.action_id}`;
+            const actionDate = new Date(log.action_date * 1000);
             const pad = (number) => String(number).padStart(2, '0');
             const dateLabel = `${actionDate.getFullYear()}-${pad(actionDate.getMonth() + 1)}-${pad(actionDate.getDate())} ${pad(actionDate.getHours())}:${pad(actionDate.getMinutes())}:${pad(actionDate.getSeconds())}`;
 
