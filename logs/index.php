@@ -99,8 +99,7 @@ function addDataUpdater(func) {
                 <div class="stat">
                     <script>
                         const statEl = document.currentScript.parentElement;
-                        const datetime = logData.action_date;
-                        const actionDate = new Date(datetime);
+                        const actionDate = new Date(logData.action_date);
                         const dateToday = new Date();
                         
                         const diffInSeconds = Math.floor((Date.now() - actionDate) / 1000);
@@ -126,10 +125,11 @@ function addDataUpdater(func) {
                         }
                         
                         let dateLabel = "Today";
+                        const pad = (number) => String(number).padStart(2, '0');
                         if (`${actionDate.getFullYear()}${actionDate.getMonth()}${actionDate.getDate()}` != `${dateToday.getFullYear()}${dateToday.getMonth()}${dateToday.getDate()}`) {
-                            dateLabel = `${actionDate.getFullYear()}-${actionDate.getMonth() + 1}-${actionDate.getDate()}`;
+                            dateLabel = `${actionDate.getFullYear()}-${pad(actionDate.getMonth() + 1)}-${pad(actionDate.getDate())}`;
                         }
-                        dateLabel += ` ${actionDate.getHours()}:${actionDate.getMinutes()}${actionDate.getSeconds()}`;
+                        dateLabel += ` ${pad(actionDate.getHours())}:${pad(actionDate.getMinutes())}:${pad(actionDate.getSeconds())}`;
                         
                         statEl.textContent = `${dateLabel} (~ ${timeLabel} ago)`;
                     </script>

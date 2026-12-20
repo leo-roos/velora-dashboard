@@ -69,13 +69,17 @@ function updateLogs() {
         })
         .forEach((log) => {
             const actionInfoURL = `logs/bans/${log.action_id}`;
+            const actionDate = new Date(log.action_date);
+            const pad = (number) => String(number).padStart(2, '0');
+            const dateLabel = `${actionDate.getFullYear()}-${pad(actionDate.getMonth() + 1)}-${pad(actionDate.getDate())} ${pad(actionDate.getHours())}:${pad(actionDate.getMinutes())}:${pad(actionDate.getSeconds())}`;
+
             innerHTML += `
                 <a href="${actionInfoURL}" class="row item">
                     <div class="cell">${log.action_id}</div>
                     <div class="cell">${actionLabels[log.type] || log.type}</div>
                     <div class="cell">${log.staff_name}</div>
                     <div class="cell">${log.target_name || ""}</div>
-                    <div class="cell">2026-12-20</div>
+                    <div class="cell">${dateLabel}</div>
                 </a>
             `;
         });
