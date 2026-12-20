@@ -103,8 +103,31 @@ addDataUpdater(function() {
                 content = card.querySelector(".content");
                 innerHTML = "";
                 serverData.recentBans.forEach(ban => {
+                    const diffInSeconds = Math.floor((ban.banned_till - Date.now()) / 1000);
+                    let timeLeftLabel = "Expired";
+
+                    const units = [
+                        { name: "year", seconds: 31536000 },
+                        { name: "month", seconds: 2592000 },
+                        { name: "day", seconds: 86400 },
+                        { name: "hour", seconds: 3600 },
+                        { name: "minute", seconds: 60 },
+                        { name: "second", seconds: 1 }
+                    ];
+
+                    if (diffInSeconds > 0) {
+                        for (const unit of units) {
+                            const value = Math.floor(diffInSeconds / unit.seconds);
+                            if (value >= 1) {
+                                timeLeftLabel = `${value} ${unit.name}${value > 1 ? "s" : ""}`;
+                                break;
+                            }
+                        }
+                    }
+
+                    console.log(timeLeftLabel);
                     innerHTML += `
-                    <a href="bans/${ban.id}" class="item">${ban.player_name} (${ban.ban_reason}) expires </a>
+                        <a href="bans/${ban.id}" class="item">${ban.player_name} (${ban.ban_reason}) expires in ${timeLeftLabel}</a>
                     `;
                 });
                 if (content.innerHTML != innerHTML) {
