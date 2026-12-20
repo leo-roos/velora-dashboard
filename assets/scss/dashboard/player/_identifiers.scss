@@ -1,0 +1,29 @@
+.player-identifiers {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    .identifier {
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
+        align-items: center;
+    }
+
+    button {
+        cursor: pointer;
+        background-color: var(--background-color);
+        border: 1px solid var(--border-color);
+        padding: 5px 10px;
+        border-radius: 5px;
+        color: #fff;
+
+        &:hover,
+        &:focus-visible {
+            outline: none;
+            background-color: var(--border-color);
+        }
+
+        transition: cubic-bezier(0.175, 0.885, 0.32, 1.275) .25s;
+    }
+}

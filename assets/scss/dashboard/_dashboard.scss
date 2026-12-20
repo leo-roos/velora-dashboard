@@ -1,5 +1,6 @@
 @use "mainDashboard";
 @use "playersDashboard";
+@use "playerDashboard";
 
 .dashboard {
     display: flex;
@@ -49,7 +50,7 @@
             gap: 5px;
             flex: 1;
 
-            .online {
+            & > div {
                 display: flex;
                 flex-direction: row;
                 align-items: center;

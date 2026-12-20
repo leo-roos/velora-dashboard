@@ -1,0 +1,35 @@
+<?php
+$isFromServer = $_SERVER['REMOTE_ADDR'] === $_SERVER['SERVER_ADDR'] || $_SERVER['REMOTE_ADDR'] === '127.0.0.1' || $_SERVER['REMOTE_ADDR'] === '::1';
+if (!$isFromServer) {
+    session_start();
+    if (!isset($_SESSION['discord_data'])) {
+        http_response_code(401);
+        header('Content-Type: application/json; charset=utf-8');
+        echo json_encode(["error" => "Unauthorized", "message" => "Du måste vara inloggad."]);
+        exit();
+    }
+}
+
+require __DIR__ . "/../../../config.php";
+
+session_start();
+$data = json_decode(file_get_contents("php://input"));
+$data->staff_id = $_SESSION["player_id"];
+
+header('Content-Type: application/json; charset=utf-8');
+$url = "https://fivem.lajo.dev/velora/api/action";
+
+$options = [
+    "http" => [
+        "method" => "POST",
+        "header" =>
+            "Authorization: Bearer " . API_KEY . "\r\n" .
+            "Content-Type: application/json\r\n" .
+            "Accept: application/json\r\n",
+        "content" => json_encode($data),
+    ]
+];
+
+$context = stream_context_create($options);
+$response = file_get_contents($url, false, $context);
+print_r($response);

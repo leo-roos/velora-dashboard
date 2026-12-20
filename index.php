@@ -53,6 +53,8 @@ $serverData = json_decode($serverData);
 			echo '</div>';
 		?>
 	</main>
+	
+	<?php include_once __DIR__ . '/includes/notifications.php'; ?>
 </div>
 
 <script src="<?php echo BASE_URL . '/assets/script/main.js?v=' . filemtime($_SERVER['DOCUMENT_ROOT'] . parse_url(BASE_URL, PHP_URL_PATH) . '/assets/script/main.js'); ?>"></script>
