@@ -1,0 +1,106 @@
+.dashboard .content.logbook {
+    gap: 10px;
+
+    & > .title {
+        font-size: 16px;
+        font-weight: 500;
+    }
+
+    table tr th {
+        text-align: start;
+    }
+
+    table tr th:last-child,
+    table tr td:last-child {
+        text-align: end;
+    }
+
+    overflow-y: hidden;
+
+    #logbook-container {
+        border: 1px solid var(--border-color);
+        width: 100%;
+        border-radius: 5px;
+        padding: 10px;
+        height: fit-content;
+
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+
+        display: flex;
+        flex-direction: column;
+
+        position: relative;
+        overflow-y: auto;
+
+        .logbook-table {
+            display: table;
+            width: 100%;
+
+            .item {
+                display: table-row;
+                cursor: pointer;
+
+                padding: 10px;
+                border-radius: 5px;
+                border: 1px solid transparent;
+                transition: background-color cubic-bezier(0.175, 0.885, 0.32, 1.275) .25s;
+
+                &:hover {
+                    border-color: var(--border-color);
+                    background-color: var(--background-color);
+
+                    i,
+                    .label {
+                        color: #fff;
+                    }
+                }
+
+                .cell {
+                    border-top: 1px solid transparent;
+                    border-bottom: 1px solid transparent;
+                    transition: background-color .25s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                        border-color .25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+                    &:first-child {
+                        border-left: 1px solid transparent;
+                        border-top-left-radius: 5px;
+                        border-bottom-left-radius: 5px;
+                    }
+
+                    &:last-child {
+                        border-right: 1px solid transparent;
+                        border-top-right-radius: 5px;
+                        border-bottom-right-radius: 5px;
+                    }
+                }
+
+                &:hover {
+                    .cell {
+                        border-color: var(--border-color);
+                        background-color: var(--background-color);
+                    }
+
+                    i,
+                    .label {
+                        color: #fff;
+                    }
+                }
+            }
+
+            .row {
+                display: table-row;
+            }
+
+            .cell {
+                display: table-cell;
+                padding: 8px;
+            }
+        }
+
+        .no-content {
+            padding: 10px;
+        }
+    }
+}

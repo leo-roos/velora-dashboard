@@ -818,6 +818,92 @@ body {
   pointer-events: none;
 }
 
+.dashboard .content.logbook {
+  gap: 10px;
+}
+.dashboard .content.logbook > .title {
+  font-size: 16px;
+  font-weight: 500;
+}
+.dashboard .content.logbook table tr th {
+  text-align: start;
+}
+.dashboard .content.logbook table tr th:last-child,
+.dashboard .content.logbook table tr td:last-child {
+  text-align: end;
+}
+.dashboard .content.logbook {
+  overflow-y: hidden;
+}
+.dashboard .content.logbook #logbook-container {
+  border: 1px solid var(--border-color);
+  width: 100%;
+  border-radius: 5px;
+  padding: 10px;
+  height: -moz-fit-content;
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-y: auto;
+}
+.dashboard .content.logbook #logbook-container .logbook-table {
+  display: table;
+  width: 100%;
+}
+.dashboard .content.logbook #logbook-container .logbook-table .item {
+  display: table-row;
+  cursor: pointer;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  transition: background-color cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
+}
+.dashboard .content.logbook #logbook-container .logbook-table .item:hover {
+  border-color: var(--border-color);
+  background-color: var(--background-color);
+}
+.dashboard .content.logbook #logbook-container .logbook-table .item:hover i,
+.dashboard .content.logbook #logbook-container .logbook-table .item:hover .label {
+  color: #fff;
+}
+.dashboard .content.logbook #logbook-container .logbook-table .item .cell {
+  border-top: 1px solid transparent;
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+.dashboard .content.logbook #logbook-container .logbook-table .item .cell:first-child {
+  border-left: 1px solid transparent;
+  border-top-left-radius: 5px;
+  border-bottom-left-radius: 5px;
+}
+.dashboard .content.logbook #logbook-container .logbook-table .item .cell:last-child {
+  border-right: 1px solid transparent;
+  border-top-right-radius: 5px;
+  border-bottom-right-radius: 5px;
+}
+.dashboard .content.logbook #logbook-container .logbook-table .item:hover .cell {
+  border-color: var(--border-color);
+  background-color: var(--background-color);
+}
+.dashboard .content.logbook #logbook-container .logbook-table .item:hover i,
+.dashboard .content.logbook #logbook-container .logbook-table .item:hover .label {
+  color: #fff;
+}
+.dashboard .content.logbook #logbook-container .logbook-table .row {
+  display: table-row;
+}
+.dashboard .content.logbook #logbook-container .logbook-table .cell {
+  display: table-cell;
+  padding: 8px;
+}
+.dashboard .content.logbook #logbook-container .no-content {
+  padding: 10px;
+}
+
 .dashboard {
   display: flex;
   flex-direction: column;
@@ -830,7 +916,7 @@ body {
 .dashboard > .content, .dashboard > .header {
   padding: 15px;
 }
-.dashboard .header {
+.dashboard > .header {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -838,30 +924,30 @@ body {
   border-bottom: 1px solid var(--border-color);
   box-sizing: content-box;
 }
-.dashboard .header .left {
+.dashboard > .header .left {
   display: flex;
   flex-direction: row;
   gap: 10px;
   align-items: center;
   color: rgba(255, 255, 255, 0.7294117647);
 }
-.dashboard .header .left .breadcrumbs {
+.dashboard > .header .left .breadcrumbs {
   display: flex;
   flex-direction: row;
   gap: 5px;
 }
-.dashboard .header .left .breadcrumbs .breadcrumb::before {
+.dashboard > .header .left .breadcrumbs .breadcrumb::before {
   content: "/";
   margin-right: 5px;
 }
-.dashboard .header .right {
+.dashboard > .header .right {
   display: flex;
   flex-direction: row;
   justify-content: end;
   gap: 5px;
   flex: 1;
 }
-.dashboard .header .right > div {
+.dashboard > .header .right > div {
   display: flex;
   flex-direction: row;
   align-items: center;
