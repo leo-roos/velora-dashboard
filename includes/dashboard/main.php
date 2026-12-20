@@ -125,9 +125,8 @@ addDataUpdater(function() {
                         }
                     }
 
-                    console.log(timeLeftLabel);
                     innerHTML += `
-                        <a href="bans/${ban.id}" class="item">${ban.player_name} (${ban.ban_reason}) expires in ${timeLeftLabel}</a>
+                        <a href="logs/${ban.action_id}" class="item">${ban.player_name} (${ban.ban_reason}) expires in ${timeLeftLabel}</a>
                     `;
                 });
                 if (content.innerHTML != innerHTML) {
