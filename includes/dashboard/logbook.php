@@ -71,11 +71,11 @@ typeSelect.addEventListener("change", function(event) {
 
 const headerEl = `
     <div class="row header">
-        <div class="cell">ID</div>
-        <div class="cell">Action</div>
-        <div class="cell">Staff</div>
-        <div class="cell">Target</div>
-        <div class="cell">Date</div>
+        <div class="cell id">ID</div>
+        <div class="cell action">Action</div>
+        <div class="cell staff">Staff</div>
+        <div class="cell target">Target</div>
+        <div class="cell date">Date</div>
     </div>
 `;
 
@@ -104,11 +104,11 @@ function updateLogs() {
 
             innerHTML += `
                 <a href="${actionInfoURL}" class="row item">
-                    <div class="cell">${log.action_id}</div>
-                    <div class="cell">${actionLabels[log.type] || log.type}</div>
-                    <div class="cell">${log.staff_name}</div>
-                    <div class="cell">${log.target_name || ""}</div>
-                    <div class="cell">${dateLabel}</div>
+                    <div class="cell id">${log.action_id}</div>
+                    <div class="cell action">${actionLabels[log.type] || log.type}</div>
+                    <div class="cell staff">${log.staff_name}</div>
+                    <div class="cell target">${log.target_name || ""}</div>
+                    <div class="cell date">${dateLabel}</div>
                 </a>
             `;
         });

@@ -4,17 +4,25 @@
     gap: 10px;
 
     & > .title {
-        font-size: 16px;
+        font-size: 18px;
         font-weight: 500;
     }
 
-    table tr th {
-        text-align: start;
-    }
+    .filters {
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
 
-    table tr th:last-child,
-    table tr td:last-child {
-        text-align: end;
+        .filter {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+
+            label {
+                font-size: 14px;
+                font-weight: 400;
+            }
+        }
     }
 
     overflow-y: hidden;
@@ -39,6 +47,24 @@
         .logbook-table {
             display: table;
             width: 100%;
+
+            .cell {
+                &.id {
+                    min-width: 5%;
+                }
+                &.action {
+                    min-width: 20%;
+                }
+                &.staff {
+                    min-width: 25%;
+                }
+                &.target {
+                    min-width: 25%;
+                }
+                &.date {
+                    min-width: 25%;
+                }
+            }
 
             .item {
                 display: table-row;

@@ -830,15 +830,22 @@ body {
   gap: 10px;
 }
 .dashboard .content.logbook > .title {
-  font-size: 16px;
+  font-size: 18px;
   font-weight: 500;
 }
-.dashboard .content.logbook table tr th {
-  text-align: start;
+.dashboard .content.logbook .filters {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
 }
-.dashboard .content.logbook table tr th:last-child,
-.dashboard .content.logbook table tr td:last-child {
-  text-align: end;
+.dashboard .content.logbook .filters .filter {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.dashboard .content.logbook .filters .filter label {
+  font-size: 14px;
+  font-weight: 400;
 }
 .dashboard .content.logbook {
   overflow-y: hidden;
@@ -861,6 +868,21 @@ body {
 .dashboard .content.logbook #logbook-container .logbook-table {
   display: table;
   width: 100%;
+}
+.dashboard .content.logbook #logbook-container .logbook-table .cell.id {
+  min-width: 5%;
+}
+.dashboard .content.logbook #logbook-container .logbook-table .cell.action {
+  min-width: 20%;
+}
+.dashboard .content.logbook #logbook-container .logbook-table .cell.staff {
+  min-width: 25%;
+}
+.dashboard .content.logbook #logbook-container .logbook-table .cell.target {
+  min-width: 25%;
+}
+.dashboard .content.logbook #logbook-container .logbook-table .cell.date {
+  min-width: 25%;
 }
 .dashboard .content.logbook #logbook-container .logbook-table .item {
   display: table-row;
