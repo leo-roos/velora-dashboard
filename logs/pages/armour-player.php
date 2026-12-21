@@ -1,4 +1,3 @@
-<div class="title">Data</div>
 <div class="row column-1">
     <?php renderCard([
         "title" => "Old Armour",

@@ -63,11 +63,9 @@ const dataUpdateFunctions = [];
 function addDataUpdater(func) {
     dataUpdateFunctions.push(func);
 }
-
-// addDataUpdater(function() {
-//     logData = serverData.logs.find((log) => log.action_id == <?php echo $logData->action_id; ?>);
-// })
 </script>
+
+<?php include_once "functions.php"; ?>
 
 <div id="container">
     <?php include_once __DIR__ . '/../includes/sidebar.php'; ?>
@@ -80,60 +78,59 @@ function addDataUpdater(func) {
             </div>
 
             <?php if (isset($logData->staff_name)): ?>
-                <div class="title">Staff name</div>
                 <div class="row column-1">
-                    <div class="stat"><?= $logData->staff_name ?></div>
+                    <?php renderCard([
+                        "title" => "Staff name",
+                        "icon" => "fa-light fa-user",
+                        "value" => $logData->staff_name,
+                    ]) ?>
                 </div>
             <?php endif; ?>
 
             <?php if (isset($logData->target_name)): ?>
-                <div class="title">Target name</div>
                 <div class="row column-1">
-                    <div class="stat"><?= $logData->target_name ?></div>
+                    <?php renderCard([
+                        "title" => "Target name",
+                        "icon" => "fa-light fa-user",
+                        "value" => $logData->target_name,
+                    ]) ?>
                 </div>
             <?php endif; ?>
             
-            <div class="title">Action date</div>
             <div class="row column-1">
-                <div class="stat">
-                    <script>
-                        const statEl = document.currentScript.parentElement;
-                        const actionDate = new Date(logData.action_date * 1000);
-                        const dateToday = new Date();
-                        
-                        const diffInSeconds = Math.floor((Date.now() - actionDate) / 1000);
-                        let timeLabel;
-
-                        const units = [
-                            { name: "year", seconds: 31536000 },
-                            { name: "month", seconds: 2592000 },
-                            { name: "day", seconds: 86400 },
-                            { name: "hour", seconds: 3600 },
-                            { name: "minute", seconds: 60 },
-                            { name: "second", seconds: 1 }
-                        ];
-
-                        if (diffInSeconds > 0) {
-                            for (const unit of units) {
-                                const value = Math.round(diffInSeconds / unit.seconds);
-                                if (value >= 1) {
-                                    timeLabel = `${value} ${unit.name}${value > 1 ? "s" : ""}`;
-                                    break;
-                                }
-                            }
-                        }
-                        
-                        let dateLabel = "Today";
-                        const pad = (number) => String(number).padStart(2, '0');
-                        if (`${actionDate.getFullYear()}${actionDate.getMonth()}${actionDate.getDate()}` != `${dateToday.getFullYear()}${dateToday.getMonth()}${dateToday.getDate()}`) {
-                            dateLabel = `${actionDate.getFullYear()}-${pad(actionDate.getMonth() + 1)}-${pad(actionDate.getDate())}`;
-                        }
-                        dateLabel += ` ${pad(actionDate.getHours())}:${pad(actionDate.getMinutes())}:${pad(actionDate.getSeconds())}`;
-                        
-                        statEl.textContent = `${dateLabel} (~ ${timeLabel} ago)`;
-                    </script>
-                </div>
+                <?php renderCard([
+                    "id" => "action-date",
+                    "icon" => "fa-light fa-calendar",
+                    "title" => "Action date"
+                ]) ?>
             </div>
+            
+            <script>
+                const statValueEl = document.querySelector(".stat#action-date .value");
+                const actionDate = new Date(logData.action_date * 1000);
+                const dateToday = new Date();
+                
+                let diffInSeconds = Math.floor((Date.now() - actionDate) / 1000);
+                let timeLabel;
+
+                if (diffInSeconds > 0) {
+                    for (const unit of units) {
+                        const value = Math.round(diffInSeconds / unit.seconds);
+                        if (value >= 1) {
+                            timeLabel = `${value} ${unit.name}${value > 1 ? "s" : ""}`;
+                            break;
+                        }
+                    }
+                }
+                
+                let dateLabel = "Today";
+                if (`${actionDate.getFullYear()}${actionDate.getMonth()}${actionDate.getDate()}` != `${dateToday.getFullYear()}${dateToday.getMonth()}${dateToday.getDate()}`) {
+                    dateLabel = `${actionDate.getFullYear()}-${pad(actionDate.getMonth() + 1)}-${pad(actionDate.getDate())}`;
+                }
+                dateLabel += ` ${pad(actionDate.getHours())}:${pad(actionDate.getMinutes())}:${pad(actionDate.getSeconds())}`;
+                
+                statValueEl.textContent = `${dateLabel} (~ ${timeLabel} ago)`;
+            </script>
 
             <?php
                 if (file_exists("pages/$logData->type.php")) {
