@@ -65,7 +65,7 @@ function addDataUpdater(func) {
 }
 </script>
 
-<?php include_once "functions.php"; ?>
+<?php require_once "../functions.js.php" ?>
 
 <div id="container">
     <?php include_once __DIR__ . '/../includes/sidebar.php'; ?>

@@ -72,7 +72,7 @@ addDataUpdater(function() {
 </script>
 
 <?php require_once "actions.php" ?>
-<?php require_once "functions.php" ?>
+<?php require_once "../functions.js.php" ?>
 
 <div id="container">
     <div class="modal-container hidden preload">
