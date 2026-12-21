@@ -63,6 +63,10 @@ const dataUpdateFunctions = [];
 function addDataUpdater(func) {
     dataUpdateFunctions.push(func);
 }
+
+addDataUpdater(function() {
+    logData = serverData.logs.find((log) => log.action_id == <?php echo $logData->action_id; ?>);
+})
 </script>
 
 <?php require_once "../functions.js.php" ?>
@@ -141,3 +145,7 @@ function addDataUpdater(func) {
     </main>
     <?php include_once __DIR__ . '/../includes/notifications.php'; ?>
 </div>
+
+<script src="<?php echo BASE_URL . '/assets/script/main.js?v=' . filemtime($_SERVER['DOCUMENT_ROOT'] . parse_url(BASE_URL, PHP_URL_PATH) . '/assets/script/main.js'); ?>"></script>
+
+<?php include_once __DIR__ . "/../includes/footer.php";?>

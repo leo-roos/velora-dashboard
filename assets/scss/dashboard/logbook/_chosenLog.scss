@@ -1,8 +1,14 @@
 .dashboard .content.log {
     gap: 10px;
 
+    overflow-y: auto;
+
     & > .title {
         font-size: 16px;
         font-weight: 500;
+    }
+
+    #edit-actions {
+        width: 100%;
     }
 }

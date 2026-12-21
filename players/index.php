@@ -287,3 +287,5 @@ filters.forEach(filter => {
 </script>
 
 <script src="<?php echo BASE_URL . '/assets/script/main.js?v=' . filemtime($_SERVER['DOCUMENT_ROOT'] . parse_url(BASE_URL, PHP_URL_PATH) . '/assets/script/main.js'); ?>"></script>
+
+<?php include_once __DIR__ . "/../includes/footer.php";?>

@@ -40,4 +40,13 @@ const units = [
 ];
 
 const pad = (number) => String(number).padStart(2, '0');
+
+function formatDateToString(date) {
+    let label = "Today";
+    if (`${date.getFullYear()}${date.getMonth()}${date.getDate()}` != `${dateToday.getFullYear()}${dateToday.getMonth()}${dateToday.getDate()}`) {
+        label = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
+    }
+    label += ` ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
+    return label;
+}
 </script>
