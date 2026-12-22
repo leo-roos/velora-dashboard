@@ -103,36 +103,12 @@ body {
         padding-bottom: 5px;
         
         .item {
-            display: flex;
-            flex-direction: row;
-            align-items: center;
-            gap: 10px;
-
-            cursor: pointer;
-            border-radius: 5px;
-            padding: 5px 10px;
-            border: 1px solid transparent;
-            transition: background-color cubic-bezier(0.175, 0.885, 0.32, 1.275) .25s;
-            text-decoration: none;
-            &.active, &:hover {
-                border-color: var(--border-color);
+            &.active {
+                border-color: var(--border-color-2);
                 background-color: var(--background-color);
                 i, .label {
                     color: #fff;
                 }
-            }
-
-            i {
-                flex-shrink: 0;
-            }
-            .label {
-                font-weight: 500;
-                font-size: 17px;
-                width: fit-content;
-            }
-            i, .label {
-                color: #ffffffba;
-                transition: color cubic-bezier(0.175, 0.885, 0.32, 1.275) .25s;
             }
         }
     }

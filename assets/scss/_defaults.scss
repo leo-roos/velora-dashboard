@@ -1,3 +1,5 @@
+@use 'mixins' as mixins;
+
 select, input {
     background: transparent;
     border: 1px solid var(--border-color);
@@ -47,61 +49,30 @@ input {
     }
 }
 
-input[type=submit], button {
-    cursor: not-allowed;
-    background: transparent;
-    border: 1px solid var(--border-color);
-    padding: 5px 10px;
-    border-radius: 5px;
-    color: #ffffff93;
+// input[type=submit], button {
+//     cursor: not-allowed;
+//     background: transparent;
+//     border: 1px solid var(--border-color);
+//     padding: 5px 10px;
+//     border-radius: 5px;
+//     color: #ffffff93;
 
-    &.changes {
-        cursor: pointer;
-        color: #fff;
-        border-color: var(--border-color-2);
-        background-color: var(--border-color);
+//     &.changes {
+//         cursor: pointer;
+//         color: #fff;
+//         border-color: var(--border-color-2);
+//         background-color: var(--border-color);
 
-        &:hover,
-        &:focus-visible {
-            outline: none;
-            background-color: var(--background-color);
-        }
-    }
+//         &:hover,
+//         &:focus-visible {
+//             outline: none;
+//             background-color: var(--background-color);
+//         }
+//     }
 
-    transition: cubic-bezier(0.175, 0.885, 0.32, 1.275) .25s;
-}
+//     transition: cubic-bezier(0.175, 0.885, 0.32, 1.275) .25s;
+// }
 
 .button {
-    display: flex;
-    flex-direction: row;
-    align-items: center;
-    gap: 10px;
-
-    cursor: pointer;
-    background: transparent;
-    border-radius: 5px;
-    padding: 5px 10px;
-    border: 1px solid var(--border-color);
-    transition: background-color cubic-bezier(0.175, 0.885, 0.32, 1.275) .25s;
-    text-decoration: none;
-    &:hover {
-        border-color: var(--border-color-2);
-        background-color: var(--background-color);
-        i, .label {
-            color: #fff;
-        }
-    }
-
-    i {
-        flex-shrink: 0;
-    }
-    .label {
-        font-weight: 500;
-        font-size: 17px;
-        width: fit-content;
-    }
-    i, .label {
-        color: #ffffffba;
-        transition: color cubic-bezier(0.175, 0.885, 0.32, 1.275) .25s;
-    }
+    @include mixins.button;
 }

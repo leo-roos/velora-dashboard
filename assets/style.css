@@ -48,28 +48,6 @@ input[type=number] {
   -moz-appearance: textfield;
 }
 
-input[type=submit], button {
-  cursor: not-allowed;
-  background: transparent;
-  border: 1px solid var(--border-color);
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: rgba(255, 255, 255, 0.5764705882);
-}
-input[type=submit].changes, button.changes {
-  cursor: pointer;
-  color: #fff;
-  border-color: var(--border-color-2);
-  background-color: var(--border-color);
-}
-input[type=submit].changes:hover, input[type=submit].changes:focus-visible, button.changes:hover, button.changes:focus-visible {
-  outline: none;
-  background-color: var(--background-color);
-}
-input[type=submit], button {
-  transition: cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
-}
-
 .button {
   display: flex;
   flex-direction: row;
@@ -80,15 +58,34 @@ input[type=submit], button {
   border-radius: 5px;
   padding: 5px 10px;
   border: 1px solid var(--border-color);
-  transition: background-color cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
+  transition: background-color cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s, border cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
+}
+.button.no-border {
+  border-color: transparent;
+}
+.button.disabled {
+  cursor: not-allowed;
+  color: rgba(255, 255, 255, 0.5764705882);
+}
+.button {
   text-decoration: none;
 }
-.button:hover {
+.button:hover:not(.button.disabled) {
   border-color: var(--border-color-2);
   background-color: var(--background-color);
 }
-.button:hover i, .button:hover .label {
+.button:hover:not(.button.disabled) i, .button:hover:not(.button.disabled) .label {
   color: #fff;
+}
+.button.changes {
+  cursor: pointer;
+  color: #fff;
+  border-color: var(--border-color-2);
+  background-color: var(--border-color);
+}
+.button.changes:hover, .button.changes:focus-visible {
+  outline: none;
+  background-color: var(--background-color);
 }
 .button i {
   flex-shrink: 0;
@@ -204,37 +201,12 @@ body {
   padding-top: 5px;
   padding-bottom: 5px;
 }
-.sidebar .navigation .item {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 10px;
-  cursor: pointer;
-  border-radius: 5px;
-  padding: 5px 10px;
-  border: 1px solid transparent;
-  transition: background-color cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
-  text-decoration: none;
-}
-.sidebar .navigation .item.active, .sidebar .navigation .item:hover {
-  border-color: var(--border-color);
+.sidebar .navigation .item.active {
+  border-color: var(--border-color-2);
   background-color: var(--background-color);
 }
-.sidebar .navigation .item.active i, .sidebar .navigation .item.active .label, .sidebar .navigation .item:hover i, .sidebar .navigation .item:hover .label {
+.sidebar .navigation .item.active i, .sidebar .navigation .item.active .label {
   color: #fff;
-}
-.sidebar .navigation .item i {
-  flex-shrink: 0;
-}
-.sidebar .navigation .item .label {
-  font-weight: 500;
-  font-size: 17px;
-  width: -moz-fit-content;
-  width: fit-content;
-}
-.sidebar .navigation .item i, .sidebar .navigation .item .label {
-  color: rgba(255, 255, 255, 0.7294117647);
-  transition: color cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
 }
 .sidebar .loggedin {
   display: flex;
@@ -1104,27 +1076,6 @@ body {
 }
 .stat .value form .save {
   margin-left: auto;
-}
-.stat .value form .save button {
-  cursor: not-allowed;
-  background: transparent;
-  border: 1px solid var(--border-color);
-  padding: 5px 10px;
-  border-radius: 5px;
-  color: rgba(255, 255, 255, 0.5764705882);
-}
-.stat .value form .save button.changes {
-  cursor: pointer;
-  color: #fff;
-  border-color: var(--border-color-2);
-  background-color: var(--border-color);
-}
-.stat .value form .save button.changes:hover, .stat .value form .save button.changes:focus-visible {
-  outline: none;
-  background-color: var(--background-color);
-}
-.stat .value form .save button {
-  transition: cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
 }
 .stat.scroll {
   width: calc(50% - 10px);

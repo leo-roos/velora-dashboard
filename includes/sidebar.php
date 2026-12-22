@@ -10,7 +10,7 @@
     </div>
     <nav class="navigation">
         <?php foreach (array_filter(NAVIGATION, function($value) { return !($value['hidden'] ?? false); }) as $item): ?>
-            <a href="<?php echo BASE_URL . ($item["url"] != "/" ? "/?page=" .  $item["url"] : "/"); ?>" class="item <?= $item['url'] === $currentPage ? 'active' : '' ?>">
+            <a class="item button no-border <?= $item['url'] === $currentPage ? 'active' : '' ?>" href="<?php echo BASE_URL . ($item["url"] != "/" ? "/?page=" .  $item["url"] : "/"); ?>">
                 <i class="<?php echo $item["icon"]; ?>"></i>
                 <div class="label"><?php echo $item["title"]; ?></div>
             </a>

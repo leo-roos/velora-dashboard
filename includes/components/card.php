@@ -65,7 +65,7 @@
                     <?php endforeach; ?>
                 </div>
                 <div class="save">
-                    <button type="submit">Save Changes</button>
+                    <button class="button disabled" type="submit">Save Changes</button>
                 </div>
             </form>
             <?php endif; ?>
