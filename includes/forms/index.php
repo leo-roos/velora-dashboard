@@ -1,6 +1,7 @@
-<?php require "ban/script.php"; ?>
-<?php require "kick/script.php"; ?>
+<?php require "ban-player/script.php"; ?>
+<?php require "kick-player/script.php"; ?>
 <?php require "community-service/script.php"; ?>
+<?php require "confirm/script.php"; ?>
 
 <script>
 document.querySelectorAll(".page#overview .action").forEach(action => {

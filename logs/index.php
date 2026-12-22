@@ -72,6 +72,8 @@ addDataUpdater(function() {
 <?php require_once "../functions.js.php" ?>
 
 <div id="container">
+    <?php include_once "../includes/modal.php"; ?>
+    
     <?php include_once __DIR__ . '/../includes/sidebar.php'; ?>
     <main class="dashboard">
         <?php include_once __DIR__ . '/../includes/dashboard/header.php'; ?>
@@ -129,3 +131,4 @@ addDataUpdater(function() {
 <script src="<?php echo BASE_URL . '/assets/script/main.js?v=' . filemtime($_SERVER['DOCUMENT_ROOT'] . parse_url(BASE_URL, PHP_URL_PATH) . '/assets/script/main.js'); ?>"></script>
 
 <?php include_once __DIR__ . "/../includes/footer.php";?>
+<?php require_once __DIR__ . "/../includes/forms/index.php"; ?>

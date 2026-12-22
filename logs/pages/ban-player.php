@@ -165,3 +165,35 @@
         });
     </script>
 </div>
+
+<div class="row column-1" id="remove-ban-row">
+    <?php renderCard([
+        "id" => "remove-ban",
+        "title" => "Remove Ban",
+        "icon" => "fa-light fa-x",
+        "inputs" => [
+            [
+                "title" => "",
+                "type" => "button",
+                "value" => ($logData->actionData->active == 1 ? "Remove" : "Re-activate") . " Ban"
+            ]
+        ],
+    ]) ?>
+    <script>
+        const removeBanButtonEl = document.querySelector(".stat#remove-ban .value .inputs .input input#remove-ban-input");
+
+        function onClick(submitted) {
+            closeModal();
+            if (submitted) {
+                
+                createNotification("aaa", "ahh.", 3000);
+            }
+        }
+
+        removeBanButtonEl.addEventListener("click", function() {
+            clearModal();
+            loadConfirmForm("test", "asdkfaksf", onClick);
+            openModal();
+        })
+    </script>
+</div>

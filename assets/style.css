@@ -53,6 +53,7 @@ input[type=number] {
   flex-direction: row;
   align-items: center;
   gap: 10px;
+  color: #fff;
   cursor: pointer;
   background: transparent;
   border-radius: 5px;
@@ -719,111 +720,6 @@ body {
   background-color: var(--background-color);
 }
 
-@keyframes fadeInModal {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
-}
-@keyframes fadeOutModal {
-  from {
-    opacity: 1;
-  }
-  to {
-    opacity: 0;
-    display: none;
-  }
-}
-.modal-container {
-  z-index: 99999;
-  position: fixed;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: rgba(0, 0, 0, 0.5294117647);
-  backdrop-filter: blur(1px);
-}
-.modal-container.hidden {
-  animation: fadeOutModal 0.5s forwards;
-  pointer-events: none;
-}
-.modal-container:not(.hidden) {
-  animation: fadeInModal 0.5s forwards;
-}
-.modal-container.preload {
-  display: none;
-}
-.modal-container .modal {
-  position: relative;
-  width: 30%;
-  min-height: 10%;
-  background-color: #09090b;
-  border: 1px solid var(--border-color);
-  border-radius: 5px;
-  padding: 15px;
-  backdrop-filter: blur(5px);
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-.modal-container .modal .close {
-  position: absolute;
-  right: 10px;
-  top: 10px;
-  line-height: 1;
-  color: #fff;
-  cursor: pointer;
-  padding: 5px;
-  -webkit-user-select: none;
-     -moz-user-select: none;
-          user-select: none;
-  font-weight: 600;
-  font-size: 20px;
-}
-.modal-container .modal .close:hover {
-  color: red;
-}
-.modal-container .modal .close {
-  transition: color cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
-}
-.modal-container .modal .modal-title {
-  font-weight: 600;
-  font-size: 22px;
-  text-transform: capitalize;
-}
-.modal-container .modal .modal-content {
-  flex-grow: 1;
-}
-.modal-container .modal .modal-content form {
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-}
-.modal-container .modal .modal-content form label, .modal-container .modal .modal-content form input, .modal-container .modal .modal-content form select {
-  max-width: 100%;
-  max-height: 50px;
-  overflow: hidden;
-  transition: all 0.25s ease-in-out;
-}
-.modal-container .modal .modal-content form input[type=submit] {
-  margin-top: auto;
-}
-.modal-container .modal .modal-content form .hidden {
-  max-height: 0;
-  opacity: 0;
-  padding-top: 0;
-  padding-bottom: 0;
-  margin-top: -5px;
-  pointer-events: none;
-}
-
 .dashboard .content.log {
   gap: 10px;
   overflow-y: auto;
@@ -834,6 +730,13 @@ body {
 }
 .dashboard .content.log #edit-actions {
   width: 100%;
+}
+.dashboard .content.log #remove-ban-row .stat#remove-ban .value form .inputs .input input#remove-ban-input {
+  width: -moz-fit-content;
+  width: fit-content;
+}
+.dashboard .content.log #remove-ban-row .stat#remove-ban .value form .save {
+  display: none;
 }
 
 .dashboard .content.logbook {
@@ -1100,4 +1003,139 @@ body {
 .stat .content .item:hover i,
 .stat .content .item:hover .label {
   color: #fff;
+}
+
+@keyframes fadeInModal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes fadeOutModal {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+    display: none;
+  }
+}
+.modal-container {
+  z-index: 99999;
+  position: fixed;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: rgba(0, 0, 0, 0.5294117647);
+  backdrop-filter: blur(1px);
+}
+.modal-container.hidden {
+  animation: fadeOutModal 0.5s forwards;
+  pointer-events: none;
+}
+.modal-container:not(.hidden) {
+  animation: fadeInModal 0.5s forwards;
+}
+.modal-container.preload {
+  display: none;
+}
+.modal-container .modal {
+  position: relative;
+  width: 30%;
+  min-height: 10%;
+  background-color: #09090b;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+  padding: 15px;
+  backdrop-filter: blur(5px);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.modal-container .modal .close {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  line-height: 1;
+  color: #fff;
+  cursor: pointer;
+  padding: 5px;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  font-weight: 600;
+  font-size: 20px;
+}
+.modal-container .modal .close:hover {
+  color: red;
+}
+.modal-container .modal .close {
+  transition: color cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
+}
+.modal-container .modal .modal-title {
+  font-weight: 600;
+  font-size: 22px;
+  text-transform: capitalize;
+}
+.modal-container .modal .modal-content {
+  flex-grow: 1;
+}
+.modal-container .modal .modal-content .actions {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  justify-content: end;
+}
+.modal-container .modal .modal-content .actions button {
+  justify-content: center;
+  text-align: center;
+  transition: background-color 0.25s ease-in-out, border-color 0.25s ease-in-out, transform 0.1s ease-in-out;
+}
+.modal-container .modal .modal-content .actions button:not(:last-child):hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.3);
+}
+.modal-container .modal .modal-content .actions button:last-child {
+  background-color: #ffffff;
+  color: #000000;
+  border-color: #ffffff;
+}
+.modal-container .modal .modal-content .actions button:last-child:hover {
+  background-color: #e4e4e7;
+  border-color: #e4e4e7;
+  transform: translateY(-2px);
+}
+.modal-container .modal .modal-content .actions button:last-child:active {
+  transform: translateY(0);
+}
+.modal-container .modal .modal-content form {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.modal-container .modal .modal-content form label,
+.modal-container .modal .modal-content form input,
+.modal-container .modal .modal-content form select {
+  max-width: 100%;
+  max-height: 50px;
+  overflow: hidden;
+  transition: all 0.25s ease-in-out;
+}
+.modal-container .modal .modal-content form input[type=submit] {
+  margin-top: auto;
+}
+.modal-container .modal .modal-content form .hidden {
+  max-height: 0;
+  opacity: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-top: -5px;
+  pointer-events: none;
 }/*# sourceMappingURL=style.css.map */

@@ -11,4 +11,15 @@
     #edit-actions {
         width: 100%;
     }
+
+    #remove-ban-row {
+        .stat#remove-ban .value form {
+            .inputs .input input#remove-ban-input {
+                width: fit-content;
+            }
+            .save {
+                display: none;
+            }
+        }
+    }
 }
