@@ -100,8 +100,8 @@
         function CheckBanDateChanged() {
             const dateNow = new Date();
             const date = new Date(banDateInputEl.value);
-            const msToMinutes = Math.floor(logData.actionData.banned_till / 60000) * 60000;
-            const isChanged = date.getTime() != msToMinutes && dateNow < date;
+            const msToMinutes = Math.floor(logData.actionData.banned_till);
+            const isChanged = Math.floor(date.getTime() / 1000) != msToMinutes && dateNow < date;
             banDateInputEl.classList.toggle("changes", isChanged);
             banDateSubmitEl.classList.toggle("changes", isChanged);
             return isChanged;
