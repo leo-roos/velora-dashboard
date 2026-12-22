@@ -4,7 +4,7 @@
 
 <?php
 
-$actionLabels = [
+$typeFilters = [
     "ban-player" => "Ban",
     "kick-player" => "Kick",
     "modify-job" => "Modify Job",
@@ -12,10 +12,20 @@ $actionLabels = [
     "heal-player" => "Heal Player",
     "armour-player" => "Armour Player",
 ];
+$defaultSortBy = [
+    "type" => "action_id",
+    "sort" => "desc"
+];
+$sortByFilters = [
+    "action_id" => "ID",
+    "type" => "Type",
+];
 ?>
 
 <script>
-const actionLabels = <?= json_encode($actionLabels, JSON_HEX_TAG) ?>;
+const typeFilters = <?= json_encode($typeFilters, JSON_HEX_TAG) ?>;
+const defaultSortBy = <?= json_encode($defaultSortBy, JSON_HEX_TAG) ?>;
+const sortByFilters = <?= json_encode($sortByFilters, JSON_HEX_TAG) ?>;
 </script>
 
 <div class="title">Filters</div>
@@ -24,8 +34,17 @@ const actionLabels = <?= json_encode($actionLabels, JSON_HEX_TAG) ?>;
         <label for="filter-type">Type</label>
         <select id="filter-type" name="filter-type">
             <option value="all">All</option>
-            <?php foreach ($actionLabels as $key => $value): ?>
+            <?php foreach ($typeFilters as $key => $value): ?>
                 <option value="<?= $key ?>"><?= $value ?></option>
+            <?php endforeach; ?>
+        </select>
+    </div>
+    <div class="filter">
+        <label for="filter-sort-by">Sort by</label>
+        <select id="filter-sort-by" name="filter-sort-by">
+            <?php foreach ($sortByFilters as $key => $value): ?>
+                <option value="<?= "$key-asc" ?>" <?php if($defaultSortBy["type"] == $key && $defaultSortBy["sort"] == "asc") {echo "selected";} ?>><?= $value ?> asc</option>
+                <option value="<?= "$key-desc" ?>" <?php if($defaultSortBy["type"] == $key && $defaultSortBy["sort"] == "desc") {echo "selected";} ?>><?= $value ?> desc</option>
             <?php endforeach; ?>
         </select>
     </div>
@@ -56,9 +75,14 @@ const logBookTable = document.querySelector("#logbook-container .logbook-table")
 let activeFilters = {
     "type": "all",
     "search": "",
+    "sortBy": {
+        type: defaultSortBy.type,
+        sort: defaultSortBy.sort
+    }
 };
 const searchLogBookTable = document.querySelector("input.search");
 const typeSelect = document.querySelector(".filters .filter #filter-type");
+const sortBySelect = document.querySelector(".filters .filter #filter-sort-by");
 searchLogBookTable.addEventListener("input", function(data) {
     activeFilters.search = search.value;
     updateLogs();
@@ -66,6 +90,13 @@ searchLogBookTable.addEventListener("input", function(data) {
 
 typeSelect.addEventListener("change", function(event) {
     activeFilters.type = typeSelect.value;
+    updateLogs();
+});
+
+sortBySelect.addEventListener("change", function(event) {
+    const splitString = sortBySelect.value.split("-");
+    activeFilters.sortBy.type = splitString[0];
+    activeFilters.sortBy.sort = splitString[1];
     updateLogs();
 });
 
@@ -95,6 +126,17 @@ function updateLogs() {
                 log.staff_id.toString().includes(search)
             );
         })
+        .sort((a, b) => {
+            const { type, sort } = activeFilters.sortBy;
+            const direction = sort === "asc" ? 1 : -1;
+            const A = a[type];
+            const B = b[type];
+
+            if (typeof A === "string" && typeof B === "string") {
+                return A.localeCompare(B) * direction;
+            }
+            return (A - B) * direction;
+        })
         .forEach((log) => {
             const actionInfoURL = `logs/${log.action_id}`;
             const actionDate = new Date(log.action_date * 1000);
@@ -105,7 +147,7 @@ function updateLogs() {
             innerHTML += `
                 <a href="${actionInfoURL}" class="row item">
                     <div class="cell id">${log.action_id}</div>
-                    <div class="cell action">${actionLabels[log.type] || log.type}</div>
+                    <div class="cell action">${typeFilters[log.type] || log.type}</div>
                     <div class="cell staff">${log.staff_name}</div>
                     <div class="cell target">${log.target_name || ""}</div>
                     <div class="cell date">${dateLabel}</div>

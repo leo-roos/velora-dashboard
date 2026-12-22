@@ -85,7 +85,12 @@ addDataUpdater(function() {
                 value.textContent = `${serverData.recentDisconnections.length}`;
                 break;
             case "recentBans":
-                value.textContent = `${serverData.recentBans.length}`;
+                let counter = 0;
+                const timeNow = (new Date()).getTime() / 1000;
+                serverData.bans.filter((log) => log.banned_till > timeNow).forEach(ban => {
+                    counter++;
+                });
+                value.textContent = counter;
                 break;
             case "recentKicksList":
                 content = card.querySelector(".content");
@@ -102,31 +107,17 @@ addDataUpdater(function() {
             case "recentBansList":
                 content = card.querySelector(".content");
                 innerHTML = "";
-                serverData.recentBans.forEach(ban => {
-                    const diffInSeconds = Math.floor((ban.banned_till - Date.now()) / 1000);
-                    let timeLeftLabel = "Expired";
-
-                    const units = [
-                        { name: "year", seconds: 31536000 },
-                        { name: "month", seconds: 2592000 },
-                        { name: "day", seconds: 86400 },
-                        { name: "hour", seconds: 3600 },
-                        { name: "minute", seconds: 60 },
-                        { name: "second", seconds: 1 }
-                    ];
-
-                    if (diffInSeconds > 0) {
-                        for (const unit of units) {
-                            const value = Math.floor(diffInSeconds / unit.seconds);
-                            if (value >= 1) {
-                                timeLeftLabel = `${value} ${unit.name}${value > 1 ? "s" : ""}`;
-                                break;
-                            }
-                        }
-                    }
+                serverData.bans.forEach(ban => {
+                    const {
+                        timeLeftLabel,
+                        timeHasPassed
+                    } = getTimeLeftLabel(ban.banned_till * 1000);
+                    let expiresLabel = timeHasPassed ?
+                        `expired ~ ${timeLeftLabel} ago` :
+                        `expires in ~ ${timeLeftLabel}`;
 
                     innerHTML += `
-                        <a href="logs/${ban.action_id}" class="item">${ban.player_name} (${ban.ban_reason}) expires in ${timeLeftLabel}</a>
+                        <a href="logs/${ban.action_id}" class="item">${ban.player_name} (${ban.ban_reason}) ${expiresLabel}</a>
                     `;
                 });
                 if (content.innerHTML != innerHTML) {
