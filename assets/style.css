@@ -70,6 +70,40 @@ input[type=submit], button {
   transition: cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
 }
 
+.button {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+  background: transparent;
+  border-radius: 5px;
+  padding: 5px 10px;
+  border: 1px solid var(--border-color);
+  transition: background-color cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
+  text-decoration: none;
+}
+.button:hover {
+  border-color: var(--border-color-2);
+  background-color: var(--background-color);
+}
+.button:hover i, .button:hover .label {
+  color: #fff;
+}
+.button i {
+  flex-shrink: 0;
+}
+.button .label {
+  font-weight: 500;
+  font-size: 17px;
+  width: -moz-fit-content;
+  width: fit-content;
+}
+.button i, .button .label {
+  color: rgba(255, 255, 255, 0.7294117647);
+  transition: color cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
+}
+
 * {
   box-sizing: border-box;
   font-family: Poppins;

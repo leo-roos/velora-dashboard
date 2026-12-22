@@ -59,3 +59,15 @@ updateBanExpiry("old-ban-expiry", oldBannedTillDate);
 updateBanExpiry("new-ban-expiry", newBannedTillDate);
 </script>
 <?php endif; ?>
+
+<div class="row column-1">
+    <a id="go-to-ban-log" href="http://"></a>
+    <script>
+        const goToBanLogEl = document.querySelector("a#go-to-ban-log");
+        const banData = serverData.bans.find(ban => ban.id == logData.data.banId);
+        if (!banData) {
+            goToBanLogEl.remove();
+        }
+        goToBanLogEl.outerHTML = `<a class="button" href="./${banData.action_id}" class="item">Go to Ban log</a>`;
+    </script>
+</div>
