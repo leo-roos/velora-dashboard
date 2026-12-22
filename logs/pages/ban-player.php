@@ -60,7 +60,7 @@
 
     <script>
         const banExpiryEl = document.querySelector(".stat#ban-expiry .value");
-        const bannedTillDate = new Date(logData.actionData.banned_till);
+        const bannedTillDate = new Date(logData.actionData.banned_till * 1000);
         let _diffInSeconds = Math.floor((bannedTillDate - Date.now()) / 1000);
         let timeLeftLabel = "";
         const alreadyExpired = _diffInSeconds <= 0;
@@ -72,18 +72,11 @@
                 break;
             }
         }
-        
-        let dateExpiryLabel = "Today";
-        if (`${bannedTillDate.getFullYear()}${bannedTillDate.getMonth()}${bannedTillDate.getDate()}` != `${dateToday.getFullYear()}${dateToday.getMonth()}${dateToday.getDate()}`) {
-            dateExpiryLabel = `${bannedTillDate.getFullYear()}-${pad(bannedTillDate.getMonth() + 1)}-${pad(bannedTillDate.getDate())}`;
-        }
-        dateExpiryLabel += ` ${pad(bannedTillDate.getHours())}:${pad(bannedTillDate.getMinutes())}:${pad(bannedTillDate.getSeconds())}`;
 
-        banExpiryEl.textContent = dateExpiryLabel;
         if (alreadyExpired) {
-            banExpiryEl.textContent += ` (~ ${timeLeftLabel} ago)`;
+            banExpiryEl.textContent = `${formatDateToString(bannedTillDate)} (~ ${timeLeftLabel} ago)`;
         } else {
-            banExpiryEl.textContent += ` (in ~ ${timeLeftLabel})`;
+            banExpiryEl.textContent = `${formatDateToString(bannedTillDate)} (in ~ ${timeLeftLabel})`;
         }
 
         const dateTimeInputValue = `${bannedTillDate.getFullYear()}-${pad(bannedTillDate.getMonth() + 1)}-${pad(bannedTillDate.getDate())}T${pad(bannedTillDate.getHours())}:${pad(bannedTillDate.getMinutes())}`;
@@ -107,8 +100,8 @@
         function CheckBanDateChanged() {
             const dateNow = new Date();
             const date = new Date(banDateInputEl.value);
-            const msToMinutes = Math.floor(logData.actionData.banned_till / 60000) * 60000;
-            const isChanged = date.getTime() != msToMinutes && dateNow < date;
+            const msToMinutes = Math.floor(logData.actionData.banned_till);
+            const isChanged = Math.floor(date.getTime() / 1000) != msToMinutes && dateNow < date;
             banDateInputEl.classList.toggle("changes", isChanged);
             banDateSubmitEl.classList.toggle("changes", isChanged);
             return isChanged;
