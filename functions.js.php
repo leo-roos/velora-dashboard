@@ -49,4 +49,18 @@ function formatDateToString(date) {
     label += ` ${pad(date.getHours())}:${pad(date.getMinutes())}:${pad(date.getSeconds())}`;
     return label;
 }
+
+function getTimeLeftLabel(date) {
+    const _diffInSeconds = Math.floor((date - Date.now()) / 1000);
+    let timeLeftLabel = "";
+    let timeHasPassed = _diffInSeconds <= 0;
+    for (const unit of units) {
+        const value = Math.floor(Math.abs(_diffInSeconds) / unit.seconds);
+        if (value >= 1) {
+            timeLeftLabel = `${value} ${unit.name}${value > 1 ? "s" : ""}`;
+            break;
+        }
+    }
+    return { timeLeftLabel, timeHasPassed };
+}
 </script>
