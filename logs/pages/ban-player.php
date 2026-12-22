@@ -60,8 +60,6 @@
 
     <script>
         const banExpiryEl = document.querySelector(".stat#ban-expiry .value");
-        console.log(logData.actionData.banned_till)
-        console.log(Date.parse(logData.actionData.banned_till))
         const bannedTillDate = new Date(logData.actionData.banned_till);
         let _diffInSeconds = Math.floor((bannedTillDate - Date.now()) / 1000);
         let timeLeftLabel = "";
@@ -157,7 +155,9 @@
     <script>
         const editActionsEl = document.querySelector(".stat#edit-actions .content");
         editActionsEl.innerHTML = "";
-        serverData.logs.forEach(log => {
+        serverData.logs
+            .sort((a, b) => b.action_date - a.action_date)
+            .forEach(log => {
             if (log?.data?.banId) {
                 const editedActions = [];
                 if (log?.data.oldBanReason) {
