@@ -112,28 +112,8 @@ addDataUpdater(function() {
             <script>
                 const statValueEl = document.querySelector(".stat#action-date .value");
                 const actionDate = new Date(logData.action_date * 1000);
-                const dateToday = new Date();
                 
-                let diffInSeconds = Math.floor((Date.now() - actionDate) / 1000);
-                let timeLabel;
-
-                if (diffInSeconds > 0) {
-                    for (const unit of units) {
-                        const value = Math.round(diffInSeconds / unit.seconds);
-                        if (value >= 1) {
-                            timeLabel = `${value} ${unit.name}${value > 1 ? "s" : ""}`;
-                            break;
-                        }
-                    }
-                }
-                
-                let dateLabel = "Today";
-                if (`${actionDate.getFullYear()}${actionDate.getMonth()}${actionDate.getDate()}` != `${dateToday.getFullYear()}${dateToday.getMonth()}${dateToday.getDate()}`) {
-                    dateLabel = `${actionDate.getFullYear()}-${pad(actionDate.getMonth() + 1)}-${pad(actionDate.getDate())}`;
-                }
-                dateLabel += ` ${pad(actionDate.getHours())}:${pad(actionDate.getMinutes())}:${pad(actionDate.getSeconds())}`;
-                
-                statValueEl.textContent = `${dateLabel} (~ ${timeLabel} ago)`;
+                statValueEl.textContent = `${formatDateToString(actionDate)} (~ ${getTimeLeftLabel(actionDate).timeLeftLabel} ago)`;
             </script>
 
             <?php

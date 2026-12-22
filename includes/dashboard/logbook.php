@@ -138,19 +138,15 @@ function updateLogs() {
             return (A - B) * direction;
         })
         .forEach((log) => {
-            const actionInfoURL = `logs/${log.action_id}`;
             const actionDate = new Date(log.action_date * 1000);
-            const pad = (number) => String(number).padStart(2, '0');
-            const dateLabel =
-                `${actionDate.getFullYear()}-${pad(actionDate.getMonth() + 1)}-${pad(actionDate.getDate())} ${pad(actionDate.getHours())}:${pad(actionDate.getMinutes())}:${pad(actionDate.getSeconds())}`;
 
             innerHTML += `
-                <a href="${actionInfoURL}" class="row item">
+                <a href="logs/${log.action_id}" class="row item">
                     <div class="cell id">${log.action_id}</div>
                     <div class="cell action">${typeFilters[log.type] || log.type}</div>
                     <div class="cell staff">${log.staff_name}</div>
                     <div class="cell target">${log.target_name || ""}</div>
-                    <div class="cell date">${dateLabel}</div>
+                    <div class="cell date">${formatDateToString(actionDate)}</div>
                 </a>
             `;
         });

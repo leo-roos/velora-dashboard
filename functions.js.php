@@ -42,6 +42,7 @@ const units = [
 const pad = (number) => String(number).padStart(2, '0');
 
 function formatDateToString(date) {
+    const dateToday = new Date();
     let label = "Today";
     if (`${date.getFullYear()}${date.getMonth()}${date.getDate()}` != `${dateToday.getFullYear()}${dateToday.getMonth()}${dateToday.getDate()}`) {
         label = `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
