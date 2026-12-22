@@ -72,18 +72,11 @@
                 break;
             }
         }
-        
-        let dateExpiryLabel = "Today";
-        if (`${bannedTillDate.getFullYear()}${bannedTillDate.getMonth()}${bannedTillDate.getDate()}` != `${dateToday.getFullYear()}${dateToday.getMonth()}${dateToday.getDate()}`) {
-            dateExpiryLabel = `${bannedTillDate.getFullYear()}-${pad(bannedTillDate.getMonth() + 1)}-${pad(bannedTillDate.getDate())}`;
-        }
-        dateExpiryLabel += ` ${pad(bannedTillDate.getHours())}:${pad(bannedTillDate.getMinutes())}:${pad(bannedTillDate.getSeconds())}`;
 
-        banExpiryEl.textContent = dateExpiryLabel;
         if (alreadyExpired) {
-            banExpiryEl.textContent += ` (~ ${timeLeftLabel} ago)`;
+            banExpiryEl.textContent = `${formatDateToString(bannedTillDate)} (~ ${timeLeftLabel} ago)`;
         } else {
-            banExpiryEl.textContent += ` (in ~ ${timeLeftLabel})`;
+            banExpiryEl.textContent = `${formatDateToString(bannedTillDate)} (in ~ ${timeLeftLabel})`;
         }
 
         const dateTimeInputValue = `${bannedTillDate.getFullYear()}-${pad(bannedTillDate.getMonth() + 1)}-${pad(bannedTillDate.getDate())}T${pad(bannedTillDate.getHours())}:${pad(bannedTillDate.getMinutes())}`;
