@@ -60,7 +60,7 @@
 
     <script>
         const banExpiryEl = document.querySelector(".stat#ban-expiry .value");
-        const bannedTillDate = new Date(logData.actionData.banned_till);
+        const bannedTillDate = new Date(logData.actionData.banned_till * 1000);
         let _diffInSeconds = Math.floor((bannedTillDate - Date.now()) / 1000);
         let timeLeftLabel = "";
         const alreadyExpired = _diffInSeconds <= 0;
