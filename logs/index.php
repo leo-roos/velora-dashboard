@@ -69,6 +69,7 @@ addDataUpdater(function() {
 })
 </script>
 
+<?php include_once "functions.php"; ?>
 <?php require_once "../functions.js.php" ?>
 
 <div id="container">
@@ -80,7 +81,23 @@ addDataUpdater(function() {
 
         <div class="content log">
             <div class="hero">
-                <div class="title">Action (<?= $logData->type ?>) <?= $logData->action_id ?></div>
+                <div class="title">Chosen Action</div>
+            </div>
+        
+            <div class="row column-1">
+                <?php renderCard([
+                    "title" => "Action Type",
+                    "icon" => "fa-light fa-gavel",
+                    "value" => ($typeFilters[$logData->type] ?? $logData->type),
+                ]) ?>
+            </div>
+        
+            <div class="row column-1">
+                <?php renderCard([
+                    "title" => "Action ID",
+                    "icon" => "fa-light fa-tag",
+                    "value" => $logData->action_id,
+                ]) ?>
             </div>
 
             <?php if (isset($logData->staff_name)): ?>

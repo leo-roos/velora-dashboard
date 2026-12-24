@@ -2,32 +2,7 @@
     <div class="title">Logbook Dashboard</div>
 </div>
 
-<?php
-
-$typeFilters = [
-    "ban-player" => "Ban",
-    "change-ban-data" => "Change Ban Data",
-    "kick-player" => "Kick",
-    "modify-job" => "Modify Job",
-    "modify-account" => "Modify Account",
-    "heal-player" => "Heal Player",
-    "armour-player" => "Armour Player",
-];
-$defaultSortBy = [
-    "type" => "action_id",
-    "sort" => "desc"
-];
-$sortByFilters = [
-    "action_id" => "ID",
-    "type" => "Type",
-];
-?>
-
-<script>
-const typeFilters = <?= json_encode($typeFilters, JSON_HEX_TAG) ?>;
-const defaultSortBy = <?= json_encode($defaultSortBy, JSON_HEX_TAG) ?>;
-const sortByFilters = <?= json_encode($sortByFilters, JSON_HEX_TAG) ?>;
-</script>
+<?php include_once __DIR__ . "/../../logs/functions.php"; ?>
 
 <div class="title">Filters</div>
 <div class="filters">
