@@ -110,6 +110,11 @@
                         padding: 3px 8px;
                         font-size: 12px;
                         font-weight: 500;
+
+                        display: none;
+                        &.shown {
+                            display: inline;
+                        }
                         
                         &.community-service {
                             background: rgba(34, 197, 94, 0.10);
