@@ -1,0 +1,58 @@
+@mixin button {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+
+    color: #fff;
+    cursor: pointer;
+    background: transparent;
+    border-radius: 5px;
+    padding: 5px 10px;
+    border: 1px solid var(--border-color);
+    transition: background-color cubic-bezier(0.175, 0.885, 0.32, 1.275) .25s, border cubic-bezier(0.175, 0.885, 0.32, 1.275) .25s;
+
+    &.no-border {
+        border-color: transparent;
+    }
+
+    &.disabled {
+        cursor: not-allowed;
+        color: #ffffff93;
+    }
+
+    text-decoration: none;
+    &:hover:not(&.disabled) {
+        border-color: var(--border-color-2);
+        background-color: var(--background-color);
+        i, .label {
+            color: #fff;
+        }
+    }
+
+    &.changes {
+        cursor: pointer;
+        color: #fff;
+        border-color: var(--border-color-2);
+        background-color: var(--border-color);
+
+        &:hover,
+        &:focus-visible {
+            outline: none;
+            background-color: var(--background-color);
+        }
+    }
+
+    i {
+        flex-shrink: 0;
+    }
+    .label {
+        font-weight: 500;
+        font-size: 17px;
+        width: fit-content;
+    }
+    i, .label {
+        color: #ffffffba;
+        transition: color cubic-bezier(0.175, 0.885, 0.32, 1.275) .25s;
+    }
+}

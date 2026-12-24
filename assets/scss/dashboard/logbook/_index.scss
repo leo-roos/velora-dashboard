@@ -1,0 +1,134 @@
+@use "chosenLog";
+
+.dashboard .content.logbook {
+    gap: 10px;
+
+    & > .title {
+        font-size: 18px;
+        font-weight: 500;
+    }
+
+    .filters {
+        display: flex;
+        flex-direction: row;
+        gap: 10px;
+
+        .filter {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+
+            label {
+                font-size: 14px;
+                font-weight: 400;
+            }
+        }
+    }
+
+    overflow-y: hidden;
+
+    #logbook-container {
+        border: 1px solid var(--border-color);
+        width: 100%;
+        border-radius: 5px;
+        padding: 10px;
+        height: fit-content;
+
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
+
+        display: flex;
+        flex-direction: column;
+
+        position: relative;
+        overflow-y: auto;
+
+        .logbook-table {
+            display: table;
+            width: 100%;
+
+            .cell {
+                &.id {
+                    min-width: 5%;
+                }
+                &.action {
+                    min-width: 20%;
+                }
+                &.staff {
+                    min-width: 25%;
+                }
+                &.target {
+                    min-width: 25%;
+                }
+                &.date {
+                    min-width: 25%;
+                }
+            }
+
+            .item {
+                display: table-row;
+                cursor: pointer;
+
+                padding: 10px;
+                border-radius: 5px;
+                border: 1px solid transparent;
+                transition: background-color cubic-bezier(0.175, 0.885, 0.32, 1.275) .25s;
+
+                &:hover {
+                    border-color: var(--border-color);
+                    background-color: var(--background-color);
+
+                    i,
+                    .label {
+                        color: #fff;
+                    }
+                }
+
+                .cell {
+                    border-top: 1px solid transparent;
+                    border-bottom: 1px solid transparent;
+                    transition: background-color .25s cubic-bezier(0.175, 0.885, 0.32, 1.275),
+                        border-color .25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+                    &:first-child {
+                        border-left: 1px solid transparent;
+                        border-top-left-radius: 5px;
+                        border-bottom-left-radius: 5px;
+                    }
+
+                    &:last-child {
+                        border-right: 1px solid transparent;
+                        border-top-right-radius: 5px;
+                        border-bottom-right-radius: 5px;
+                    }
+                }
+
+                &:hover {
+                    .cell {
+                        border-color: var(--border-color);
+                        background-color: var(--background-color);
+                    }
+
+                    i,
+                    .label {
+                        color: #fff;
+                    }
+                }
+            }
+
+            .row {
+                display: table-row;
+            }
+
+            .cell {
+                display: table-cell;
+                padding: 8px;
+            }
+        }
+
+        .no-content {
+            padding: 10px;
+        }
+    }
+}

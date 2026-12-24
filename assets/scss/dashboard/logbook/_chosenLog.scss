@@ -1,0 +1,34 @@
+.dashboard .content.log {
+    gap: 10px;
+
+    overflow-y: auto;
+
+    & > .title {
+        font-size: 16px;
+        font-weight: 500;
+    }
+
+    #edit-actions {
+        width: 100%;
+    }
+
+    #remove-ban-row {
+        .stat#remove-ban .value form {
+            .inputs .input input#remove-ban-input {
+                width: fit-content;
+            }
+            .save {
+                display: none;
+            }
+        }
+    }
+
+    .stat#account-difference {
+        &.negative .value {
+            color: rgb(255, 0, 0);
+        }
+        &.positive .value {
+            color: rgb(0, 255, 0);
+        }
+    }
+}

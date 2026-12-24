@@ -72,55 +72,10 @@ addDataUpdater(function() {
 </script>
 
 <?php require_once "actions.php" ?>
-<?php require_once "functions.php" ?>
+<?php require_once "../functions.js.php" ?>
 
 <div id="container">
-    <div class="modal-container hidden preload">
-        <div class="modal">
-            <div class="close">X</div>
-            <div class="modal-title"></div>
-            <div class="modal-content"></div>
-        </div>
-    </div>
-
-    <script>
-        const modalContainer = document.querySelector("#container .modal-container");
-        const modal = modalContainer.querySelector(".modal");
-        const modalTitle = modal.querySelector(".modal-title");
-        const modalContent = modal.querySelector(".modal-content");
-
-        let modalCleared = false;
-        function clearModal() {
-            modalTitle.textContent = "";
-            modalContent.innerHTML = "";
-            modalCleared = true;
-        }
-        function openModal() {
-            if (!modalCleared) {
-                clearModal();
-            }
-            modalCleared = false;
-            modalContainer.classList.remove("hidden");
-            modalContainer.classList.remove("preload");
-        }
-        function closeModal() {
-            modalContainer.classList.add("hidden");
-        }
-        modal.querySelector(".close").addEventListener("click", function() {
-            closeModal()
-        })
-        modalContainer.addEventListener("click", function(event) {
-            if (event.target == modalContainer) {
-                closeModal();
-            }
-        })
-       
-        document.addEventListener('keydown', (event) => {
-            if (event.key === "Escape" && modalCleared == false) {
-                closeModal()
-            }
-        });
-    </script>
+    <?php include_once "../includes/modal.php"; ?>
     
     <?php include_once __DIR__ . '/../includes/sidebar.php'; ?>
     <main class="dashboard">
@@ -215,22 +170,38 @@ addDataUpdater(function() {
                                 <?php include "badges/vip.php"; ?>
                             </div>
 
-                            <script>
+                            <script type="module">
                                 const badgesEl = document.querySelector(".content.player .container .page-container .info .right .badges");
-                                badgesEl.innerHTML = "";
-                                const badges = {
-                                    "admin": `<?php include "badges/admin.php" ?>`,
-                                    "banned": `<?php include "badges/banned.php" ?>`,
-                                    "community-service": `<?php include "badges/community-service.php" ?>`,
-                                    "vip": `<?php include "badges/vip.php" ?>`,
-                                };
 
                                 const isCommunityService = hasCommunityService(playerData.id);
                                 if (isCommunityService) {
-                                    const element = badges["community-service"];
-                                    badgesEl.innerHTML += element;
-                                    badgesEl.querySelector(".community-service").textContent = `Community Service (${isCommunityService}x left)`;
+                                    const badgeEl = badgesEl.querySelector(".community-service");
+                                    badgeEl.textContent = `Community Service (${isCommunityService}x left)`;
                                 }
+
+                                let banData;
+                                function updateBanBadge() {
+                                    const badgeEl = badgesEl.querySelector(".banned");
+                                    badgeEl.classList.toggle("shown", banData != null);
+                                    if (banData) {
+                                        const {
+                                            timeLeftLabel,
+                                            timeHasPassed
+                                        } = getTimeLeftLabel(banData.banned_till * 1000);
+                                        
+                                        badgeEl.textContent = `Banned (${timeLeftLabel} left)`;
+                                        badgeEl.href = `../logs/${banData.action_id}`;
+                                    }
+                                }
+
+                                addDataUpdater(function() {
+                                    const dateNow = new Date();
+                                    const newBanData = serverData.bans.find((ban) => ban.player_id == playerData.player_id && ban.active == 1 && ban.banned_till > Math.floor(dateNow.getTime()/1000))
+                                    if (JSON.stringify(newBanData) != JSON.stringify(banData)) {
+                                        banData = newBanData;
+                                        updateBanBadge();
+                                    }
+                                })
                             </script>
                         </div>
                     </div>
@@ -287,3 +258,5 @@ filters.forEach(filter => {
 </script>
 
 <script src="<?php echo BASE_URL . '/assets/script/main.js?v=' . filemtime($_SERVER['DOCUMENT_ROOT'] . parse_url(BASE_URL, PHP_URL_PATH) . '/assets/script/main.js'); ?>"></script>
+
+<?php include_once __DIR__ . "/../includes/footer.php";?>

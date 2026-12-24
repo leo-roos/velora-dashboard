@@ -43,6 +43,8 @@ $serverData = json_decode($serverData);
 	}
 </script>
 
+<?php require_once "functions.js.php" ?>
+
 <div id="container">
 	<?php include_once __DIR__ . '/includes/sidebar.php'; ?>
 	<main class="dashboard">

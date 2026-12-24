@@ -1,3 +1,3 @@
-<div class="badge banned">
+<a href="#" class="badge banned">
     Banned
-</div>
+</a>
