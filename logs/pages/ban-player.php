@@ -226,7 +226,9 @@
                 return; 
             }
             clearModal();
-            loadConfirmForm("test", "asdkfaksf", onClick);
+
+            const label = logData.actionData.active == 1 ? "Remove" : "Re-activate";
+            loadConfirmForm(`${label} ban`, `Are you sure you want to ${label} the ban from ${logData.target_name}?`, onClick);
             openModal();
         })
 
