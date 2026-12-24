@@ -1,7 +1,7 @@
 <script>
 function loadBanForm() {
     modalTitle.textContent = `Ban player (${playerData.id})`;
-    modalContent.innerHTML = `<?php require "forms/ban/index.php"; ?>`;
+    modalContent.innerHTML = `<?php require __DIR__ . "/index.php"; ?>`;
     const formEl = modalContent.querySelector("form#ban-form");
     const reasonEl = formEl.querySelector("input[name=ban-reason]");
     const lengthEl = modalContent.querySelector("select[name=ban-length]");

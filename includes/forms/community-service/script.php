@@ -1,7 +1,7 @@
 <script>
 function loadCommunityServiceForm() {
     modalTitle.textContent = `Community Service player (${playerData.id})`;
-    modalContent.innerHTML = `<?php require "forms/community-service/index.php"; ?>`;
+    modalContent.innerHTML = `<?php require __DIR__ . "/index.php"; ?>`;
     const formEl = modalContent.querySelector("form#community-service-form");
     const reasonEl = formEl.querySelector("input[name=community-service-reason]");
     const amountEl = formEl.querySelector("input[name=community-service-amount]");

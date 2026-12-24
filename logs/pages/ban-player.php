@@ -12,7 +12,7 @@
         ],
     ]) ?>
 
-    <script>
+    <script type="module">
         const banReasonFormEl = document.querySelector(".stat#ban-reason form");
         const banReasonInputEl = banReasonFormEl.querySelector(".inputs .input input[name=ban-reason-input]");
         const banReasonSubmitEl = banReasonFormEl.querySelector(".save button[type=submit]");
@@ -58,7 +58,7 @@
         "icon" => "fa-light fa-calendar",
     ]) ?>
 
-    <script>
+    <script type="module">
         const banExpiryEl = document.querySelector(".stat#ban-expiry .value");
         const bannedTillDate = new Date(logData.actionData.banned_till * 1000);
         let _diffInSeconds = Math.floor((bannedTillDate - Date.now()) / 1000);
@@ -145,7 +145,7 @@
             "id" => "edit-actions",
         ]);
     ?>
-    <script>
+    <script type="module">
         const editActionsEl = document.querySelector(".stat#edit-actions .content");
         editActionsEl.innerHTML = "";
         serverData.logs
@@ -159,9 +159,83 @@
                 if (log?.data.oldBanDate) {
                     editedActions.push("Date");
                 }
+                if (log?.data.oldBanActive != null) {
+                    editedActions.push("Status");
+                }
                 const actionDate = new Date(log.action_date * 1000);
                 editActionsEl.innerHTML += `<a href="./${log.action_id}" class="item">${log.staff_name} at ${formatDateToString(actionDate)} updated ${editedActions.join(", ")}</a>`;
             }
         });
+    </script>
+</div>
+
+<div class="row column-1" id="remove-ban-row">
+    <?php renderCard([
+        "id" => "remove-ban",
+        "title" => "Remove Ban",
+        "icon" => "fa-light fa-x",
+        "inputs" => [
+            [
+                "title" => "",
+                "type" => "button",
+                "value" => ($logData->actionData->active == 1 ? "Remove" : "Re-activate") . " Ban"
+            ]
+        ],
+    ]) ?>
+    <script type="module">
+        const removeBanButtonEl = document.querySelector(".stat#remove-ban .value .inputs .input input#remove-ban-input");
+        let oldBanDataActive = logData.actionData?.active;
+
+        function isBannedExpired() {
+            const {
+                timeLeftLabel,
+                timeHasPassed
+            } = getTimeLeftLabel(new Date(logData.actionData.banned_till * 1000));
+            
+            return timeHasPassed;
+        }
+
+        async function onClick(submitted) {
+            closeModal();
+            
+            if(isBannedExpired()) {
+                createNotification("Already expired", "This ban has already expired.", 3000);
+                return; 
+            }
+            if (submitted) {
+                const actionData = {
+                    actionId: logData.action_id,
+                    active: logData.actionData.active == 1 ? 0 : 1,
+                }
+                const json = await sendAction("change-ban-data", actionData);
+                console.log("Response body:", json);
+
+                createNotification("aaa", "ahh.", 3000);
+                // if (json.data.code == "PLAYER_BANNED") {
+                //     console.log(json.message)
+                //     createNotification("Player banned", "You have banned Leo for 7 days.", 1000);
+                // }
+
+                await setServerData();
+            }
+        }
+
+        removeBanButtonEl.addEventListener("click", function() {
+            if(isBannedExpired()) {
+                createNotification("Already expired", "This ban has already expired.", 3000);
+                return; 
+            }
+            clearModal();
+            loadConfirmForm("test", "asdkfaksf", onClick);
+            openModal();
+        })
+
+        addDataUpdater(function() {
+            if (logData.actionData.active != oldBanDataActive) {
+                oldBanDataActive = logData.actionData.active;
+                removeBanButtonEl.value = (logData.actionData.active == 1 ? "Remove" : "Re-activate") + " Ban";
+            }
+        })
+        
     </script>
 </div>

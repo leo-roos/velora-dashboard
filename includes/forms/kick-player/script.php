@@ -1,7 +1,7 @@
 <script>
 function loadKickForm() {
     modalTitle.textContent = `Kick player (${playerData.id})`;
-    modalContent.innerHTML = `<?php require "forms/kick/index.php"; ?>`;
+    modalContent.innerHTML = `<?php require __DIR__ . "/index.php"; ?>`;
     const formEl = modalContent.querySelector("form#kick-form");
     const reasonEl = formEl.querySelector("input[name=kick-reason]");
     const additionalInfoEl = formEl.querySelector("input[name=additional-info]");
