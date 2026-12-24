@@ -22,4 +22,13 @@
             }
         }
     }
+
+    .stat#account-difference {
+        &.negative .value {
+            color: rgb(255, 0, 0);
+        }
+        &.positive .value {
+            color: rgb(0, 255, 0);
+        }
+    }
 }
