@@ -137,6 +137,85 @@
     </script>
 </div>
 
+<div class="row column-1" id="remove-ban-row">
+    <?php renderCard([
+        "id" => "remove-ban",
+        "title" => "Ban Status",
+        "icon" => "fa-light fa-x",
+        "inputs" => [
+            [
+                "title" => "",
+                "type" => "button",
+                "value" => ""
+            ]
+        ],
+    ]) ?>
+    <script type="module">
+        const removeBanValueEl = document.querySelector(".stat#remove-ban .value");
+        const textEl = document.createElement("span");
+        removeBanValueEl.prepend(textEl);
+        const textValueEl = removeBanValueEl.querySelector("span");
+
+        const removeBanButtonEl = removeBanValueEl.querySelector(".inputs .input input#remove-ban-input");
+        let oldBanDataActive;
+
+        function isBannedExpired() {
+            const {
+                timeLeftLabel,
+                timeHasPassed
+            } = getTimeLeftLabel(new Date(logData.actionData.banned_till * 1000));
+            
+            return timeHasPassed;
+        }
+
+        async function onClick(submitted) {
+            closeModal();
+            
+            if(isBannedExpired()) {
+                createNotification("Already expired", "This ban has already expired.", 3000);
+                return; 
+            }
+            if (submitted) {
+                const actionData = {
+                    actionId: logData.action_id,
+                    active: logData.actionData.active == 1 ? 0 : 1,
+                }
+                const json = await sendAction("change-ban-data", actionData);
+                console.log("Response body:", json);
+
+                if (json.data.code == "CHANGED_BAN_DATA") {
+                    const label = logData.actionData.active == 1 ? "De-activated" : "Activated";
+                    createNotification("Ban Status", `You successfully changed ban status to ${label}`, 3000);
+                }
+
+                await setServerData();
+            }
+        }
+
+        removeBanButtonEl.addEventListener("click", function() {
+            if(isBannedExpired()) {
+                createNotification("Already expired", "This ban has already expired.", 3000);
+                return; 
+            }
+            clearModal();
+
+            const label = logData.actionData.active == 1 ? "Remove" : "Re-activate";
+            loadConfirmForm(`${label} ban`, `Are you sure you want to ${label} the ban from ${logData.target_name}?`, onClick);
+            openModal();
+        })
+
+        addDataUpdater(function() {
+            if (logData.actionData.active != oldBanDataActive) {
+                oldBanDataActive = logData.actionData.active;
+                removeBanButtonEl.value = (logData.actionData.active == 1 ? "Remove" : "Re-activate") + " Ban";
+                textValueEl.textContent = "Ban is " + (logData.actionData.active == 0 ? "not" : "") + " active";
+                console.log(textValueEl)
+            }
+        })
+        
+    </script>
+</div>
+
 <div class="row column-1">
     <?php
         renderScrollCard([
@@ -166,78 +245,5 @@
                 editActionsEl.innerHTML += `<a href="./${log.action_id}" class="item">${log.staff_name} at ${formatDateToString(actionDate)} updated ${editedActions.join(", ")}</a>`;
             }
         });
-    </script>
-</div>
-
-<div class="row column-1" id="remove-ban-row">
-    <?php renderCard([
-        "id" => "remove-ban",
-        "title" => "Ban Status",
-        "icon" => "fa-light fa-x",
-        "inputs" => [
-            [
-                "title" => "",
-                "type" => "button",
-                "value" => ($logData->actionData->active == 1 ? "Remove" : "Re-activate") . " Ban"
-            ]
-        ],
-    ]) ?>
-    <script type="module">
-        const removeBanButtonEl = document.querySelector(".stat#remove-ban .value .inputs .input input#remove-ban-input");
-        let oldBanDataActive = logData.actionData?.active;
-
-        function isBannedExpired() {
-            const {
-                timeLeftLabel,
-                timeHasPassed
-            } = getTimeLeftLabel(new Date(logData.actionData.banned_till * 1000));
-            
-            return timeHasPassed;
-        }
-
-        async function onClick(submitted) {
-            closeModal();
-            
-            if(isBannedExpired()) {
-                createNotification("Already expired", "This ban has already expired.", 3000);
-                return; 
-            }
-            if (submitted) {
-                const actionData = {
-                    actionId: logData.action_id,
-                    active: logData.actionData.active == 1 ? 0 : 1,
-                }
-                const json = await sendAction("change-ban-data", actionData);
-                console.log("Response body:", json);
-
-                createNotification("aaa", "ahh.", 3000);
-                // if (json.data.code == "PLAYER_BANNED") {
-                //     console.log(json.message)
-                //     createNotification("Player banned", "You have banned Leo for 7 days.", 1000);
-                // }
-
-                await setServerData();
-            }
-        }
-
-        removeBanButtonEl.addEventListener("click", function() {
-            if(isBannedExpired()) {
-                createNotification("Already expired", "This ban has already expired.", 3000);
-                return; 
-            }
-            clearModal();
-
-            const label = logData.actionData.active == 1 ? "Remove" : "Re-activate";
-            loadConfirmForm(`${label} ban`, `Are you sure you want to ${label} the ban from ${logData.target_name}?`, onClick);
-            openModal();
-        })
-
-        addDataUpdater(function() {
-            if (logData.actionData.active != oldBanDataActive) {
-                oldBanDataActive = logData.actionData.active;
-                removeBanButtonEl.value = (logData.actionData.active == 1 ? "Remove" : "Re-activate") + " Ban";
-            }
-        })
-        
     </script>
 </div>
