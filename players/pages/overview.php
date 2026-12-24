@@ -44,51 +44,44 @@
 
 <div class="title">Player Accounts</div>
 <div class="row column-3">
-    <?php renderCard([
-        "id" => "account-cash",
-        "title" => "Cash",
-        "icon" => "fa-light fa-wallet",
-        "inputs" => [
-            [
-                "title" => "",
-                "type" => "number",
-                "min" => 0,
-                "default" => $playerData->accounts->money->value,
-                "data-account" => "money"
-            ]
+    <?php
+    $accounts = [
+        [
+            "name" => "money",
+            "icon" => "wallet",
         ],
-    ]) ?>
-    <?php renderCard([
-        "id" => "account-bank",
-        "title" => "Bank",
-        "icon" => "fa-light fa-bank",
-        "inputs" => [
-            [
-                "title" => "",
-                "type" => "number",
-                "min" => 0,
-                "default" => $playerData->accounts->bank->value,
-                "data-account" => "bank"
-            ]
+        [
+            "name" => "bank",
+            "icon" => "bank",
         ],
-    ]) ?>
-    <?php renderCard([
-        "id" => "account-black_money",
-        "title" => "Dirty Money",
-        "icon" => "fa-light fa-wallet",
-        "inputs" => [
-            [
-                "title" => "",
-                "type" => "number",
-                "min" => 0,
-                "default" => $playerData->accounts->black_money->value,
-                "data-account" => "black_money"
-            ]
+        [
+            "name" => "black_money",
+            "icon" => "wallet",
         ],
-    ]) ?>
+    ];
+
+    foreach ($accounts as $key => $value) {
+        $accountName = $value["name"];
+
+        renderCard([
+            "id" => "account-$accountName",
+            "title" => $serverData->accounts->$accountName->label,
+            "icon" => "fa-light fa-$value[icon]",
+            "inputs" => [
+                [
+                    "title" => "",
+                    "type" => "number",
+                    "min" => 0,
+                    "default" => $playerData->accounts->$accountName,
+                    "data-account" => $accountName
+                ]
+            ],
+        ]);
+    }
+    ?>
     <script>
         let inputs = [
-            document.querySelector(".stat#account-cash"),
+            document.querySelector(".stat#account-money"),
             document.querySelector(".stat#account-bank"),
             document.querySelector(".stat#account-black_money"),
         ];
@@ -106,12 +99,12 @@
                     return
                 }
                 let value;
-                if (input.id == "account-cash-input") {
-                    value = playerData.accounts.money.value;
+                if (input.id == "account-money-input") {
+                    value = playerData.accounts.money;
                 } else if (input.id == "account-bank-input") {
-                    value = playerData.accounts.bank.value;
+                    value = playerData.accounts.bank;
                 } else if (input.id == "account-black_money-input") {
-                    value = playerData.accounts.black_money.value;
+                    value = playerData.accounts.black_money;
                 }
                 if (input.value != value) {
                     if (!changeDetected) {
@@ -155,14 +148,14 @@
 
             addDataUpdater(function() {
                 inputsEl.forEach(input => {
-                    if (input.id == "account-cash-input") {
-                        input.placeholder = playerData.accounts.money.value
+                    if (input.id == "account-money-input") {
+                        input.placeholder = playerData.accounts.money
                     }
                     if (input.id == "account-bank-input") {
-                        input.placeholder = playerData.accounts.bank.value
+                        input.placeholder = playerData.accounts.bank
                     }
                     if (input.id == "account-black_money-input") {
-                        input.placeholder = playerData.accounts.black_money.value
+                        input.placeholder = playerData.accounts.black_money
                     }
                     checkChange(input);
                 });
@@ -174,7 +167,6 @@
 <div class="title">Job</div>
 <div class="row column-2">
     <?php
-    
     $jobOptions = [];
     $jobGradeOptions = [];
 
