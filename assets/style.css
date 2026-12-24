@@ -567,6 +567,10 @@ body {
   padding: 3px 8px;
   font-size: 12px;
   font-weight: 500;
+  display: none;
+}
+.dashboard .content.player .page-container .info .right .badges .badge.shown {
+  display: inline;
 }
 .dashboard .content.player .page-container .info .right .badges .badge.community-service {
   background: rgba(34, 197, 94, 0.1);

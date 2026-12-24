@@ -170,22 +170,38 @@ addDataUpdater(function() {
                                 <?php include "badges/vip.php"; ?>
                             </div>
 
-                            <script>
+                            <script type="module">
                                 const badgesEl = document.querySelector(".content.player .container .page-container .info .right .badges");
-                                badgesEl.innerHTML = "";
-                                const badges = {
-                                    "admin": `<?php include "badges/admin.php" ?>`,
-                                    "banned": `<?php include "badges/banned.php" ?>`,
-                                    "community-service": `<?php include "badges/community-service.php" ?>`,
-                                    "vip": `<?php include "badges/vip.php" ?>`,
-                                };
 
                                 const isCommunityService = hasCommunityService(playerData.id);
                                 if (isCommunityService) {
-                                    const element = badges["community-service"];
-                                    badgesEl.innerHTML += element;
-                                    badgesEl.querySelector(".community-service").textContent = `Community Service (${isCommunityService}x left)`;
+                                    const badgeEl = badgesEl.querySelector(".community-service");
+                                    badgeEl.textContent = `Community Service (${isCommunityService}x left)`;
                                 }
+
+                                let banData;
+                                function updateBanBadge() {
+                                    const badgeEl = badgesEl.querySelector(".banned");
+                                    badgeEl.classList.toggle("shown", banData != null);
+                                    if (banData) {
+                                        const {
+                                            timeLeftLabel,
+                                            timeHasPassed
+                                        } = getTimeLeftLabel(banData.banned_till * 1000);
+                                        
+                                        badgeEl.textContent = `Banned (${timeLeftLabel} left)`;
+                                        badgeEl.href = `../logs/${banData.action_id}`;
+                                    }
+                                }
+
+                                addDataUpdater(function() {
+                                    const dateNow = new Date();
+                                    const newBanData = serverData.bans.find((ban) => ban.player_id == playerData.player_id && ban.active == 1 && ban.banned_till > Math.floor(dateNow.getTime()/1000))
+                                    if (JSON.stringify(newBanData) != JSON.stringify(banData)) {
+                                        banData = newBanData;
+                                        updateBanBadge();
+                                    }
+                                })
                             </script>
                         </div>
                     </div>
