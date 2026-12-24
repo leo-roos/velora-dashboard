@@ -742,6 +742,12 @@ body {
 .dashboard .content.log #remove-ban-row .stat#remove-ban .value form .save {
   display: none;
 }
+.dashboard .content.log .stat#account-difference.negative .value {
+  color: rgb(255, 0, 0);
+}
+.dashboard .content.log .stat#account-difference.positive .value {
+  color: rgb(0, 255, 0);
+}
 
 .dashboard .content.logbook {
   gap: 10px;
