@@ -172,7 +172,7 @@
 <div class="row column-1" id="remove-ban-row">
     <?php renderCard([
         "id" => "remove-ban",
-        "title" => "Remove Ban",
+        "title" => "Ban Status",
         "icon" => "fa-light fa-x",
         "inputs" => [
             [
