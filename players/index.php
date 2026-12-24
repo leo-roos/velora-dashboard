@@ -197,7 +197,6 @@ addDataUpdater(function() {
                                 addDataUpdater(function() {
                                     const dateNow = new Date();
                                     const newBanData = serverData.bans.find((ban) => ban.player_id == playerData.player_id && ban.active == 1 && ban.banned_till > Math.floor(dateNow.getTime()/1000))
-                                    console.log(newBanData)
                                     if (JSON.stringify(newBanData) != JSON.stringify(banData)) {
                                         banData = newBanData;
                                         updateBanBadge();
