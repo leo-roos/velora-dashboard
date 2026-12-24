@@ -6,6 +6,7 @@
 
 $typeFilters = [
     "ban-player" => "Ban",
+    "change-ban-data" => "Change Ban Data",
     "kick-player" => "Kick",
     "modify-job" => "Modify Job",
     "modify-account" => "Modify Account",
@@ -32,7 +33,7 @@ const sortByFilters = <?= json_encode($sortByFilters, JSON_HEX_TAG) ?>;
 <div class="filters">
     <div class="filter">
         <label for="filter-type">Type</label>
-        <select id="filter-type" name="filter-type">
+        <select id="filter-type" name="filter-type" multiple size="3">
             <option value="all">All</option>
             <?php foreach ($typeFilters as $key => $value): ?>
                 <option value="<?= $key ?>"><?= $value ?></option>
@@ -89,7 +90,18 @@ searchLogBookTable.addEventListener("input", function(data) {
 });
 
 typeSelect.addEventListener("change", function(event) {
-    activeFilters.type = typeSelect.value;
+    const selectedValues = Array.from(typeSelect.selectedOptions).map(opt => opt.value);
+    if (selectedValues.includes("all")) {
+        Array.from(typeSelect.options).forEach(option => {
+            if (option.value != "all") {
+                option.selected = false;
+            }
+        });
+        activeFilters.type = "all";
+    } else {
+        activeFilters.type = selectedValues;
+    }
+    console.log(selectedValues)
     updateLogs();
 });
 
@@ -115,8 +127,10 @@ function updateLogs() {
     serverData.logs
         .filter((log) => {
             const search = activeFilters.search.toLowerCase();
-            if (activeFilters.type != "all" && activeFilters.type != log.type) {
-                return false;
+            if (activeFilters.type != "all") {
+                if (!activeFilters.type.includes(log.type)) {
+                    return false;
+                }
             }
             return (
                 log.staff_name.toLowerCase().includes(search) ||
