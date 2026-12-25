@@ -28,13 +28,11 @@
         i, .label {
             color: #fff;
         }
-        transform: translateY(-3px);
     }
 
     &:active:not(&.disabled) {
         border-color: var(--border-color-3);
         background-color: var(--background-color-2);
-        transform: translateY(0px);
     }
 
     &.changes {
