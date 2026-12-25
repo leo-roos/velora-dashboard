@@ -5,6 +5,7 @@ $typeFilters = [
     "kick-player" => "Kick",
     "modify-job" => "Modify Job",
     "modify-account" => "Modify Account",
+    "modify-inventory" => "Modify Inventory",
     "heal-player" => "Heal Player",
     "armour-player" => "Armour Player",
 ];
