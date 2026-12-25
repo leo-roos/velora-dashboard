@@ -14,6 +14,7 @@ async function setServerData() {
     });
 
     // console.log(data);
+    return data;
 }
 
 document.addEventListener("DOMContentLoaded", async function() {

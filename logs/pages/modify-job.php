@@ -51,3 +51,8 @@
     }
     ?>
 </div>
+
+<script type="module">
+    console.log(serverData);
+    console.log(logData);
+</script>

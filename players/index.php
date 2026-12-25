@@ -27,7 +27,6 @@ $page;
 
 $serverData = file_get_contents("http://localhost:5173/velora-dashboard/api/server/");
 $serverData = json_decode($serverData);
-sort($serverData->jobs);
 
 foreach ($serverData->players as $key => $value) {
     if ($value->id == $playerValue) {
