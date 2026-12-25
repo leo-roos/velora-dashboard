@@ -30,10 +30,10 @@
         }
     }
 
-    &:active:not(&.disabled) {
-        border-color: var(--border-color-3);
-        background-color: var(--background-color-2);
-    }
+    // &:active:not(&.disabled) {
+    //     border-color: var(--border-color-3);
+    //     background-color: var(--background-color-2);
+    // }
 
     &.changes {
         cursor: pointer;

@@ -19,7 +19,7 @@ if (!isset($playerValue)) {
     exit();
 }
 
-include __DIR__ . "/../includes/head.php";
+include __DIR__ . "/../includes/layouts/head.php";
 include __DIR__ . "/../config.nav.php";
 
 $currentPage;
@@ -74,11 +74,11 @@ addDataUpdater(function() {
 <?php require_once "../functions.js.php" ?>
 
 <div id="container">
-    <?php include_once "../includes/modal.php"; ?>
+    <?php include_once "../includes/components/modal.php"; ?>
     
-    <?php include_once __DIR__ . '/../includes/sidebar.php'; ?>
+    <?php include_once __DIR__ . '/../includes/layouts/sidebar.php'; ?>
     <main class="dashboard">
-        <?php include_once __DIR__ . '/../includes/dashboard/header.php'; ?>
+        <?php include_once __DIR__ . '/../includes/components/header.php'; ?>
 
         <div class="content player">
             <div class="players">
@@ -169,10 +169,10 @@ addDataUpdater(function() {
                             </div>
 
                             <div class="badges">
-                                <?php include "badges/admin.php"; ?>
-                                <?php include "badges/banned.php"; ?>
-                                <?php include "badges/community-service.php"; ?>
-                                <?php include "badges/vip.php"; ?>
+                                <?php include "../includes/components/badges/admin.php"; ?>
+                                <?php include "../includes/components/badges/banned.php"; ?>
+                                <?php include "../includes/components/badges/community-service.php"; ?>
+                                <?php include "../includes/components/badges/vip.php"; ?>
                             </div>
 
                             <script type="module">
@@ -221,7 +221,7 @@ addDataUpdater(function() {
 
                     foreach ($pages as $key => $value) {
                         echo "<div class=\"page\" id=\"$value\">";
-                        require "pages/$value.php";
+                        include_once "../includes/views/player/$value.php";
                         echo "</div>";
                     };
                     ?>
@@ -229,7 +229,7 @@ addDataUpdater(function() {
             </div>
         </div>
     </main>
-	<?php include_once __DIR__ . '/../includes/notifications.php'; ?>
+	<?php include_once __DIR__ . '/../includes/components/notifications.php'; ?>
 </div>
 
 <script>
@@ -264,4 +264,4 @@ filters.forEach(filter => {
 
 <script src="<?php echo BASE_URL . '/assets/script/main.js?v=' . filemtime($_SERVER['DOCUMENT_ROOT'] . parse_url(BASE_URL, PHP_URL_PATH) . '/assets/script/main.js'); ?>"></script>
 
-<?php include_once __DIR__ . "/../includes/footer.php";?>
+<?php include_once __DIR__ . "/../includes/layouts/footer.php";?>

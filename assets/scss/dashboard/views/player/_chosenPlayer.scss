@@ -1,5 +1,5 @@
-@use '../mixins' as mixins;
-@use "player/identifiers";
+@use '../../../mixins' as mixins;
+@use "./identifiers";
 
 .dashboard .content.player {
     display: flex;

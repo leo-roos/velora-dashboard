@@ -1,8 +1,3 @@
-@use "mainDashboard";
-@use "playersDashboard";
-@use "playerDashboard";
-@use "logbook/index";
-
 .dashboard {
     display: flex;
     flex-direction: column;
@@ -68,6 +63,26 @@
         flex: 1;
         display: flex;
         flex-direction: column;
+    }
+    .content.main {
+        .hero {
+            .welcome {
+                font-weight: 700;
+                font-size: 18px;
+            }
+
+            .overview {
+                display: flex;
+                flex-direction: column;
+                gap: 5px;
+                .stats {
+                    display: flex;
+                    flex-direction: row;
+                    flex-wrap: wrap;
+                    gap: 10px;
+                }
+            }
+        }
     }
     .hero {
         display: flex;

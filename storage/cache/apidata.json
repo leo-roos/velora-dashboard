@@ -1,0 +1,2455 @@
+{
+    "version": 2309,
+    "jobs": {
+        "mechanic": {
+            "label": "Mechanic",
+            "type": "mechanic",
+            "name": "mechanic",
+            "grades": {
+                "1": {
+                    "label": "Novice",
+                    "grade": 1,
+                    "name": "novice",
+                    "salary": 24
+                },
+                "0": {
+                    "label": "Recruit",
+                    "grade": 0,
+                    "name": "recrue",
+                    "salary": 12
+                },
+                "4": {
+                    "label": "Boss",
+                    "grade": 4,
+                    "name": "boss",
+                    "salary": 0
+                },
+                "3": {
+                    "label": "Leader",
+                    "grade": 3,
+                    "name": "chief",
+                    "salary": 48
+                },
+                "2": {
+                    "label": "Experienced",
+                    "grade": 2,
+                    "name": "experimente",
+                    "salary": 36
+                }
+            }
+        },
+        "cardealer": {
+            "label": "Cardealer",
+            "type": "civ",
+            "name": "cardealer",
+            "grades": {
+                "1": {
+                    "label": "Novice",
+                    "grade": 1,
+                    "name": "novice",
+                    "salary": 25
+                },
+                "0": {
+                    "label": "Recruit",
+                    "grade": 0,
+                    "name": "recruit",
+                    "salary": 10
+                },
+                "3": {
+                    "label": "Boss",
+                    "grade": 3,
+                    "name": "boss",
+                    "salary": 0
+                },
+                "2": {
+                    "label": "Experienced",
+                    "grade": 2,
+                    "name": "experienced",
+                    "salary": 40
+                }
+            }
+        },
+        "police": {
+            "label": "LSPD",
+            "type": "leo",
+            "name": "police",
+            "grades": {
+                "1": {
+                    "label": "Officer",
+                    "grade": 1,
+                    "name": "officer",
+                    "salary": 40
+                },
+                "0": {
+                    "label": "Recruit",
+                    "grade": 0,
+                    "name": "recruit",
+                    "salary": 20
+                },
+                "4": {
+                    "label": "Captain",
+                    "grade": 4,
+                    "name": "boss",
+                    "salary": 100
+                },
+                "3": {
+                    "label": "Lieutenant",
+                    "grade": 3,
+                    "name": "lieutenant",
+                    "salary": 85
+                },
+                "2": {
+                    "label": "Sergeant",
+                    "grade": 2,
+                    "name": "sergeant",
+                    "salary": 60
+                }
+            }
+        },
+        "banker": {
+            "label": "Banker",
+            "type": "civ",
+            "name": "banker",
+            "grades": {
+                "1": {
+                    "label": "Banker",
+                    "grade": 1,
+                    "name": "banker",
+                    "salary": 20
+                },
+                "0": {
+                    "label": "Consultant",
+                    "grade": 0,
+                    "name": "advisor",
+                    "salary": 10
+                },
+                "4": {
+                    "label": "Boss",
+                    "grade": 4,
+                    "name": "boss",
+                    "salary": 0
+                },
+                "3": {
+                    "label": "Broker",
+                    "grade": 3,
+                    "name": "trader",
+                    "salary": 40
+                },
+                "2": {
+                    "label": "Investment banker",
+                    "grade": 2,
+                    "name": "business_banker",
+                    "salary": 30
+                }
+            }
+        },
+        "slaughterer": {
+            "label": "Butcher",
+            "type": "civ",
+            "name": "slaughterer",
+            "grades": [
+                {
+                    "label": "Employee",
+                    "grade": 0,
+                    "name": "employee",
+                    "salary": 0
+                }
+            ]
+        },
+        "lumberjack": {
+            "label": "Lumberjack",
+            "type": "civ",
+            "name": "lumberjack",
+            "grades": [
+                {
+                    "label": "Employee",
+                    "grade": 0,
+                    "name": "employee",
+                    "salary": 0
+                }
+            ]
+        },
+        "unemployed": {
+            "label": "Unemployed",
+            "type": "civ",
+            "name": "unemployed",
+            "grades": [
+                {
+                    "label": "Unemployed",
+                    "grade": 0,
+                    "name": "unemployed",
+                    "salary": 200
+                }
+            ]
+        },
+        "taxi": {
+            "label": "Taxi",
+            "type": "civ",
+            "name": "taxi",
+            "grades": {
+                "1": {
+                    "label": "Cabby",
+                    "grade": 1,
+                    "name": "novice",
+                    "salary": 24
+                },
+                "0": {
+                    "label": "Recruit",
+                    "grade": 0,
+                    "name": "recrue",
+                    "salary": 12
+                },
+                "4": {
+                    "label": "Lead Cabby",
+                    "grade": 4,
+                    "name": "boss",
+                    "salary": 0
+                },
+                "3": {
+                    "label": "Uber Cabby",
+                    "grade": 3,
+                    "name": "uber",
+                    "salary": 48
+                },
+                "2": {
+                    "label": "Experienced",
+                    "grade": 2,
+                    "name": "experimente",
+                    "salary": 36
+                }
+            }
+        },
+        "reporter": {
+            "label": "Reporter",
+            "type": "civ",
+            "name": "reporter",
+            "grades": [
+                {
+                    "label": "Employee",
+                    "grade": 0,
+                    "name": "employee",
+                    "salary": 0
+                }
+            ]
+        },
+        "ambulance": {
+            "label": "EMS",
+            "type": "ems",
+            "name": "ambulance",
+            "grades": {
+                "1": {
+                    "label": "EMT",
+                    "grade": 1,
+                    "name": "doctor",
+                    "salary": 40
+                },
+                "0": {
+                    "label": "Jr. EMT",
+                    "grade": 0,
+                    "name": "ambulance",
+                    "salary": 20
+                },
+                "3": {
+                    "label": "EMT Supervisor",
+                    "grade": 3,
+                    "name": "boss",
+                    "salary": 80
+                },
+                "2": {
+                    "label": "Sr. EMT",
+                    "grade": 2,
+                    "name": "chief_doctor",
+                    "salary": 60
+                }
+            }
+        },
+        "fueler": {
+            "label": "Fueler",
+            "type": "civ",
+            "name": "fueler",
+            "grades": [
+                {
+                    "label": "Employee",
+                    "grade": 0,
+                    "name": "employee",
+                    "salary": 0
+                }
+            ]
+        },
+        "fisherman": {
+            "label": "Fisherman",
+            "type": "civ",
+            "name": "fisherman",
+            "grades": [
+                {
+                    "label": "Employee",
+                    "grade": 0,
+                    "name": "employee",
+                    "salary": 0
+                }
+            ]
+        },
+        "tailor": {
+            "label": "Tailor",
+            "type": "civ",
+            "name": "tailor",
+            "grades": [
+                {
+                    "label": "Employee",
+                    "grade": 0,
+                    "name": "employee",
+                    "salary": 0
+                }
+            ]
+        },
+        "miner": {
+            "label": "Miner",
+            "type": "civ",
+            "name": "miner",
+            "grades": [
+                {
+                    "label": "Employee",
+                    "grade": 0,
+                    "name": "employee",
+                    "salary": 0
+                }
+            ]
+        }
+    },
+    "activeCommunityService": [
+        {
+            "name": "ChillyDuck9322",
+            "id": 1
+        }
+    ],
+    "accounts": {
+        "black_money": {
+            "label": "Dirty Money"
+        },
+        "bank": {
+            "label": "Bank"
+        },
+        "money": {
+            "label": "Cash"
+        }
+    },
+    "logs": [
+        {
+            "action_id": 147,
+            "staff_id": 50,
+            "actionData": {
+                "additional_info": "",
+                "id": 30,
+                "active": true,
+                "banned_till": 1798045020,
+                "ban_reason": "test"
+            },
+            "action_date": 1797957333,
+            "type": "ban-player",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 161,
+            "staff_id": 50,
+            "data": {
+                "newBanDate": 1797958620,
+                "banId": 30,
+                "oldBanDate": 1797959700
+            },
+            "action_date": 1797958576,
+            "type": "change-ban-data",
+            "staff_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 162,
+            "staff_id": 50,
+            "data": {
+                "newBanReason": "teast",
+                "banId": 30,
+                "oldBanReason": "testaaaaa"
+            },
+            "action_date": 1797958891,
+            "type": "change-ban-data",
+            "staff_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 163,
+            "staff_id": 50,
+            "data": {
+                "newBanDate": 1861117020,
+                "banId": 30,
+                "oldBanDate": 1797958620
+            },
+            "action_date": 1797969704,
+            "type": "change-ban-data",
+            "staff_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 164,
+            "staff_id": 50,
+            "data": {
+                "newBanDate": 1798045020,
+                "banId": 30,
+                "oldBanDate": 1861117020
+            },
+            "action_date": 1797969712,
+            "type": "change-ban-data",
+            "staff_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 165,
+            "staff_id": 50,
+            "actionData": {
+                "additional_info": "",
+                "id": 31,
+                "active": true,
+                "banned_till": 1798079900,
+                "ban_reason": "you are such a gay"
+            },
+            "action_date": 1798076300,
+            "type": "ban-player",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 188,
+            "staff_id": 50,
+            "data": {
+                "oldBanActive": true,
+                "banId": 31,
+                "newBanActive": 0
+            },
+            "action_date": 1798139495,
+            "type": "change-ban-data",
+            "staff_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 189,
+            "staff_id": 50,
+            "data": {
+                "oldBanActive": false,
+                "banId": 31,
+                "newBanActive": 1
+            },
+            "action_date": 1798139524,
+            "type": "change-ban-data",
+            "staff_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 190,
+            "staff_id": 50,
+            "data": {
+                "oldBanActive": true,
+                "banId": 31,
+                "newBanActive": 0
+            },
+            "action_date": 1798139526,
+            "type": "change-ban-data",
+            "staff_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 191,
+            "staff_id": 50,
+            "data": {
+                "oldBanActive": false,
+                "banId": 31,
+                "newBanActive": 1
+            },
+            "action_date": 1798140118,
+            "type": "change-ban-data",
+            "staff_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 192,
+            "staff_id": 50,
+            "actionData": {
+                "additional_info": "",
+                "id": 32,
+                "active": false,
+                "banned_till": 1798147800,
+                "ban_reason": "test"
+            },
+            "action_date": 1798140622,
+            "type": "ban-player",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 193,
+            "staff_id": 50,
+            "data": {
+                "oldBanActive": true,
+                "banId": 32,
+                "newBanActive": 0
+            },
+            "action_date": 1798140651,
+            "type": "change-ban-data",
+            "staff_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 194,
+            "staff_id": 50,
+            "data": {
+                "oldBanActive": false,
+                "banId": 32,
+                "newBanActive": 1
+            },
+            "action_date": 1798140727,
+            "type": "change-ban-data",
+            "staff_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 195,
+            "staff_id": 50,
+            "data": {
+                "oldBanActive": true,
+                "banId": 32,
+                "newBanActive": 0
+            },
+            "action_date": 1798141075,
+            "type": "change-ban-data",
+            "staff_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 196,
+            "staff_id": 50,
+            "data": {
+                "oldBanActive": false,
+                "banId": 32,
+                "newBanActive": 1
+            },
+            "action_date": 1798141164,
+            "type": "change-ban-data",
+            "staff_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 197,
+            "staff_id": 50,
+            "data": {
+                "oldBanActive": true,
+                "banId": 32,
+                "newBanActive": 0
+            },
+            "action_date": 1798141167,
+            "type": "change-ban-data",
+            "staff_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 198,
+            "staff_id": 50,
+            "data": {
+                "oldBanActive": false,
+                "banId": 32,
+                "newBanActive": 1
+            },
+            "action_date": 1798141170,
+            "type": "change-ban-data",
+            "staff_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 199,
+            "staff_id": 50,
+            "data": {
+                "oldBanActive": true,
+                "banId": 32,
+                "newBanActive": 0
+            },
+            "action_date": 1798141173,
+            "type": "change-ban-data",
+            "staff_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 200,
+            "staff_id": 50,
+            "data": {
+                "oldBanActive": false,
+                "banId": 32,
+                "newBanActive": 1
+            },
+            "action_date": 1798141175,
+            "type": "change-ban-data",
+            "staff_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 201,
+            "staff_id": 50,
+            "data": {
+                "oldBanActive": true,
+                "banId": 32,
+                "newBanActive": 0
+            },
+            "action_date": 1798141178,
+            "type": "change-ban-data",
+            "staff_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 202,
+            "staff_id": 50,
+            "data": {
+                "oldBanActive": false,
+                "banId": 32,
+                "newBanActive": 1
+            },
+            "action_date": 1798141180,
+            "type": "change-ban-data",
+            "staff_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 203,
+            "staff_id": 50,
+            "data": {
+                "oldBanActive": true,
+                "banId": 32,
+                "newBanActive": 0
+            },
+            "action_date": 1798141184,
+            "type": "change-ban-data",
+            "staff_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 204,
+            "staff_id": 50,
+            "data": {
+                "oldBanActive": true,
+                "banId": 32,
+                "newBanActive": 0
+            },
+            "action_date": 1798143408,
+            "type": "change-ban-data",
+            "staff_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 205,
+            "staff_id": 50,
+            "data": {
+                "oldBanActive": false,
+                "banId": 32,
+                "newBanActive": 1
+            },
+            "action_date": 1798143467,
+            "type": "change-ban-data",
+            "staff_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 206,
+            "staff_id": 50,
+            "data": {
+                "oldBanActive": true,
+                "banId": 32,
+                "newBanActive": 0
+            },
+            "action_date": 1798143469,
+            "type": "change-ban-data",
+            "staff_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 207,
+            "staff_id": 50,
+            "data": {
+                "oldBanActive": false,
+                "banId": 32,
+                "newBanActive": 1
+            },
+            "action_date": 1798144090,
+            "type": "change-ban-data",
+            "staff_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 208,
+            "staff_id": 50,
+            "data": {
+                "oldBanActive": true,
+                "banId": 32,
+                "newBanActive": 0
+            },
+            "action_date": 1798144164,
+            "type": "change-ban-data",
+            "staff_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 209,
+            "staff_id": 50,
+            "data": {
+                "oldBanActive": false,
+                "banId": 32,
+                "newBanActive": 1
+            },
+            "action_date": 1798144168,
+            "type": "change-ban-data",
+            "staff_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 210,
+            "staff_id": 50,
+            "data": {
+                "newBanDate": 1798147800,
+                "banId": 32,
+                "oldBanDate": 1798144220
+            },
+            "action_date": 1798144292,
+            "type": "change-ban-data",
+            "staff_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 211,
+            "staff_id": 50,
+            "data": {
+                "oldBanActive": true,
+                "banId": 32,
+                "newBanActive": 0
+            },
+            "action_date": 1798144296,
+            "type": "change-ban-data",
+            "staff_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 212,
+            "staff_id": 50,
+            "data": {
+                "oldBanActive": false,
+                "banId": 32,
+                "newBanActive": 1
+            },
+            "action_date": 1798144588,
+            "type": "change-ban-data",
+            "staff_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 213,
+            "staff_id": 50,
+            "data": {
+                "oldBanActive": true,
+                "banId": 32,
+                "newBanActive": 0
+            },
+            "action_date": 1798144590,
+            "type": "change-ban-data",
+            "staff_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 214,
+            "staff_id": 50,
+            "data": {
+                "newValue": 67,
+                "accountName": "money",
+                "oldValue": 0
+            },
+            "action_date": 1798144668,
+            "type": "modify-account",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 215,
+            "staff_id": 50,
+            "data": {
+                "newValue": 25,
+                "accountName": "bank",
+                "oldValue": 755
+            },
+            "action_date": 1798144669,
+            "type": "modify-account",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 216,
+            "staff_id": 50,
+            "data": {
+                "newValue": 15,
+                "accountName": "black_money",
+                "oldValue": 0
+            },
+            "action_date": 1798144670,
+            "type": "modify-account",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 217,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "mechanic",
+                "newJobName": "fueler",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798144672,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 218,
+            "staff_id": 50,
+            "data": {
+                "newValue": 12,
+                "accountName": "money",
+                "oldValue": 0
+            },
+            "action_date": 1798148263,
+            "type": "modify-account",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 219,
+            "staff_id": 50,
+            "data": {
+                "newValue": 25,
+                "accountName": "money",
+                "oldValue": 12
+            },
+            "action_date": 1798148267,
+            "type": "modify-account",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 220,
+            "staff_id": 50,
+            "data": {
+                "newValue": 35,
+                "accountName": "money",
+                "oldValue": 25
+            },
+            "action_date": 1798148308,
+            "type": "modify-account",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 221,
+            "staff_id": 50,
+            "data": {
+                "newValue": 25,
+                "accountName": "money",
+                "oldValue": 35
+            },
+            "action_date": 1798148314,
+            "type": "modify-account",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 222,
+            "staff_id": 50,
+            "data": {
+                "newValue": 12,
+                "accountName": "money",
+                "oldValue": 25
+            },
+            "action_date": 1798148316,
+            "type": "modify-account",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 223,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "fueler",
+                "newJobName": "miner",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798148605,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 224,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "miner",
+                "newJobName": "slaughterer",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798148610,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 225,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "slaughterer",
+                "newJobName": "cardealer",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798148625,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 226,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "cardealer",
+                "newJobName": "ambulance",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798148627,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 227,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "ambulance",
+                "newJobName": "police",
+                "oldJobGrade": 0,
+                "newJobGrade": "2"
+            },
+            "action_date": 1798149034,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 228,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "police",
+                "newJobName": "lumberjack",
+                "oldJobGrade": 2,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149213,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 229,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "lumberjack",
+                "newJobName": "fisherman",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149238,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 230,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "fisherman",
+                "newJobName": "police",
+                "oldJobGrade": 0,
+                "newJobGrade": "1"
+            },
+            "action_date": 1798149244,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 231,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "police",
+                "newJobName": "police",
+                "oldJobGrade": 1,
+                "newJobGrade": "2"
+            },
+            "action_date": 1798149428,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 232,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "police",
+                "newJobName": "lumberjack",
+                "oldJobGrade": 2,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149439,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 233,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "lumberjack",
+                "newJobName": "fisherman",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149473,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 234,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "fisherman",
+                "newJobName": "cardealer",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149486,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 235,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "cardealer",
+                "newJobName": "ambulance",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149599,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 236,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "ambulance",
+                "newJobName": "fisherman",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149625,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 237,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "fisherman",
+                "newJobName": "fueler",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149629,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 238,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "fueler",
+                "newJobName": "banker",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149637,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 239,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "banker",
+                "newJobName": "slaughterer",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149640,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 240,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "slaughterer",
+                "newJobName": "cardealer",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149646,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 241,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "cardealer",
+                "newJobName": "ambulance",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149652,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 242,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "ambulance",
+                "newJobName": "fisherman",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149657,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 243,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "fisherman",
+                "newJobName": "fueler",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149670,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 244,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "fueler",
+                "newJobName": "police",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149694,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 245,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "police",
+                "newJobName": "lumberjack",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149705,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 246,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "lumberjack",
+                "newJobName": "tailor",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149721,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 247,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "tailor",
+                "newJobName": "ambulance",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149777,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 248,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "ambulance",
+                "newJobName": "fisherman",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149799,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 249,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "fisherman",
+                "newJobName": "mechanic",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149802,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 250,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "mechanic",
+                "newJobName": "taxi",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149804,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 251,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "taxi",
+                "newJobName": "unemployed",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149806,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 252,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "unemployed",
+                "newJobName": "taxi",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149809,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 253,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "taxi",
+                "newJobName": "unemployed",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149810,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 254,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "unemployed",
+                "newJobName": "taxi",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149811,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 255,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "taxi",
+                "newJobName": "banker",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149815,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 256,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "banker",
+                "newJobName": "slaughterer",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149817,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 257,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "slaughterer",
+                "newJobName": "banker",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149822,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 258,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "banker",
+                "newJobName": "fueler",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149836,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 259,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "fueler",
+                "newJobName": "police",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149850,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 260,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "police",
+                "newJobName": "slaughterer",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149859,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 261,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "slaughterer",
+                "newJobName": "banker",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149864,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 262,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "banker",
+                "newJobName": "ambulance",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149884,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 263,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "ambulance",
+                "newJobName": "fueler",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149886,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 264,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "fueler",
+                "newJobName": "miner",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149888,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 265,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "miner",
+                "newJobName": "cardealer",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149924,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 266,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "cardealer",
+                "newJobName": "fisherman",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149928,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 267,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "fisherman",
+                "newJobName": "slaughterer",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149934,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 268,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "slaughterer",
+                "newJobName": "miner",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149936,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 269,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "miner",
+                "newJobName": "ambulance",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149938,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 270,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "ambulance",
+                "newJobName": "tailor",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798149940,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 271,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "tailor",
+                "newJobName": "taxi",
+                "oldJobGrade": 0,
+                "newJobGrade": "1"
+            },
+            "action_date": 1798149960,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 272,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "taxi",
+                "newJobName": "cardealer",
+                "oldJobGrade": 1,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798150104,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 273,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "cardealer",
+                "newJobName": "ambulance",
+                "oldJobGrade": 0,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798150109,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 274,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "ambulance",
+                "newJobName": "ambulance",
+                "oldJobGrade": 0,
+                "newJobGrade": "1"
+            },
+            "action_date": 1798150112,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 275,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "ambulance",
+                "newJobName": "ambulance",
+                "oldJobGrade": 1,
+                "newJobGrade": "2"
+            },
+            "action_date": 1798150119,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 276,
+            "staff_id": 50,
+            "data": {
+                "oldJobName": "ambulance",
+                "newJobName": "cardealer",
+                "oldJobGrade": 2,
+                "newJobGrade": "0"
+            },
+            "action_date": 1798150122,
+            "type": "modify-job",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 277,
+            "staff_id": 50,
+            "data": {
+                "itemsModified": []
+            },
+            "action_date": 1798156855,
+            "type": "modify-inventory",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 278,
+            "staff_id": 50,
+            "data": {
+                "itemsModified": [
+                    {
+                        "itemName": "bandage",
+                        "oldAmount": 0,
+                        "newAmount": "2"
+                    }
+                ]
+            },
+            "action_date": 1798157234,
+            "type": "modify-inventory",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 279,
+            "staff_id": 50,
+            "data": {
+                "itemsModified": [
+                    {
+                        "itemName": "bandage",
+                        "oldAmount": 2,
+                        "newAmount": "5"
+                    }
+                ]
+            },
+            "action_date": 1798157320,
+            "type": "modify-inventory",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 280,
+            "staff_id": 50,
+            "data": {
+                "itemsModified": [
+                    {
+                        "itemName": "bandage",
+                        "oldAmount": 5,
+                        "newAmount": "2"
+                    }
+                ]
+            },
+            "action_date": 1798157328,
+            "type": "modify-inventory",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 281,
+            "staff_id": 50,
+            "data": {
+                "itemsModified": [
+                    {
+                        "itemName": "bandage",
+                        "oldAmount": 2,
+                        "newAmount": "5"
+                    }
+                ]
+            },
+            "action_date": 1798157424,
+            "type": "modify-inventory",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 282,
+            "staff_id": 50,
+            "data": {
+                "itemsModified": [
+                    {
+                        "itemName": "bandage",
+                        "oldAmount": 5,
+                        "newAmount": "2"
+                    }
+                ]
+            },
+            "action_date": 1798157434,
+            "type": "modify-inventory",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 283,
+            "staff_id": 50,
+            "data": {
+                "itemsModified": [
+                    {
+                        "itemName": "bandage",
+                        "oldAmount": 2,
+                        "newAmount": "5"
+                    }
+                ]
+            },
+            "action_date": 1798157448,
+            "type": "modify-inventory",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 284,
+            "staff_id": 50,
+            "data": {
+                "itemsModified": [
+                    {
+                        "itemName": "bandage",
+                        "oldAmount": 5,
+                        "newAmount": "3"
+                    }
+                ]
+            },
+            "action_date": 1798157566,
+            "type": "modify-inventory",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 285,
+            "staff_id": 50,
+            "data": {
+                "itemsModified": [
+                    {
+                        "itemName": "bandage",
+                        "oldAmount": 3,
+                        "newAmount": "2"
+                    }
+                ]
+            },
+            "action_date": 1798157572,
+            "type": "modify-inventory",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 286,
+            "staff_id": 50,
+            "data": {
+                "itemsModified": [
+                    {
+                        "itemName": "bandage",
+                        "oldAmount": 2,
+                        "newAmount": "1"
+                    }
+                ]
+            },
+            "action_date": 1798157598,
+            "type": "modify-inventory",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 287,
+            "staff_id": 50,
+            "data": {
+                "itemsModified": [
+                    {
+                        "itemName": "bandage",
+                        "oldAmount": 1,
+                        "newAmount": "3"
+                    }
+                ]
+            },
+            "action_date": 1798157601,
+            "type": "modify-inventory",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 288,
+            "staff_id": 50,
+            "data": {
+                "itemsModified": [
+                    {
+                        "itemName": "bandage",
+                        "oldAmount": 3,
+                        "newAmount": "2"
+                    }
+                ]
+            },
+            "action_date": 1798157602,
+            "type": "modify-inventory",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 289,
+            "staff_id": 50,
+            "data": {
+                "itemsModified": [
+                    {
+                        "itemName": "bandage",
+                        "oldAmount": 2,
+                        "newAmount": "0"
+                    }
+                ]
+            },
+            "action_date": 1798157616,
+            "type": "modify-inventory",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 290,
+            "staff_id": 50,
+            "data": {
+                "itemsModified": [
+                    {
+                        "itemName": "bandage",
+                        "oldAmount": 0,
+                        "newAmount": "1"
+                    }
+                ]
+            },
+            "action_date": 1798157619,
+            "type": "modify-inventory",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 291,
+            "staff_id": 50,
+            "data": {
+                "itemsModified": [
+                    {
+                        "itemName": "bandage",
+                        "oldAmount": 1,
+                        "newAmount": "2"
+                    }
+                ]
+            },
+            "action_date": 1798157638,
+            "type": "modify-inventory",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 292,
+            "staff_id": 50,
+            "data": {
+                "itemsModified": [
+                    {
+                        "itemName": "bandage",
+                        "oldAmount": 2,
+                        "newAmount": "1"
+                    }
+                ]
+            },
+            "action_date": 1798157647,
+            "type": "modify-inventory",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 293,
+            "staff_id": 50,
+            "data": {
+                "itemsModified": [
+                    {
+                        "itemName": "bandage",
+                        "oldAmount": 1,
+                        "newAmount": "3"
+                    }
+                ]
+            },
+            "action_date": 1798157654,
+            "type": "modify-inventory",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 294,
+            "staff_id": 50,
+            "data": {
+                "itemsModified": [
+                    {
+                        "itemName": "bandage",
+                        "oldAmount": 3,
+                        "newAmount": "1"
+                    }
+                ]
+            },
+            "action_date": 1798157698,
+            "type": "modify-inventory",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 295,
+            "staff_id": 50,
+            "data": {
+                "itemsModified": [
+                    {
+                        "itemName": "bandage",
+                        "oldAmount": 1,
+                        "newAmount": "2"
+                    }
+                ]
+            },
+            "action_date": 1798157701,
+            "type": "modify-inventory",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 296,
+            "staff_id": 50,
+            "data": {
+                "itemsModified": [
+                    {
+                        "itemName": "bandage",
+                        "oldAmount": 2,
+                        "newAmount": "1"
+                    }
+                ]
+            },
+            "action_date": 1798157777,
+            "type": "modify-inventory",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 297,
+            "staff_id": 50,
+            "data": {
+                "itemsModified": [
+                    {
+                        "itemName": "bandage",
+                        "oldAmount": 0,
+                        "newAmount": "3"
+                    }
+                ]
+            },
+            "action_date": 1798157918,
+            "type": "modify-inventory",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 298,
+            "staff_id": 50,
+            "data": {
+                "itemsModified": []
+            },
+            "action_date": 1798157940,
+            "type": "modify-inventory",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 299,
+            "staff_id": 50,
+            "data": {
+                "itemsModified": []
+            },
+            "action_date": 1798157956,
+            "type": "modify-inventory",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 300,
+            "staff_id": 50,
+            "data": {
+                "itemsModified": []
+            },
+            "action_date": 1798157956,
+            "type": "modify-inventory",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 301,
+            "staff_id": 50,
+            "data": {
+                "itemsModified": [
+                    {
+                        "itemName": "bandage",
+                        "oldAmount": 3,
+                        "newAmount": "1"
+                    }
+                ]
+            },
+            "action_date": 1798157957,
+            "type": "modify-inventory",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 302,
+            "staff_id": 50,
+            "data": {
+                "itemsModified": [
+                    {
+                        "itemName": "blowpipe",
+                        "oldAmount": 0,
+                        "newAmount": "1"
+                    },
+                    {
+                        "itemName": "carokit",
+                        "oldAmount": 0,
+                        "newAmount": "1"
+                    },
+                    {
+                        "itemName": "bread",
+                        "oldAmount": 0,
+                        "newAmount": "1"
+                    },
+                    {
+                        "itemName": "cannabis",
+                        "oldAmount": 0,
+                        "newAmount": "1"
+                    },
+                    {
+                        "itemName": "packaged_chicken",
+                        "oldAmount": 0,
+                        "newAmount": "1"
+                    },
+                    {
+                        "itemName": "clothe",
+                        "oldAmount": 0,
+                        "newAmount": "1"
+                    },
+                    {
+                        "itemName": "copper",
+                        "oldAmount": 0,
+                        "newAmount": "01"
+                    }
+                ]
+            },
+            "action_date": 1798159020,
+            "type": "modify-inventory",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 303,
+            "staff_id": 50,
+            "data": {
+                "itemsModified": [
+                    {
+                        "itemName": "bandage",
+                        "oldAmount": 1,
+                        "newAmount": 0
+                    },
+                    {
+                        "itemName": "blowpipe",
+                        "oldAmount": 1,
+                        "newAmount": 0
+                    },
+                    {
+                        "itemName": "carokit",
+                        "oldAmount": 1,
+                        "newAmount": 0
+                    },
+                    {
+                        "itemName": "bread",
+                        "oldAmount": 1,
+                        "newAmount": 0
+                    },
+                    {
+                        "itemName": "cannabis",
+                        "oldAmount": 1,
+                        "newAmount": 0
+                    },
+                    {
+                        "itemName": "packaged_chicken",
+                        "oldAmount": 1,
+                        "newAmount": 0
+                    },
+                    {
+                        "itemName": "clothe",
+                        "oldAmount": 1,
+                        "newAmount": 0
+                    }
+                ]
+            },
+            "action_date": 1798159159,
+            "type": "modify-inventory",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 304,
+            "staff_id": 50,
+            "data": {
+                "oldHealthPercent": 0,
+                "newHealthPercent": 100
+            },
+            "action_date": 1798208952,
+            "type": "heal-player",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 305,
+            "staff_id": 50,
+            "data": {
+                "oldHealthPercent": 0.995,
+                "newHealthPercent": 100
+            },
+            "action_date": 1798208954,
+            "type": "heal-player",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        },
+        {
+            "action_id": 306,
+            "staff_id": 50,
+            "data": {
+                "newValue": 12,
+                "accountName": "money",
+                "oldValue": 0
+            },
+            "action_date": 1798209116,
+            "type": "modify-account",
+            "target_id": 50,
+            "staff_name": "ChillyDuck9322",
+            "target_name": "ChillyDuck9322"
+        }
+    ],
+    "bans": [
+        {
+            "additional_info": "",
+            "player_name": "ChillyDuck9322",
+            "action_id": 147,
+            "banned_till": 1798045020,
+            "id": 30,
+            "staff_id": 50,
+            "player_id": 50,
+            "active": true,
+            "staff_name": "ChillyDuck9322",
+            "ban_reason": "test"
+        },
+        {
+            "additional_info": "",
+            "player_name": "ChillyDuck9322",
+            "action_id": 165,
+            "banned_till": 1798079900,
+            "id": 31,
+            "staff_id": 50,
+            "player_id": 50,
+            "active": true,
+            "staff_name": "ChillyDuck9322",
+            "ban_reason": "you are such a gay"
+        },
+        {
+            "additional_info": "",
+            "player_name": "ChillyDuck9322",
+            "action_id": 192,
+            "banned_till": 1798147800,
+            "id": 32,
+            "staff_id": 50,
+            "player_id": 50,
+            "active": false,
+            "staff_name": "ChillyDuck9322",
+            "ban_reason": "test"
+        }
+    ],
+    "items": {
+        "packaged_chicken": {
+            "name": "packaged_chicken",
+            "label": "Chicken fillet"
+        },
+        "fixkit": {
+            "name": "fixkit",
+            "label": "Repair Kit"
+        },
+        "essence": {
+            "name": "essence",
+            "label": "Gas"
+        },
+        "alive_chicken": {
+            "name": "alive_chicken",
+            "label": "Living chicken"
+        },
+        "gazbottle": {
+            "name": "gazbottle",
+            "label": "Gas Bottle"
+        },
+        "diamond": {
+            "name": "diamond",
+            "label": "Diamond"
+        },
+        "blowpipe": {
+            "name": "blowpipe",
+            "label": "Blowtorch"
+        },
+        "fixtool": {
+            "name": "fixtool",
+            "label": "Repair Tools"
+        },
+        "petrol_raffin": {
+            "name": "petrol_raffin",
+            "label": "Processed oil"
+        },
+        "gold": {
+            "name": "gold",
+            "label": "Gold"
+        },
+        "cannabis": {
+            "name": "cannabis",
+            "label": "Cannabis"
+        },
+        "carotool": {
+            "name": "carotool",
+            "label": "Tools"
+        },
+        "medikit": {
+            "name": "medikit",
+            "label": "Medikit"
+        },
+        "fabric": {
+            "name": "fabric",
+            "label": "Fabric"
+        },
+        "iron": {
+            "name": "iron",
+            "label": "Iron"
+        },
+        "slaughtered_chicken": {
+            "name": "slaughtered_chicken",
+            "label": "Slaughtered chicken"
+        },
+        "clothe": {
+            "name": "clothe",
+            "label": "Cloth"
+        },
+        "stone": {
+            "name": "stone",
+            "label": "Stone"
+        },
+        "wood": {
+            "name": "wood",
+            "label": "Wood"
+        },
+        "wool": {
+            "name": "wool",
+            "label": "Wool"
+        },
+        "water": {
+            "name": "water",
+            "label": "Water"
+        },
+        "marijuana": {
+            "name": "marijuana",
+            "label": "Marijuana"
+        },
+        "cutted_wood": {
+            "name": "cutted_wood",
+            "label": "Cut wood"
+        },
+        "petrol": {
+            "name": "petrol",
+            "label": "Oil"
+        },
+        "copper": {
+            "name": "copper",
+            "label": "Copper"
+        },
+        "carokit": {
+            "name": "carokit",
+            "label": "Body Kit"
+        },
+        "phone": {
+            "name": "phone",
+            "label": "Phone"
+        },
+        "bread": {
+            "name": "bread",
+            "label": "Bread"
+        },
+        "packaged_plank": {
+            "name": "packaged_plank",
+            "label": "Packaged wood"
+        },
+        "fish": {
+            "name": "fish",
+            "label": "Fish"
+        },
+        "washed_stone": {
+            "name": "washed_stone",
+            "label": "Washed stone"
+        },
+        "bandage": {
+            "name": "bandage",
+            "label": "Bandage"
+        },
+        "radio": {
+            "name": "radio",
+            "label": "Radio"
+        }
+    },
+    "serverSlots": 10,
+    "recentDisconnections": [
+        {
+            "name": "ChillyDuck9322",
+            "id": 1
+        }
+    ],
+    "recentStaffActions": [
+        {
+            "name": "ChillyDuck9322",
+            "id": 1
+        }
+    ],
+    "recentKicks": [
+        {
+            "name": "ChillyDuck9322",
+            "id": 1
+        }
+    ],
+    "players": [
+        {
+            "inventory": {
+                "copper": 1
+            },
+            "job": {
+                "name": "cardealer",
+                "grade": 0
+            },
+            "health": 0,
+            "identifiers": {
+                "license": "license:fa27892cd1853dea4d7164f629aa530909d12ba7",
+                "discord": "discord:485097247420317708",
+                "license2": "license2:d082df7a986134bf70e0b78d80cc4af80b7bbb55",
+                "steam": "steam:11000013ec1ea92"
+            },
+            "id": 1,
+            "max_health": 200,
+            "accounts": {
+                "black_money": 0,
+                "bank": 395,
+                "money": 12
+            },
+            "character": {
+                "firstName": "Leo",
+                "lastName": "Andersson"
+            },
+            "name": "ChillyDuck9322",
+            "player_id": 50
+        }
+    ]
+}

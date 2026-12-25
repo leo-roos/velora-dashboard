@@ -6,7 +6,7 @@ session_start();
 ?>
 
 <?php
-include __DIR__ . "/../includes/head.php";
+include __DIR__ . "/../includes/layouts/head.php";
 ?>
 
 <div class="login">
@@ -20,5 +20,5 @@ include __DIR__ . "/../includes/head.php";
 </div>
 
 <?php
-include __DIR__ . "/../includes/footer.php";
+include __DIR__ . "/../includes/layouts/footer.php";
 ?>

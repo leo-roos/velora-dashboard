@@ -2,7 +2,7 @@
     <div class="title">Logbook Dashboard</div>
 </div>
 
-<?php include_once __DIR__ . "/../../logs/functions.php"; ?>
+<?php include_once __DIR__ . "/../../../logs/functions.php"; ?>
 
 <div class="title">Filters</div>
 <div class="filters">

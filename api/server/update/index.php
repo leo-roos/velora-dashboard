@@ -9,7 +9,7 @@ if ($_SERVER['REQUEST_METHOD'] != 'POST') {
 
 $headers = getallheaders();
 $authorization = $headers["Authorization"] ?? '';
-$cacheFile = __DIR__ . "/../../../cache/apidata.json";
+$cacheFile = __DIR__ . "/../../../storage/cache/apidata.json";
 
 if ($authorization != ("Bearer " . API_KEY)) {
     exit();

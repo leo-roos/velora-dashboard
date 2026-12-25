@@ -1,6 +1,8 @@
 @use "scss/config";
 @use "scss/defaults";
 @use "scss/main";
-@use "scss/dashboard/dashboard";
+@use "scss/dashboard/index";
 @use "scss/components/card";
 @use "scss/components/modal";
+@use "scss/components/sidebar";
+@use "scss/components/notifications";

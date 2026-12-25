@@ -1,23 +1,7 @@
-<div id="notifications">
-    <div class="notification">
-        <div class="title">Player Banned</div>
-        <div class="message">You have banned Leo for 1 day</div>
-        <div class="bar">
-            <div class="progress" style="background-color: #fff; width: 50%"></div>
-        </div>
-    </div>
-    <div class="notification">
-        <div class="title">Player Banned</div>
-        <div class="message">You have banned Leo for 1 day</div>
-        <div class="bar">
-            <div class="progress" style="background-color: #fff; width: 50%"></div>
-        </div>
-    </div>
-</div>
+<div id="notifications"></div>
 
 <script>
 const notificationEl = document.querySelector("#notifications");
-notificationEl.innerHTML = "";
 let notiID = 0;
 
 function createNotification(title, message, time = 5000) {
@@ -27,16 +11,16 @@ function createNotification(title, message, time = 5000) {
     notif.className = "notification";
     notif.id = `notification-${notiID}`;
     notif.innerHTML = `
-        <div class="title">${title}</div>
-        <div class="message">${message}</div>
+        <div class="title"></div>
+        <div class="message"></div>
         <div class="bar">
             <div class="progress" style="background-color: #fff; width: 100%"></div>
         </div>
     `;
+    notif.querySelector(".title").textContent = title;
+    notif.querySelector(".message").textContent = message;
 
     notificationEl.appendChild(notif);
-
-
 
     const progress = notif.querySelector(".progress");
     const intervalTime = time / 100;

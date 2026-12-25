@@ -379,4 +379,4 @@
     <button class="action">example</button>
 </div>
 
-<?php require_once __DIR__ . "/../../includes/forms/index.php"; ?>
+<?php require_once __DIR__ . "/../../forms/index.php"; ?>
