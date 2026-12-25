@@ -79,7 +79,7 @@
         ]);
     }
     ?>
-    <script>
+    <script type="module">
         let inputs = [
             document.querySelector(".stat#account-money"),
             document.querySelector(".stat#account-bank"),
