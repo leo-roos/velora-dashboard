@@ -390,6 +390,18 @@ body {
 
 .dashboard .content.players {
   gap: 10px;
+  overflow-y: hidden;
+}
+.dashboard .content.players .stat#players-list {
+  width: 100%;
+  overflow-y: hidden;
+}
+.dashboard .content.players .stat#players-list .content {
+  max-height: -moz-fit-content;
+  max-height: fit-content;
+}
+.dashboard .content.players .stat#players-list .content .no-content {
+  padding: 10px;
 }
 
 .content.players .search, .content.player .players .search {
@@ -408,39 +420,6 @@ body {
 }
 .content.players .search:focus-visible, .content.player .players .search:focus-visible {
   outline: none;
-}
-
-.content#players {
-  border: 1px solid var(--border-color);
-  width: 100%;
-  border-radius: 5px;
-  padding: 10px;
-  height: -moz-fit-content;
-  height: fit-content;
-  display: flex;
-  flex-direction: column;
-  gap: 5px;
-  display: flex;
-  flex-direction: column;
-  max-height: 600px;
-  overflow-y: auto;
-}
-.content#players .item {
-  cursor: pointer;
-  padding: 10px;
-  border-radius: 5px;
-  border: 1px solid transparent;
-  transition: background-color cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
-}
-.content#players .item:hover {
-  border-color: var(--border-color);
-  background-color: var(--background-color);
-}
-.content#players .item:hover i, .content#players .item:hover .label {
-  color: #fff;
-}
-.content#players .no-content {
-  padding: 10px;
 }
 
 .player-identifiers {
@@ -484,8 +463,17 @@ body {
   max-height: 100%;
   width: 325px;
 }
-.dashboard .content.player .players #players {
-  max-height: none;
+.dashboard .content.player .players .stat#players-list {
+  width: 100%;
+  overflow-y: hidden;
+  box-sizing: border-box;
+}
+.dashboard .content.player .players .stat#players-list .content {
+  max-height: -moz-fit-content;
+  max-height: fit-content;
+}
+.dashboard .content.player .players .stat#players-list .content .no-content {
+  padding: 10px;
 }
 .dashboard .content.player .container {
   display: flex;
@@ -997,7 +985,6 @@ body {
   width: calc(50% - 10px);
 }
 .stat .content {
-  padding-right: 15px;
   display: flex;
   flex-direction: column;
   max-height: 400px;

@@ -1,7 +1,6 @@
 <div class="stat<?php if(isset($class)) {echo " ".htmlspecialchars($class);} ?>" 
     <?php if(isset($id)): ?> id="<?php echo htmlspecialchars($id) ?>" <?php endif; ?>
 >
-
         <div class="top">
             <?php if(isset($icon)): ?>
             <i class="<?php echo htmlspecialchars($icon) ?>"></i>

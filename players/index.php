@@ -84,11 +84,17 @@ addDataUpdater(function() {
             <div class="players">
                 <input class="search" type="search" name="search" id="search" placeholder="player name" required autocomplete="off">
 
-                <div class="content" id="players">
-                    <?php foreach ($serverData->players as $player): ?>
-                        <a href="./<?= $player->id ?>" class="item"><?= $player->name ?> (<?= $player->id ?>)</a>
-                    <?php endforeach; ?>
-                </div>
+                <?php
+                $fakeElement = '<a href="players/1" class="item">Leo (1)</a>';
+                $fakeElements = array_map(
+                    fn() => $fakeElement,
+                    range(1, 20)
+                );
+                renderScrollCard([
+                    "id" => "players-list",
+                    "elements" => $fakeElements
+                ]);
+                ?>
 
                 <script>
                     let searchValue = "";
@@ -100,7 +106,7 @@ addDataUpdater(function() {
                         })
                     })
 
-                    const content = document.querySelector(".content#players");
+                    const content = document.querySelector(".stat#players-list .content");
                     function updatePlayers() {
                         let innerHTML = "";
                         serverData.players

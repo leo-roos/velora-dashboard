@@ -7,15 +7,24 @@
 
     position: relative;
     overflow-y: hidden;
-
     .players {
         display: flex;
         flex-direction: column;
         gap: 10px;
         max-height: 100%;
         width: 325px;
-        #players {
-            max-height: none;
+
+        .stat#players-list {
+            width: 100%;
+            overflow-y: hidden;
+            box-sizing: border-box;
+
+            .content {
+                max-height: fit-content;
+                .no-content {
+                    padding: 10px;
+                }
+            }
         }
     }
 
