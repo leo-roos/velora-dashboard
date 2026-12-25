@@ -90,11 +90,10 @@
                 const json = await sendAction("modify-account", actionData);
                 console.log("Response body:", json);
 
-                // if (json?.data?.code == "PLAYER_KICKED") {
-                //     console.log(json.message)
-                //     createNotification("Player community serviced", "You have community serviced Leo for 7 days.", 1000);
-                // }
-                
+                if (json?.data?.code == "PLAYER_MONEY_MODIFIED") {
+                    createNotification("Player money modified", `You modified ${playerData.name}'s money.`, 3000);
+                }
+
                 formEl.reset();
             }
 
@@ -105,130 +104,11 @@
             })
         <?php endforeach; ?>
     </script>
-
-    <!-- <?php
-    $accounts = [
-        [
-            "name" => "money",
-            "icon" => "wallet",
-        ],
-        [
-            "name" => "bank",
-            "icon" => "bank",
-        ],
-        [
-            "name" => "black_money",
-            "icon" => "wallet",
-        ],
-    ];
-
-    foreach ($accounts as $key => $value) {
-        $accountName = $value["name"];
-
-        renderCard([
-            "id" => "account-$accountName",
-            "title" => $serverData->accounts->$accountName->label,
-            "icon" => "fa-light fa-$value[icon]",
-            "inputs" => [
-                [
-                    "title" => "",
-                    "type" => "number",
-                    "min" => 0,
-                    "default" => $playerData->accounts->$accountName,
-                    "data-account" => $accountName
-                ]
-            ],
-        ]);
-    }
-    ?>
-    <script type="module">
-        let inputs = [
-            document.querySelector(".stat#account-money"),
-            document.querySelector(".stat#account-bank"),
-            document.querySelector(".stat#account-black_money"),
-        ];
-        for (let index = 0; index < inputs.length; index++) {
-            const inputEl = inputs[index];
-            let changeDetected = false;
-            const formEl = inputEl.querySelector(".value form");
-            const inputsEl = formEl.querySelectorAll(".inputs .input input");
-            const saveEl = formEl.querySelector(".save button");
-            function checkChange(input) {
-                if (input.value == "") {
-                    changeDetected = false;
-                    input.classList.remove("changes")
-                    saveEl.classList.remove("changes")
-                    return
-                }
-                let value;
-                if (input.id == "account-money-input") {
-                    value = playerData.accounts.money;
-                } else if (input.id == "account-bank-input") {
-                    value = playerData.accounts.bank;
-                } else if (input.id == "account-black_money-input") {
-                    value = playerData.accounts.black_money;
-                }
-                if (input.value != value) {
-                    if (!changeDetected) {
-                        changeDetected = true;
-                        input.classList.add("changes")
-                        saveEl.classList.add("changes")
-                    }
-                } else {
-                    changeDetected = false;
-                    input.classList.remove("changes")
-                    saveEl.classList.remove("changes")
-                }
-            }
-            inputsEl.forEach(input => {
-                input.addEventListener("input", function(event) {
-                    checkChange(input);
-                })
-            });
-            formEl.addEventListener("submit", async function(event) {
-                event.preventDefault();
-                if (!changeDetected) return;
-                console.log(inputsEl[0].getAttribute("data-account"))
-                const url = new URL("http://localhost:5173/velora-dashboard/api/server/action/");
-                const response = await fetch(url, {
-                    method: "POST",
-                    headers: {
-                        "Content-Type": "application/json",
-                    },
-                    body: JSON.stringify({
-                        action: "modify-account",
-                        playerId: playerData.id,
-                        type: inputsEl[0].getAttribute("data-account"),
-                        value: inputsEl[0].value,
-                    }),
-                });
-                const text = await response.text();
-                console.log("Response body:", text);
-                setServerData();
-                formEl.reset();
-            })
-
-            addDataUpdater(function() {
-                inputsEl.forEach(input => {
-                    if (input.id == "account-money-input") {
-                        input.placeholder = playerData.accounts.money
-                    }
-                    if (input.id == "account-bank-input") {
-                        input.placeholder = playerData.accounts.bank
-                    }
-                    if (input.id == "account-black_money-input") {
-                        input.placeholder = playerData.accounts.black_money
-                    }
-                    checkChange(input);
-                });
-            })   
-        }
-    </script> -->
 </div>
 
 <div class="title">Job</div>
 <div class="row column-2">
-    <!-- <?php
+    <?php
     $jobOptions = [];
     $jobGradeOptions = [];
 
@@ -247,15 +127,16 @@
         }
     }
 
+    uasort($jobOptions, fn($a, $b) => strnatcasecmp($a["label"], $b["label"]));
+    ksort($jobGradeOptions);
+
     renderCard([
         "id" => "job",
         "title" => "Job",
         "icon" => "fa-light fa-briefcase",
         "inputs" => [
             [
-                "title" => "",
                 "type" => "select",
-                "min" => 0,
                 "default" => $playerData->job->name,
                 "options" => $jobOptions
             ]
@@ -263,29 +144,20 @@
     ]);
 
     renderCard([
-        "id" => "job-grade",
+        "id" => "jobGrade",
         "title" => "Job Grade",
         "icon" => "fa-light fa-graduation-cap",
         "inputs" => [
             [
-                "title" => "",
                 "type" => "select",
-                "min" => 0,
                 "default" => $playerData->job->grade,
                 "options" => $jobGradeOptions
             ]
         ],
-    ]); ?> -->
+    ]); ?>
 
-    <!-- <script type="module">
-        let inputsJob = [
-            document.querySelector(".stat#job"),
-            document.querySelector(".stat#job-grade"),
-        ];
-        const jobInput = inputsJob[0].querySelector("select");
-        const jobGradeInput = inputsJob[1].querySelector("select");
-
-        function updateJobSelect() {
+    <script>
+        const getJobOptions = (jobName) => {
             const optionsList = [
                 { text: "--Please choose an option--", value: "" },
             ];
@@ -296,28 +168,19 @@
                 const element = serverData.jobs[job];
                 
                 optionsList.push(
-                    { text: `${element.label} (${element.name})`, value: element.name, selected: element.name == playerData.job.name}
+                    { text: `${element.label} (${element.name})`, value: element.name, selected: element.name == (jobName || playerData.job.name)}
                 );
             }
 
-            optionsList.sort((a, b) => a.text.localeCompare(b.text));
-
-            jobInput.innerHTML = "";
-
-            optionsList.forEach((opt) => {
-                jobInput.add(new Option(opt.text, opt.value, opt.selected, opt.selected));
-            });
+            return optionsList;
         }
-        function updateGradeSelect() {
-            const inputEl = inputsJob[1];
-            const formEl = inputEl.querySelector(".value form");
-            const inputsEl = formEl.querySelectorAll(".inputs .input select");
-
+        const getJobGradeOptions = (jobName) => {
             const optionsList = [
                 { text: "--Please choose an option--", value: "" },
-            ]
-            if (serverData.jobs[jobInput.value]) {
-                const job = serverData.jobs[jobInput.value];
+            ];
+            
+            if (serverData.jobs[jobName]) {
+                const job = serverData.jobs[jobName];
                 for (const key in job.grades) {
                     if (!Object.hasOwn(job.grades, key)) continue;
                     
@@ -327,7 +190,7 @@
                         { 
                             text: `${grade.label} (${grade.grade})`, 
                             value: grade.grade, 
-                            selected: playerData.job.name == jobInput.value 
+                            selected: playerData.job.name == jobName 
                                 ? grade.grade == playerData.job.grade 
                                 : grade.grade == 0 
                         }
@@ -335,92 +198,54 @@
                 }
             }
 
-            let anySelected = false;
-            optionsList.forEach(option => {
-                if(option.selected) {
-                    anySelected = true;
-                }
-            });
-            if (!anySelected) {
-                optionsList[0].selected = true;
-            }
-
-            optionsList.sort((a,b) => parseInt(a.value) - parseInt(b.value));
-
-            jobGradeInput.innerHTML = "";
-
-            optionsList.forEach((opt) => {
-                jobGradeInput.add(new Option(opt.text, opt.value, opt.selected, opt.selected));
-            });
+            return optionsList;
         }
 
-        for (let index = 0; index < inputsJob.length; index++) {
-            const inputEl = inputsJob[index];
-            let changeDetected = false;
-            const formEl = inputEl.querySelector(".value form");
-            const inputsEl = formEl.querySelectorAll(".inputs .input select");
-            const saveEl = formEl.querySelector(".save button");
-
-            function checkChange() {
-                const jobChanged = jobInput.value !== playerData.job.name;
-                const gradeChanged = jobChanged || (jobGradeInput.value != playerData.job.grade);
-
-                [[jobInput, jobChanged], [jobGradeInput, gradeChanged]].forEach(([input, changed]) => {
-                    const save = input.closest("form").querySelector(".save button");
-
-                    input.classList.toggle("changes", changed);
-                    save.classList.toggle("changes", changed);
-                });
-                if (index == 0) {
-                    changeDetected = jobChanged;
-                } else {
-                    changeDetected = gradeChanged;
-                }
+        jobForm.valueUpdated = (input) => {
+            const optionsList = getJobGradeOptions(input.value);
+            jobGradeForm.updateInput("0", optionsList);
+        }
+        const jobInputEl = jobForm.inputEls[0];
+        const jobGradeInputEl = jobGradeForm.inputEls[0];
+        jobForm.isValid = (input) => {
+            return jobInputEl.value != playerData.job.name;
+        }
+        jobGradeForm.isValid = (input) => {
+            if (jobInputEl.value != playerData.job.name) {
+                return true;
             }
-            inputsEl.forEach(input => {
-                input.addEventListener("change", function(event) {
-                    checkChange();
-                })
-
-                if (index == 0) {
-                    input.addEventListener("change", function(event) {
-                        updateGradeSelect();
-                    })
-                }
-                
-                formEl.addEventListener("submit", async function(event) {
-                    event.preventDefault();
-                    checkChange();
-                    if (!changeDetected) return;
-                    
-                    const url = new URL("http://localhost:5173/velora-dashboard/api/server/action/");
-                    const response = await fetch(url, {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json",
-                        },
-                        body: JSON.stringify({
-                            action: "modify-job",
-                            playerId: playerData.id,
-                            job: jobInput.value,
-                            grade: jobGradeInput.value,
-                        }),
-                    });
-                    const text = await response.text();
-                    await setServerData();
-                })
-            });
-
-            addDataUpdater(function() {
-                checkChange();
-            })   
+            if (input.value != playerData.job.grade) {
+                return true;
+            }
+            return false;
         }
 
-        document.addEventListener("DOMContentLoaded", function() {
-            updateJobSelect();
-            updateGradeSelect();
+        const submitForm = async (data, formEl) => {
+            const actionData = {
+                playerId: playerData.id,
+                job: jobInputEl.value,
+                grade: jobGradeInputEl.value,
+            }
+            const json = await sendAction("modify-job", actionData);
+            console.log("Response body:", json);
+
+            if (json?.data?.code == "PLAYER_JOB_MODIFIED") {
+                createNotification("Player job modified", `You modified ${playerData.name}'s job.`, 3000);
+            }
+        }
+
+        function submitJobForm(data, formEl) {
+            submitForm(data, formEl);
+        }
+        function submitJobGradeForm(data, formEl) {
+            submitForm(data, formEl);
+        }
+
+        addDataUpdater(function() {
+            jobForm.hasInputsChanged();
+            jobGradeForm.hasInputsChanged();
         })
-    </script> -->
+    </script>
 </div>
 
 <div class="title">Quick Actions</div>

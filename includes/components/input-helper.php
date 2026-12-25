@@ -5,7 +5,10 @@
                 <?php $inputId = htmlspecialchars("$id-$key"); ?>
                 <div class="input">
                     <?php if($value["type"] == "select"): ?>
-                        <select>
+                        <select
+                            name="<?= $inputId ?>"
+                            id="<?= $inputId ?>"
+                        >
                             <option value="">--Please choose an option--</option>
                             <?php foreach ($value["options"] as $key2 => $value2): ?>
                                 <option value="<?= htmlspecialchars($key2) ?>" <?= $value2["default"] == 1 ? "selected" : "" ?>><?= htmlspecialchars($value2["label"]) ?></option>
@@ -45,6 +48,7 @@
             const saveEl = formEl.querySelector(".save button");
 
             const formData = <?= lcfirst($id) ?>Form;
+            formData.inputEls = inputsEls;
             formData.updateInput = (inputIndex, newValue) => {
                 const inputEl = formEl.querySelector(`.inputs .input #<?=$id?>-${inputIndex}`);
                 let changed = false;
@@ -53,6 +57,16 @@
                         inputEl.placeholder = newValue;
                         changed = true;
                     }
+                } else if (inputEl.localName == "select") {
+                    const optionsList = [
+                        { text: "--Please choose an option--", value: "" },
+                    ];
+                    inputEl.innerHTML = "";
+                    newValue.forEach((opt) => {
+                        inputEl.add(new Option(opt.text, opt.value, opt.selected, opt.selected));
+                    });
+
+                    changed = true;
                 }
 
                 if (changed) formData.hasInputsChanged();
@@ -61,7 +75,10 @@
                 let changed = false;
 
                 inputsEls.forEach(input => {
-                    const inputChanged = IsValueValid(input) && input.value != input.placeholder;
+                    let inputChanged = IsValueValid(input);
+                    if (input.localName == "input") {
+                        inputChanged = inputChanged && input.value != input.placeholder
+                    }
                     if(inputChanged) {
                         changed = true;
                     }
@@ -77,10 +94,14 @@
                     if (input.value == "") {
                         return false;
                     }
+                } else if (input.localName == "select") {
+                    if (input.value == "") {
+                        return false;
+                    }
                 }
                 
                 if (formData?.isValid) {
-                    return formData.isValid();
+                    return formData.isValid(input);
                 }
                 return true;
             }
@@ -88,6 +109,11 @@
             inputsEls.forEach(input => {
                 input.addEventListener(input.localName == "input" ? "input" : "change", function() {
                     formData.hasInputsChanged();
+                    if (input.localName == "select") {
+                        if (formData.valueUpdated) {
+                            formData.valueUpdated(input);
+                        }
+                    }
                 })
             });
 
