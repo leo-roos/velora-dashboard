@@ -230,7 +230,7 @@
         serverData.logs
             .sort((a, b) => b.action_date - a.action_date)
             .forEach(log => {
-            if (log?.data?.banId) {
+            if (log?.data?.banId == logData.actionData.id) {
                 const editedActions = [];
                 if (log?.data.oldBanReason) {
                     editedActions.push("Reason");
