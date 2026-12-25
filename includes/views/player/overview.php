@@ -45,6 +45,30 @@
 <div class="title">Player Accounts</div>
 <div class="row column-3">
     <?php
+        renderInputHelper([
+            "id" => "accountCash",
+            "title" => "Money",
+            "icon" => "fa-light fa-wallet",
+            "inputs" => [
+                [
+                    "title" => "",
+                    "type" => "number",
+                    "min" => 0,
+                    "placeholder" => 12,
+                    "data-account" => "money"
+                ],
+            ],
+        ]);
+    ?>
+
+    <script>
+        function submitAccountCashForm(data, formEl) {
+           console.log(data, formEl) 
+        }
+        accountCashForm.updateInput("0", 5);
+    </script>
+
+    <!-- <?php
     $accounts = [
         [
             "name" => "money",
@@ -161,7 +185,7 @@
                 });
             })   
         }
-    </script>
+    </script> -->
 </div>
 
 <div class="title">Job</div>

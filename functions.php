@@ -31,4 +31,9 @@ function renderScrollCard($data)
     extract($data);
     include __DIR__ . '/includes/components/card-scroll.php';
 }
+function renderInputHelper($data)
+{
+    extract($data);
+    include __DIR__ . '/includes/components/input-helper.php';
+}
 ?>
