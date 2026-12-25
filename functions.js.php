@@ -3,7 +3,13 @@ function hasCommunityService(playerId) {
     return 10; // returns amount of community-service
 }
 
+let requestSending = false;
 async function sendAction(action, data, successFulCB, errorCB) {
+    if (requestSending) {
+        createNotification("Error", `You already have a pending request.`, 2000);
+        return;
+    }
+    requestSending = true;
     data.action = action;
     const url = new URL("http://localhost:5173/velora-dashboard/api/server/action/");
     const response = await fetch(url, {
@@ -26,6 +32,8 @@ async function sendAction(action, data, successFulCB, errorCB) {
             type: "error"
         };
     }
+
+    requestSending = false;
 
     return json;
 }
