@@ -748,6 +748,9 @@ body {
 .dashboard .content.log .stat#account-difference.positive .value {
   color: rgb(0, 255, 0);
 }
+.dashboard .content.log .stat#modified-items {
+  width: 100%;
+}
 
 .dashboard .content.logbook {
   gap: 10px;
@@ -1003,15 +1006,15 @@ body {
 .stat .content .item {
   cursor: pointer;
   padding: 10px;
+  border-radius: 5px;
   border: 1px solid transparent;
   transition: background-color cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
 }
 .stat .content .item:hover {
-  border-color: var(--border-color);
-  background-color: var(--background-color);
+  border-color: var(--border-color-2);
+  background-color: var(--border-color);
 }
-.stat .content .item:hover i,
-.stat .content .item:hover .label {
+.stat .content .item:hover i, .stat .content .item:hover .label {
   color: #fff;
 }
 

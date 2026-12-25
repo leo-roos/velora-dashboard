@@ -83,20 +83,21 @@
 
         .item {
             cursor: pointer;
-
             padding: 10px;
+            border-radius: 5px;
             border: 1px solid transparent;
             transition: background-color cubic-bezier(0.175, 0.885, 0.32, 1.275) .25s;
-
             &:hover {
-                border-color: var(--border-color);
-                background-color: var(--background-color);
-
-                i,
-                .label {
+                border-color: var(--border-color-2);
+                background-color: var(--border-color);
+                i, .label {
                     color: #fff;
                 }
             }
         }
+    }
+
+    &.no-pointer .content .item {
+        cursor: default;
     }
 }
