@@ -11,7 +11,7 @@ if (!$isFromServer) {
 }
 
 require __DIR__ . "/../../config.php";
-$cacheFile = __DIR__ . "/../../cache/apidata.json";
+$cacheFile = __DIR__ . "/../../storage/cache/apidata.json";
 
 if (file_exists($cacheFile)) {
     $cacheData = file_get_contents($cacheFile);

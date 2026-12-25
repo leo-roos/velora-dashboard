@@ -80,10 +80,6 @@ input[type=number] {
 .button:hover:not(.button.disabled) i, .button:hover:not(.button.disabled) .label {
   color: #fff;
 }
-.button:active:not(.button.disabled) {
-  border-color: var(--border-color-3);
-  background-color: var(--background-color-2);
-}
 .button.changes {
   cursor: pointer;
   color: #fff;
@@ -135,249 +131,64 @@ body {
   height: 100%;
 }
 
-.sidebar {
-  width: 250px;
-  max-width: 250px;
-  height: 100vh;
-  border-right: 1px solid var(--border-color);
-  overflow: hidden;
-  overflow-wrap: anywhere;
-  position: fixed;
-  top: 0;
-  left: 0;
-  box-sizing: border-box;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-}
-.sidebar > * {
-  padding-left: 15px;
-  padding-right: 15px;
-}
-.sidebar > *:first-child {
-  padding-top: 15px;
-}
-.sidebar > *:last-child {
-  padding-bottom: 15px;
-}
-.sidebar .server-info {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 10px;
-  padding-bottom: 15px;
-}
-.sidebar .server-info .logo {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: #ff8400;
-  border-radius: 10px;
-  width: 50px;
-  height: 50px;
-  flex-shrink: 0;
-  overflow: hidden;
-}
-.sidebar .server-info .logo img {
-  width: 100%;
-  height: 100%;
-  -o-object-fit: contain;
-     object-fit: contain;
-}
-.sidebar .server-info .logo .text {
-  text-align: center;
-  font-weight: 700;
-  font-size: 26px;
-}
-.sidebar .server-info .logo img, .sidebar .server-info .logo .text {
-  padding: 5px;
-}
-.sidebar .server-info .name {
-  font-weight: 700;
-}
-.sidebar .navigation {
+.dashboard {
   display: flex;
   flex-direction: column;
   flex: 1;
-  overflow-y: auto;
-  overflow-x: hidden;
-  gap: 5px;
-  -webkit-user-select: none;
-     -moz-user-select: none;
-          user-select: none;
-  padding-top: 5px;
-  padding-bottom: 5px;
+  animation: fadeIn 0.5s;
+  position: relative;
+  margin-left: 250px;
+  width: calc(100% - 250px);
 }
-.sidebar .navigation .item.active {
-  border-color: var(--border-color-2);
-  background-color: var(--background-color);
+.dashboard > .content, .dashboard > .header {
+  padding: 15px;
 }
-.sidebar .navigation .item.active i, .sidebar .navigation .item.active .label {
-  color: #fff;
-}
-.sidebar .loggedin {
+.dashboard > .header {
   display: flex;
   flex-direction: row;
   align-items: center;
-  gap: 10px;
-  padding-top: 15px;
-  border-top: 1px solid var(--border-color);
-}
-.sidebar .loggedin .logo {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background-color: #27272A;
-  border: 1px solid var(--border-color);
-  border-radius: 50%;
-  width: 35px;
-  height: 35px;
-  overflow: hidden;
-}
-.sidebar .loggedin .logo img {
-  width: 100%;
-  height: 100%;
-  -o-object-fit: contain;
-     object-fit: contain;
-  padding: 0;
-}
-.sidebar .loggedin .logo .text {
-  text-align: center;
-  font-weight: 700;
-  font-size: 20px;
-  padding: 5px;
-}
-.sidebar .loggedin .name {
-  font-weight: 700;
-}
-
-#error-404 {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-}
-
-.login {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-.login form {
-  width: 400px;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  border: 1px solid var(--border-color);
-  padding: 50px;
+  height: 50px;
+  border-bottom: 1px solid var(--border-color);
   box-sizing: content-box;
-  border-radius: 5px;
 }
-.login form .form-group:has(input:invalid) label {
-  color: red;
-}
-.login form .form-group:has(input:required) label::after {
-  content: " *";
-  color: #d93025;
-}
-.login form .form-group {
-  width: 100%;
-}
-.login form label, .login form input, .login form button {
-  width: 100%;
-}
-.login form input {
-  margin-bottom: 20px;
-  background-color: var(--border-color);
-  border: none;
-  color: #fff;
-  padding: 5px 10px;
-  border: 1px solid transparent;
-}
-.login form input:focus-visible {
-  outline: none;
-  background-color: var(--background-color);
-}
-.login form input {
-  transition: cubic-bezier(0.39, 0.575, 0.565, 1) 0.25s;
-}
-.login form .discord-login {
-  padding: 5px 10px;
-}
-
-@keyframes slideInNotification {
-  from {
-    transform: translateX(100%);
-    opacity: 0;
-  }
-  to {
-    transform: translateX(0);
-    opacity: 1;
-  }
-}
-@keyframes slideOutNotification {
-  from {
-    transform: translateX(0);
-    opacity: 1;
-  }
-  to {
-    transform: translateX(100%);
-    opacity: 0;
-    display: none;
-  }
-}
-#notifications {
-  position: absolute;
-  pointer-events: none;
-  left: 0;
-  top: 0;
-  width: 100%;
-  height: 100%;
+.dashboard > .header .left {
   display: flex;
-  flex-direction: column;
-  align-items: end;
+  flex-direction: row;
+  gap: 10px;
+  align-items: center;
+  color: rgba(255, 255, 255, 0.7294117647);
+}
+.dashboard > .header .left .breadcrumbs {
+  display: flex;
+  flex-direction: row;
+  gap: 5px;
+}
+.dashboard > .header .left .breadcrumbs .breadcrumb::before {
+  content: "/";
+  margin-right: 5px;
+}
+.dashboard > .header .right {
+  display: flex;
+  flex-direction: row;
   justify-content: end;
   gap: 5px;
-  overflow: hidden;
-  padding: 10px 15px;
+  flex: 1;
 }
-#notifications .notification {
-  pointer-events: auto;
-  background-color: rgba(19, 18, 18, 0.6549019608);
+.dashboard > .header .right > div {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  gap: 10px;
   padding: 5px 10px;
-  border-radius: 2px;
-  border: 1px solid var(--background-color);
-  backdrop-filter: blur(2px);
+  font-size: 18px;
+}
+.dashboard > .content {
+  flex: 1;
   display: flex;
   flex-direction: column;
-  gap: 5px;
-  animation: slideInNotification 1s forwards;
 }
-#notifications .notification.slideOut {
-  animation: slideOutNotification 0.35s forwards;
-}
-#notifications .notification .bar {
-  position: relative;
-  display: block;
-  width: 100%;
-  background-color: var(--border-color-2);
-  height: 2px;
-  border-radius: 10px;
-}
-#notifications .notification .bar .progress {
-  position: absolute;
-  height: 100%;
-  width: 0%;
-  background-color: red;
-  border-radius: 10px;
-  transition: width cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
-}
-
 .dashboard .content.main .hero .welcome {
   font-weight: 700;
   font-size: 18px;
@@ -393,7 +204,25 @@ body {
   flex-wrap: wrap;
   gap: 10px;
 }
+.dashboard .hero {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+.dashboard .hero .title, .dashboard .hero .welcome {
+  font-size: 20px;
+  font-weight: 600;
+  text-shadow: 0px 0px 1px #FFFFFF;
+}
 
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
 .dashboard .content.players {
   gap: 10px;
   overflow-y: hidden;
@@ -667,10 +496,6 @@ body {
 .dashboard .content.player .action:hover:not(.dashboard .content.player .action.disabled, .page-container .page#overview .action.disabled) i, .dashboard .content.player .action:hover:not(.dashboard .content.player .action.disabled, .page-container .page#overview .action.disabled) .label, .page-container .page#overview .action:hover:not(.dashboard .content.player .action.disabled, .page-container .page#overview .action.disabled) i, .page-container .page#overview .action:hover:not(.dashboard .content.player .action.disabled, .page-container .page#overview .action.disabled) .label {
   color: #fff;
 }
-.dashboard .content.player .action:active:not(.dashboard .content.player .action.disabled, .page-container .page#overview .action.disabled), .page-container .page#overview .action:active:not(.dashboard .content.player .action.disabled, .page-container .page#overview .action.disabled) {
-  border-color: var(--border-color-3);
-  background-color: var(--background-color-2);
-}
 .dashboard .content.player .action.changes, .page-container .page#overview .action.changes {
   cursor: pointer;
   color: #fff;
@@ -904,83 +729,65 @@ body {
   padding: 10px;
 }
 
-.dashboard {
+#error-404 {
+  width: 100%;
+  height: 100%;
   display: flex;
   flex-direction: column;
-  flex: 1;
-  animation: fadeIn 0.5s;
-  position: relative;
-  margin-left: 250px;
-  width: calc(100% - 250px);
-}
-.dashboard > .content, .dashboard > .header {
-  padding: 15px;
-}
-.dashboard > .header {
-  display: flex;
-  flex-direction: row;
   align-items: center;
-  height: 50px;
-  border-bottom: 1px solid var(--border-color);
-  box-sizing: content-box;
-}
-.dashboard > .header .left {
-  display: flex;
-  flex-direction: row;
-  gap: 10px;
-  align-items: center;
-  color: rgba(255, 255, 255, 0.7294117647);
-}
-.dashboard > .header .left .breadcrumbs {
-  display: flex;
-  flex-direction: row;
-  gap: 5px;
-}
-.dashboard > .header .left .breadcrumbs .breadcrumb::before {
-  content: "/";
-  margin-right: 5px;
-}
-.dashboard > .header .right {
-  display: flex;
-  flex-direction: row;
-  justify-content: end;
-  gap: 5px;
-  flex: 1;
-}
-.dashboard > .header .right > div {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  border: 1px solid var(--border-color);
-  border-radius: 10px;
-  gap: 10px;
-  padding: 5px 10px;
-  font-size: 18px;
-}
-.dashboard > .content {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-}
-.dashboard .hero {
-  display: flex;
-  flex-direction: column;
-  gap: 15px;
-}
-.dashboard .hero .title, .dashboard .hero .welcome {
-  font-size: 20px;
-  font-weight: 600;
-  text-shadow: 0px 0px 1px #FFFFFF;
+  justify-content: center;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+.login {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
+.login form {
+  width: 400px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-color);
+  padding: 50px;
+  box-sizing: content-box;
+  border-radius: 5px;
+}
+.login form .form-group:has(input:invalid) label {
+  color: red;
+}
+.login form .form-group:has(input:required) label::after {
+  content: " *";
+  color: #d93025;
+}
+.login form .form-group {
+  width: 100%;
+}
+.login form label, .login form input, .login form button {
+  width: 100%;
+}
+.login form input {
+  margin-bottom: 20px;
+  background-color: var(--border-color);
+  border: none;
+  color: #fff;
+  padding: 5px 10px;
+  border: 1px solid transparent;
+}
+.login form input:focus-visible {
+  outline: none;
+  background-color: var(--background-color);
+}
+.login form input {
+  transition: cubic-bezier(0.39, 0.575, 0.565, 1) 0.25s;
+}
+.login form .discord-login {
+  padding: 5px 10px;
+}
+
 .stat {
   border: 1px solid var(--border-color);
   width: calc(25% - 10px);
@@ -1197,4 +1004,188 @@ body {
   padding-bottom: 0;
   margin-top: -5px;
   pointer-events: none;
+}
+
+.sidebar {
+  width: 250px;
+  max-width: 250px;
+  height: 100vh;
+  border-right: 1px solid var(--border-color);
+  overflow: hidden;
+  overflow-wrap: anywhere;
+  position: fixed;
+  top: 0;
+  left: 0;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.sidebar > * {
+  padding-left: 15px;
+  padding-right: 15px;
+}
+.sidebar > *:first-child {
+  padding-top: 15px;
+}
+.sidebar > *:last-child {
+  padding-bottom: 15px;
+}
+.sidebar .server-info {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding-bottom: 15px;
+}
+.sidebar .server-info .logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #ff8400;
+  border-radius: 10px;
+  width: 50px;
+  height: 50px;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+.sidebar .server-info .logo img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+}
+.sidebar .server-info .logo .text {
+  text-align: center;
+  font-weight: 700;
+  font-size: 26px;
+}
+.sidebar .server-info .logo img, .sidebar .server-info .logo .text {
+  padding: 5px;
+}
+.sidebar .server-info .name {
+  font-weight: 700;
+}
+.sidebar .navigation {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  gap: 5px;
+  -webkit-user-select: none;
+     -moz-user-select: none;
+          user-select: none;
+  padding-top: 5px;
+  padding-bottom: 5px;
+}
+.sidebar .navigation .item.active {
+  border-color: var(--border-color-2);
+  background-color: var(--background-color);
+}
+.sidebar .navigation .item.active i, .sidebar .navigation .item.active .label {
+  color: #fff;
+}
+.sidebar .loggedin {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  padding-top: 15px;
+  border-top: 1px solid var(--border-color);
+}
+.sidebar .loggedin .logo {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background-color: #27272A;
+  border: 1px solid var(--border-color);
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  overflow: hidden;
+}
+.sidebar .loggedin .logo img {
+  width: 100%;
+  height: 100%;
+  -o-object-fit: contain;
+     object-fit: contain;
+  padding: 0;
+}
+.sidebar .loggedin .logo .text {
+  text-align: center;
+  font-weight: 700;
+  font-size: 20px;
+  padding: 5px;
+}
+.sidebar .loggedin .name {
+  font-weight: 700;
+}
+
+@keyframes slideInNotification {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+@keyframes slideOutNotification {
+  from {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateX(100%);
+    opacity: 0;
+    display: none;
+  }
+}
+#notifications {
+  position: absolute;
+  pointer-events: none;
+  left: 0;
+  top: 0;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  justify-content: end;
+  gap: 5px;
+  overflow: hidden;
+  padding: 10px 15px;
+}
+#notifications .notification {
+  pointer-events: auto;
+  background-color: rgba(19, 18, 18, 0.6549019608);
+  padding: 5px 10px;
+  border-radius: 2px;
+  border: 1px solid var(--background-color);
+  backdrop-filter: blur(2px);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  animation: slideInNotification 1s forwards;
+}
+#notifications .notification.slideOut {
+  animation: slideOutNotification 0.35s forwards;
+}
+#notifications .notification .bar {
+  position: relative;
+  display: block;
+  width: 100%;
+  background-color: var(--border-color-2);
+  height: 2px;
+  border-radius: 10px;
+}
+#notifications .notification .bar .progress {
+  position: absolute;
+  height: 100%;
+  width: 0%;
+  background-color: red;
+  border-radius: 10px;
+  transition: width cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
 }/*# sourceMappingURL=style.css.map */

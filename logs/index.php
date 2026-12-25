@@ -21,7 +21,7 @@ if (!isset($actionId) || empty($actionId) || $actionId == 0) {
     exit();
 }
 
-include __DIR__ . "/../includes/head.php";
+include __DIR__ . "/../includes/layouts/head.php";
 include __DIR__ . "/../config.nav.php";
 
 $serverData = file_get_contents("http://localhost:5173/velora-dashboard/api/server/");
@@ -73,11 +73,11 @@ addDataUpdater(function() {
 <?php require_once "../functions.js.php" ?>
 
 <div id="container">
-    <?php include_once "../includes/modal.php"; ?>
+    <?php include_once "../includes/components/modal.php"; ?>
     
-    <?php include_once __DIR__ . '/../includes/sidebar.php'; ?>
+    <?php include_once __DIR__ . '/../includes/layouts/sidebar.php'; ?>
     <main class="dashboard">
-        <?php include_once __DIR__ . '/../includes/dashboard/header.php'; ?>
+        <?php include_once __DIR__ . '/../includes/components/header.php'; ?>
 
         <div class="content log">
             <div class="hero">
@@ -136,16 +136,16 @@ addDataUpdater(function() {
             </script>
 
             <?php
-                if (file_exists("pages/$logData->type.php")) {
-                    include_once "pages/$logData->type.php";
+                if (file_exists("../includes/views/logs/$logData->type.php")) {
+                    include_once "../includes/views/logs/$logData->type.php";
                 }
             ?>
         </div>
     </main>
-    <?php include_once __DIR__ . '/../includes/notifications.php'; ?>
+    <?php include_once __DIR__ . '/../includes/components/notifications.php'; ?>
 </div>
 
 <script src="<?php echo BASE_URL . '/assets/script/main.js?v=' . filemtime($_SERVER['DOCUMENT_ROOT'] . parse_url(BASE_URL, PHP_URL_PATH) . '/assets/script/main.js'); ?>"></script>
 
-<?php include_once __DIR__ . "/../includes/footer.php";?>
+<?php include_once __DIR__ . "/../includes/layouts/footer.php";?>
 <?php require_once __DIR__ . "/../includes/forms/index.php"; ?>
