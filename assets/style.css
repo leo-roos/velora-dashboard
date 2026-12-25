@@ -1,7 +1,9 @@
 :root {
   --border-color: #ffffff20;
   --border-color-2: #ffffff3e;
+  --border-color-3: #ffffff7f;
   --background-color: #ffffff15;
+  --background-color-2: #ffffff31;
 }
 
 select, input {
@@ -59,7 +61,7 @@ input[type=number] {
   border-radius: 5px;
   padding: 5px 10px;
   border: 1px solid var(--border-color);
-  transition: background-color cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s, border cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
+  transition: background-color cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s, transform cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s, border cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
 }
 .button.no-border {
   border-color: transparent;
@@ -77,6 +79,14 @@ input[type=number] {
 }
 .button:hover:not(.button.disabled) i, .button:hover:not(.button.disabled) .label {
   color: #fff;
+}
+.button:hover:not(.button.disabled) {
+  transform: translateY(-3px);
+}
+.button:active:not(.button.disabled) {
+  border-color: var(--border-color-3);
+  background-color: var(--background-color-2);
+  transform: translateY(0px);
 }
 .button.changes {
   cursor: pointer;
@@ -632,14 +642,68 @@ body {
 }
 
 .dashboard .content.player .action, .page-container .page#overview .action {
-  cursor: pointer;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
   color: #fff;
+  cursor: pointer;
+  background: transparent;
+  border-radius: 5px;
+  padding: 5px 10px;
+  border: 1px solid var(--border-color);
+  transition: background-color cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s, transform cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s, border cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
+}
+.dashboard .content.player .action.no-border, .page-container .page#overview .action.no-border {
+  border-color: transparent;
+}
+.dashboard .content.player .action.disabled, .page-container .page#overview .action.disabled {
+  cursor: not-allowed;
+  color: rgba(255, 255, 255, 0.5764705882);
+}
+.dashboard .content.player .action, .page-container .page#overview .action {
+  text-decoration: none;
+}
+.dashboard .content.player .action:hover:not(.dashboard .content.player .action.disabled, .page-container .page#overview .action.disabled), .page-container .page#overview .action:hover:not(.dashboard .content.player .action.disabled, .page-container .page#overview .action.disabled) {
   border-color: var(--border-color-2);
   background-color: var(--background-color);
 }
-.dashboard .content.player .action:hover, .dashboard .content.player .action:focus-visible, .page-container .page#overview .action:hover, .page-container .page#overview .action:focus-visible {
+.dashboard .content.player .action:hover:not(.dashboard .content.player .action.disabled, .page-container .page#overview .action.disabled) i, .dashboard .content.player .action:hover:not(.dashboard .content.player .action.disabled, .page-container .page#overview .action.disabled) .label, .page-container .page#overview .action:hover:not(.dashboard .content.player .action.disabled, .page-container .page#overview .action.disabled) i, .page-container .page#overview .action:hover:not(.dashboard .content.player .action.disabled, .page-container .page#overview .action.disabled) .label {
+  color: #fff;
+}
+.dashboard .content.player .action:hover:not(.dashboard .content.player .action.disabled, .page-container .page#overview .action.disabled), .page-container .page#overview .action:hover:not(.dashboard .content.player .action.disabled, .page-container .page#overview .action.disabled) {
+  transform: translateY(-3px);
+}
+.dashboard .content.player .action:active:not(.dashboard .content.player .action.disabled, .page-container .page#overview .action.disabled), .page-container .page#overview .action:active:not(.dashboard .content.player .action.disabled, .page-container .page#overview .action.disabled) {
+  border-color: var(--border-color-3);
+  background-color: var(--background-color-2);
+  transform: translateY(0px);
+}
+.dashboard .content.player .action.changes, .page-container .page#overview .action.changes {
+  cursor: pointer;
+  color: #fff;
+  border-color: var(--border-color-2);
+  background-color: var(--border-color);
+}
+.dashboard .content.player .action.changes:hover, .dashboard .content.player .action.changes:focus-visible, .page-container .page#overview .action.changes:hover, .page-container .page#overview .action.changes:focus-visible {
   outline: none;
-  background-color: var(--border-color-2);
+  background-color: var(--background-color);
+}
+.dashboard .content.player .action i, .page-container .page#overview .action i {
+  flex-shrink: 0;
+}
+.dashboard .content.player .action .label, .page-container .page#overview .action .label {
+  font-weight: 500;
+  font-size: 17px;
+  width: -moz-fit-content;
+  width: fit-content;
+}
+.dashboard .content.player .action i, .dashboard .content.player .action .label, .page-container .page#overview .action i, .page-container .page#overview .action .label {
+  color: rgba(255, 255, 255, 0.7294117647);
+  transition: color cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
+}
+.dashboard .content.player .action, .page-container .page#overview .action {
+  justify-content: center;
 }
 
 .dashboard .content.player .title, .page-container .page#inventory .title {

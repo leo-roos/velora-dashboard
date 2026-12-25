@@ -1,3 +1,4 @@
+@use '../mixins' as mixins;
 @use "player/identifiers";
 
 .dashboard .content.player {
@@ -189,16 +190,18 @@
 
 .dashboard .content.player, .page-container .page#overview {
     .action {
-        cursor: pointer;
-        color: #fff;
-        border-color: var(--border-color-2);
-        background-color: var(--background-color);
+        @include mixins.button;
+        justify-content: center;
+        // cursor: pointer;
+        // color: #fff;
+        // border-color: var(--border-color-2);
+        // background-color: var(--background-color);
 
-        &:hover,
-        &:focus-visible {
-            outline: none;
-            background-color: var(--border-color-2);
-        }
+        // &:hover,
+        // &:focus-visible {
+        //     outline: none;
+        //     background-color: var(--border-color-2);
+        // }
     }
 }
 
