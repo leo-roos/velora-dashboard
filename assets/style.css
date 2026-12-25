@@ -1017,6 +1017,9 @@ body {
 .stat .content .item:hover i, .stat .content .item:hover .label {
   color: #fff;
 }
+.stat.no-pointer .content .item {
+  cursor: default;
+}
 
 @keyframes fadeInModal {
   from {
