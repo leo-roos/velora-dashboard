@@ -45,27 +45,65 @@
 <div class="title">Player Accounts</div>
 <div class="row column-3">
     <?php
-        renderInputHelper([
-            "id" => "accountCash",
-            "title" => "Money",
-            "icon" => "fa-light fa-wallet",
-            "inputs" => [
-                [
-                    "title" => "",
-                    "type" => "number",
-                    "min" => 0,
-                    "placeholder" => 12,
-                    "data-account" => "money"
-                ],
+        $accountInputs = [
+            [
+                "name" => "money",
+                "icon" => "wallet",
             ],
-        ]);
+            [
+                "name" => "bank",
+                "icon" => "bank",
+            ],
+            [
+                "name" => "black_money",
+                "icon" => "wallet",
+            ],
+        ];
+        foreach ($accountInputs as $key => $value) {
+            $accountName = $value["name"];
+            renderCard([
+                "id" => "account$value[name]",
+                "title" => $serverData->accounts->$accountName->label,
+                "icon" => "fa-light fa-$value[icon]",
+                "inputs" => [
+                    [
+                        "type" => "number",
+                        "min" => 0,
+                        "placeholder" => $playerData->accounts->$accountName,
+                        "data-account" => $accountName
+                    ],
+                ],
+            ]);
+        }
     ?>
 
     <script>
-        function submitAccountCashForm(data, formEl) {
-           console.log(data, formEl) 
-        }
-        accountCashForm.updateInput("0", 5);
+        <?php foreach ($accountInputs as $key => $value): ?>
+            <?php $accountName = $value["name"]; ?>
+
+            async function submitAccount<?= $accountName ?>Form(data, formEl) {
+                const actionData = {
+                    playerId: playerData.id,
+                    type: "<?= $accountName ?>",
+                    value: data["account<?= $accountName ?>-0"],
+                }
+                const json = await sendAction("modify-account", actionData);
+                console.log("Response body:", json);
+
+                // if (json?.data?.code == "PLAYER_KICKED") {
+                //     console.log(json.message)
+                //     createNotification("Player community serviced", "You have community serviced Leo for 7 days.", 1000);
+                // }
+                
+                formEl.reset();
+            }
+
+            addDataUpdater(function() {
+                account<?= $accountName ?>Form.updateInput("0", playerData.accounts.<?= $accountName ?>);
+
+                account<?= $accountName ?>Form.hasInputsChanged();
+            })
+        <?php endforeach; ?>
     </script>
 
     <!-- <?php
@@ -190,7 +228,7 @@
 
 <div class="title">Job</div>
 <div class="row column-2">
-    <?php
+    <!-- <?php
     $jobOptions = [];
     $jobGradeOptions = [];
 
@@ -237,9 +275,9 @@
                 "options" => $jobGradeOptions
             ]
         ],
-    ]); ?>
+    ]); ?> -->
 
-    <script type="module">
+    <!-- <script type="module">
         let inputsJob = [
             document.querySelector(".stat#job"),
             document.querySelector(".stat#job-grade"),
@@ -382,7 +420,7 @@
             updateJobSelect();
             updateGradeSelect();
         })
-    </script>
+    </script> -->
 </div>
 
 <div class="title">Quick Actions</div>
