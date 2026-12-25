@@ -1,4 +1,6 @@
-<div class="stat scroll" id="<?php echo htmlspecialchars($id ?? "") ?>">
+<div class="stat scroll<?php if(isset($class)) {echo " ".htmlspecialchars($class);} ?>" 
+    <?php if(isset($id)): ?> id="<?php echo htmlspecialchars($id) ?>" <?php endif; ?>
+>
     <div class="top">
         <?php if($icon): ?>
             <i class="<?php echo htmlspecialchars($icon) ?>"></i>
@@ -13,35 +15,41 @@
         </div>
     <?php endif; ?>
     <div class="content">
-        <div class="item">aaaa</div>
-        <div class="item">aaaa</div>
-        <div class="item">aaaa</div>
-        <div class="item">aaaa</div>
-        <div class="item">aaaa</div>
-        <div class="item">aaaa</div>
-        <div class="item">aaaa</div>
-        <div class="item">aaaa</div>
-        <div class="item">aaaa</div>
-        <div class="item">aaaa</div>
-        <div class="item">aaaa</div>
-        <div class="item">aaaa</div>
-        <div class="item">aaaa</div>
-        <div class="item">aaaa</div>
-        <div class="item">aaaa</div>
-        <div class="item">aaaa</div>
-        <div class="item">aaaa</div>
-        <div class="item">aaaa</div>
-        <div class="item">aaaa</div>
-        <div class="item">aaaa</div>
-        <div class="item">aaaa</div>
-        <div class="item">aaaa</div>
-        <div class="item">aaaa</div>
-        <div class="item">aaaa</div>
-        <div class="item">aaaa</div>
-        <div class="item">aaaa</div>
-        <div class="item">aaaa</div>
-        <div class="item">aaaa</div>
-        <div class="item">aaaa</div>
-        <div class="item">aaaa</div>
+        <?php if (isset($items)): ?>
+            <?php foreach ($items as $key => $value): ?>
+                <div class="item"><?= $value ?></div>
+            <?php endforeach; ?>
+        <?php else: ?>
+            <div class="item">aaaa</div>
+            <div class="item">aaaa</div>
+            <div class="item">aaaa</div>
+            <div class="item">aaaa</div>
+            <div class="item">aaaa</div>
+            <div class="item">aaaa</div>
+            <div class="item">aaaa</div>
+            <div class="item">aaaa</div>
+            <div class="item">aaaa</div>
+            <div class="item">aaaa</div>
+            <div class="item">aaaa</div>
+            <div class="item">aaaa</div>
+            <div class="item">aaaa</div>
+            <div class="item">aaaa</div>
+            <div class="item">aaaa</div>
+            <div class="item">aaaa</div>
+            <div class="item">aaaa</div>
+            <div class="item">aaaa</div>
+            <div class="item">aaaa</div>
+            <div class="item">aaaa</div>
+            <div class="item">aaaa</div>
+            <div class="item">aaaa</div>
+            <div class="item">aaaa</div>
+            <div class="item">aaaa</div>
+            <div class="item">aaaa</div>
+            <div class="item">aaaa</div>
+            <div class="item">aaaa</div>
+            <div class="item">aaaa</div>
+            <div class="item">aaaa</div>
+            <div class="item">aaaa</div>
+        <?php endif; ?>
     </div>
 </div>
