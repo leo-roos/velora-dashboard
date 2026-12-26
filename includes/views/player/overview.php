@@ -258,10 +258,10 @@
     <button class="action"></button>
 </div>
 <div class="row column-6">
+    <button data-action="kill" class="action">Kill</button>
     <button data-action="revive" class="action">Revive</button>
     <button data-action="heal" class="action">Heal</button>
     <button data-action="armour" class="action">Full armour</button>
-    <button class="action">example</button>
     <button class="action">example</button>
     <button class="action">example</button>
 </div>

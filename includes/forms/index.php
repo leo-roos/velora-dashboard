@@ -14,6 +14,8 @@ document.querySelectorAll(".page#overview .action").forEach(action => {
             case "ban": loadBanForm(); break;
             case "kick": loadKickForm(); break;
             case "community-service": loadCommunityServiceForm(); break;
+            case "kill": await killPlayer(); open = false; break;
+            case "revive": await revivePlayer(); open = false; break;
             case "heal": await healPlayer(); open = false; break;
             case "armour": await giveArmourPlayer(); open = false; break;
             default: open = false;
