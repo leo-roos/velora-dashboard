@@ -604,12 +604,10 @@ body {
 .dashboard .content.log #edit-actions {
   width: 100%;
 }
-.dashboard .content.log #remove-ban-row .stat#remove-ban .value form .inputs .input input#remove-ban-input {
+.dashboard .content.log #remove-ban-row .stat#removeBan .value form .inputs .input input#removeBan-0 {
+  text-align: start;
   width: -moz-fit-content;
   width: fit-content;
-}
-.dashboard .content.log #remove-ban-row .stat#remove-ban .value form .save {
-  display: none;
 }
 .dashboard .content.log .stat#account-difference.negative .value {
   color: rgb(255, 0, 0);
@@ -809,6 +807,11 @@ body {
   font-size: 18px;
   font-weight: 600;
   text-shadow: 0px 0px 1px #FFFFFF;
+}
+.stat .value {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
 }
 .stat .value .bar {
   position: relative;

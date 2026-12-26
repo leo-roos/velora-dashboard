@@ -1,8 +1,12 @@
 <?php if(isset($inputs)): ?>
     <form>
+        <?php $inputTypes = "";?> 
         <div class="inputs">
             <?php foreach ($inputs as $key => $value): ?>
-                <?php $inputId = htmlspecialchars("$id-$key"); ?>
+                <?php
+                $inputTypes .= $value["type"];
+                $inputId = htmlspecialchars("$id-$key"); 
+                ?>
                 <div class="input">
                     <?php if($value["type"] == "select"): ?>
                         <select
@@ -32,9 +36,11 @@
                 </div>
             <?php endforeach; ?>
         </div>
+        <?php if(!isset($disableSave) || !$disableSave): ?>
         <div class="save">
             <button class="button disabled" type="submit">Save Changes</button>
         </div>
+        <?php endif; ?>
     </form>
 
     <script>
@@ -106,6 +112,15 @@
                 return true;
             }
 
+            <?php if($inputTypes != "button"): ?>
+            formEl.addEventListener("submit", function(event) {
+                event.preventDefault();
+                if (formData.hasInputsChanged()) {
+                    const data = Object.fromEntries(new FormData(formEl));
+                    formData.submit(data, formEl);
+                }
+            })
+
             inputsEls.forEach(input => {
                 input.addEventListener(input.localName == "input" ? "input" : "change", function() {
                     formData.hasInputsChanged();
@@ -116,14 +131,14 @@
                     }
                 })
             });
-
-            formEl.addEventListener("submit", function(event) {
-                event.preventDefault();
-                if (formData.hasInputsChanged()) {
-                    const data = Object.fromEntries(new FormData(formEl));
-                    formData.submit(data, formEl);
-                }
-            })
+            <?php else: ?>
+            inputsEls.forEach(input => {
+                input.addEventListener("click", function() {
+                   event.preventDefault();
+                    formData.submit({}, formEl);
+                })
+            });
+            <?php endif; ?>
         }
     </script>
 <?php endif; ?>

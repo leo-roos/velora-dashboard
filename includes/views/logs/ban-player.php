@@ -1,41 +1,24 @@
 <div class="row column-1">
     <?php renderCard([
-        "id" => "ban-reason",
+        "id" => "banReason",
         "title" => "Ban Reason",
         "icon" => "fa-light fa-text",
         "inputs" => [
             [
-                "title" => "",
                 "type" => "text",
                 "value" => $logData->actionData->ban_reason
             ]
         ],
     ]) ?>
 
-    <script type="module">
-        const banReasonFormEl = document.querySelector(".stat#ban-reason form");
-        const banReasonInputEl = banReasonFormEl.querySelector(".inputs .input input[name=ban-reason-input]");
-        const banReasonSubmitEl = banReasonFormEl.querySelector(".save button[type=submit]");
-
-        function CheckBanReasonChanged() {
-            const isChanged = banReasonInputEl.value.length < 255 && banReasonInputEl.value != "" && banReasonInputEl.value != logData.actionData.ban_reason;
-            banReasonInputEl.classList.toggle("changes", isChanged);
-            banReasonSubmitEl.classList.toggle("changes", isChanged);
-            return isChanged;
+    <script>
+        banReasonForm.isValid = (input) => {
+            return input.value.length < 255 && input.value != "" && input.value != logData.actionData.ban_reason;
         }
-
-        banReasonInputEl.addEventListener("input", function(event) {
-            CheckBanReasonChanged();
-        })
-        
-        banReasonFormEl.addEventListener("submit", async function(event) {
-            event.preventDefault();
-
-            if (!CheckBanReasonChanged()) return;
-
+        async function submitBanReasonForm(data, formEl) {
             const actionData = {
                 actionId: logData.action_id,
-                newReason: banReasonInputEl.value,
+                newReason: data["banReason-0"],
             }
             const json = await sendAction("change-ban-data", actionData);
             console.log("Response body:", json);
@@ -46,78 +29,52 @@
             // }
 
             await setServerData();
-            CheckBanReasonChanged();
+        }
+        
+        addDataUpdater(function() {
+            banReasonForm.hasInputsChanged();
         })
     </script>
 </div>
 
 <div class="row column-1">
     <?php renderCard([
-        "id" => "ban-expiry",
+        "id" => "banExpiry",
         "title" => "Ban Expiry",
         "icon" => "fa-light fa-calendar",
+        "inputs" => [
+            [
+                "type" => "datetime-local"
+            ]
+        ],
     ]) ?>
 
-    <script type="module">
-        const banExpiryEl = document.querySelector(".stat#ban-expiry .value");
+    <script>
+        const banExpiryEl = document.querySelector(".stat#banExpiry .value");
         const bannedTillDate = new Date(logData.actionData.banned_till * 1000);
-        let _diffInSeconds = Math.floor((bannedTillDate - Date.now()) / 1000);
-        let timeLeftLabel = "";
-        const alreadyExpired = _diffInSeconds <= 0;
-
-        for (const unit of units) {
-            const value = Math.floor(Math.abs(_diffInSeconds) / unit.seconds);
-            if (value >= 1) {
-                timeLeftLabel = `${value} ${unit.name}${value > 1 ? "s" : ""}`;
-                break;
-            }
-        }
-
-        if (alreadyExpired) {
-            banExpiryEl.textContent = `${formatDateToString(bannedTillDate)} (~ ${timeLeftLabel} ago)`;
-        } else {
-            banExpiryEl.textContent = `${formatDateToString(bannedTillDate)} (in ~ ${timeLeftLabel})`;
-        }
+        const {
+            timeLeftLabel,
+            timeHasPassed
+        } = getTimeLeftLabel(bannedTillDate);
 
         const dateTimeInputValue = `${bannedTillDate.getFullYear()}-${pad(bannedTillDate.getMonth() + 1)}-${pad(bannedTillDate.getDate())}T${pad(bannedTillDate.getHours())}:${pad(bannedTillDate.getMinutes())}`;
-        banExpiryEl.innerHTML += `
-            <form>
-                <div class="inputs">
-                    <div class="input">
-                        <input value="${dateTimeInputValue}" type="datetime-local" name="ban-expiry-input" id="ban-expiry-input">
-                    </div>
-                </div>
-                <div class="save">
-                    <button class="button disabled" type="submit">Save Changes</button>
-                </div>
-            </form>
-        `;
+        const banExpiryInputEl = banExpiryForm.inputEls[0];
+        banExpiryInputEl.value = dateTimeInputValue;
 
-        const banDateFormEl = banExpiryEl.querySelector("form");
-        const banDateInputEl = banDateFormEl.querySelector(".inputs .input input[name=ban-expiry-input]");
-        const banDateSubmitEl = banDateFormEl.querySelector(".save button[type=submit]");
+        const banExpiryLabelEl = document.createElement("div");
+        banExpiryLabelEl.id = "ban-expiry-label";
+        banExpiryEl.prepend(banExpiryLabelEl);
 
-        function CheckBanDateChanged() {
+        banExpiryForm.isValid = (input) => {
             const dateNow = new Date();
-            const date = new Date(banDateInputEl.value);
+            const date = new Date(input.value);
             const msToMinutes = Math.floor(logData.actionData.banned_till);
             const isChanged = Math.floor(date.getTime() / 1000) != msToMinutes && dateNow < date;
-            banDateInputEl.classList.toggle("changes", isChanged);
-            banDateSubmitEl.classList.toggle("changes", isChanged);
             return isChanged;
         }
 
-        banDateInputEl.addEventListener("input", function(event) {
-            CheckBanDateChanged();
-        })
-        
-        banDateFormEl.addEventListener("submit", async function(event) {
-            event.preventDefault();
-            console.log(event)
-
-            if (!CheckBanDateChanged()) return;
-            
-            const date = new Date(banDateInputEl.value);
+        async function submitBanExpiryForm(data, formEl) {
+            const date = new Date(data["banExpiry-0"]);
 
             const actionData = {
                 actionId: logData.action_id,
@@ -132,34 +89,45 @@
             // }
 
             await setServerData();
-            CheckBanDateChanged();
+        }
+
+        function setBanExpiryLabelLoop() {
+            const newBannedTillDate = new Date(logData.actionData.banned_till * 1000);
+            const newTimeLeft = getTimeLeftLabel(newBannedTillDate);
+            if (newTimeLeft.timeHasPassed) {
+                banExpiryLabelEl.textContent = `${formatDateToString(newBannedTillDate)} (~ ${newTimeLeft.timeLeftLabel} ago)`;
+            } else {
+                banExpiryLabelEl.textContent = `${formatDateToString(newBannedTillDate)} (in ~ ${newTimeLeft.timeLeftLabel})`;
+            }
+
+            setTimeout(() => {
+                setBanExpiryLabelLoop();
+            }, 1000);
+        }
+
+        setBanExpiryLabelLoop();
+        
+        addDataUpdater(function(oldData) {
+            banExpiryForm.hasInputsChanged();
         })
     </script>
 </div>
 
 <div class="row column-1" id="remove-ban-row">
     <?php renderCard([
-        "id" => "remove-ban",
+        "id" => "removeBan",
         "title" => "Ban Status",
         "icon" => "fa-light fa-x",
+        "disableSave" => true,
         "inputs" => [
             [
-                "title" => "",
                 "type" => "button",
-                "value" => ""
+                "value" => ($logData->actionData->active == 1 ? "Remove" : "Re-activate") . " Ban",
             ]
         ],
     ]) ?>
-    <script type="module">
-        const removeBanValueEl = document.querySelector(".stat#remove-ban .value");
-        const textEl = document.createElement("span");
-        removeBanValueEl.prepend(textEl);
-        const textValueEl = removeBanValueEl.querySelector("span");
-
-        const removeBanButtonEl = removeBanValueEl.querySelector(".inputs .input input#remove-ban-input");
-        let oldBanDataActive;
-
-        function isBannedExpired() {
+    <script>
+        const isBannedExpired = () => {
             const {
                 timeLeftLabel,
                 timeHasPassed
@@ -168,31 +136,39 @@
             return timeHasPassed;
         }
 
+        const removeBanInputEl = removeBanForm.inputEls[0];
+
+        const removeBanEl = document.querySelector(".stat#removeBan .value");
+        const isBanActiveLabel = document.createElement("div");
+        isBanActiveLabel.id = "is-ban-active-label";
+        removeBanEl.prepend(isBanActiveLabel);
+
         async function onClick(submitted) {
             closeModal();
+
+            if(!submitted) return;
             
             if(isBannedExpired()) {
                 createNotification("Already expired", "This ban has already expired.", 3000);
                 return; 
             }
-            if (submitted) {
-                const actionData = {
-                    actionId: logData.action_id,
-                    active: logData.actionData.active == 1 ? 0 : 1,
-                }
-                const json = await sendAction("change-ban-data", actionData);
-                console.log("Response body:", json);
-
-                if (json.data.code == "CHANGED_BAN_DATA") {
-                    const label = logData.actionData.active == 1 ? "De-activated" : "Activated";
-                    createNotification("Ban Status", `You successfully changed ban status to ${label}`, 3000);
-                }
-
-                await setServerData();
+            
+            const actionData = {
+                actionId: logData.action_id,
+                active: logData.actionData.active == 1 ? 0 : 1,
             }
+            const json = await sendAction("change-ban-data", actionData);
+            console.log("Response body:", json);
+
+            if (json.data.code == "CHANGED_BAN_DATA") {
+                const label = logData.actionData.active == 1 ? "De-activated" : "Activated";
+                createNotification("Ban Status", `You successfully changed ban status to ${label}`, 3000);
+            }
+
+            await setServerData();
         }
 
-        removeBanButtonEl.addEventListener("click", function() {
+        function submitRemoveBanForm() {
             if(isBannedExpired()) {
                 createNotification("Already expired", "This ban has already expired.", 3000);
                 return; 
@@ -202,26 +178,25 @@
             const label = logData.actionData.active == 1 ? "Remove" : "Re-activate";
             loadConfirmForm(`${label} ban`, `Are you sure you want to ${label} the ban from ${logData.target_name}?`, onClick);
             openModal();
-        })
+        }
 
-        addDataUpdater(function() {
-            if (logData.actionData.active != oldBanDataActive) {
-                oldBanDataActive = logData.actionData.active;
-                removeBanButtonEl.value = (logData.actionData.active == 1 ? "Remove" : "Re-activate") + " Ban";
-                textValueEl.textContent = "Ban is " + (logData.actionData.active == 0 ? "not" : "") + " active";
-                console.log(textValueEl)
+        addDataUpdater(function(oldData) {
+            const oldLogData = oldData?.logs?.find((log) => log.action_id == <?php echo $logData->action_id; ?>);
+
+            if (logData.actionData.active != oldLogData?.actionData?.active) {
+                removeBanInputEl.value = (logData.actionData.active == 1 ? "Remove" : "Re-activate") + " Ban";
+                isBanActiveLabel.textContent = "Ban is " + (logData.actionData.active == 0 ? "not" : "") + " active";
             }
         })
-        
     </script>
 </div>
 
 <div class="row column-1">
     <?php
         renderScrollCard([
+            "id" => "edit-actions",
             "title" => "Edit Actions",
             "icon" => "fa-light fa-clock-rotate-left",
-            "id" => "edit-actions",
         ]);
     ?>
     <script type="module">

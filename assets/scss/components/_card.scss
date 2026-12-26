@@ -27,6 +27,9 @@
     }
 
     .value {
+        display: flex;
+        flex-direction: column;
+        gap: 5px;
         .bar {
             position: relative;
             display: block;
