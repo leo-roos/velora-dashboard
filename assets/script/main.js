@@ -8,9 +8,10 @@ async function setServerData() {
         window.location.href = "http://localhost:5173/velora-dashboard/login"
     }
 
+    const oldData = serverData;
     serverData = data;
     dataUpdateFunctions.forEach(func => {
-        func();
+        func(oldData);
     });
 
     // console.log(data);
@@ -19,7 +20,7 @@ async function setServerData() {
 
 document.addEventListener("DOMContentLoaded", async function() {
     dataUpdateFunctions.forEach(func => {
-        func();
+        func({});
     });
 	setServerData();
     var intervalID = window.setInterval(setServerData, 1000);

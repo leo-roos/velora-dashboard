@@ -13,12 +13,10 @@
     }
 
     #remove-ban-row {
-        .stat#remove-ban .value form {
-            .inputs .input input#remove-ban-input {
+        .stat#removeBan .value form {
+            .inputs .input input#removeBan-0 {
+                text-align: start;
                 width: fit-content;
-            }
-            .save {
-                display: none;
             }
         }
     }
