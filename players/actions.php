@@ -1,4 +1,32 @@
 <script>
+async function killPlayer() {
+    const actionData = {
+        playerId: playerData.id,
+    }
+    const json = await sendAction("kill-player", actionData);
+    console.log("Response body:", json);
+
+    if (json?.data?.code == "PLAYER_KILLED") {
+        createNotification("Player killed", `You have killed ${playerData.name}.`, 3000);
+    } else if (json?.data?.code == "PLAYER_ALREADY_DEAD") {
+        createNotification("Player already dead", `${playerData.name} is already dead!`, 3000);
+    }
+}
+
+async function revivePlayer() {
+    const actionData = {
+        playerId: playerData.id,
+    }
+    const json = await sendAction("revive-player", actionData);
+    console.log("Response body:", json);
+
+    if (json?.data?.code == "PLAYER_REVIVED") {
+        createNotification("Player revived", `You have revived ${playerData.name}.`, 3000);
+    } else if (json?.data?.code == "PLAYER_ALREADY_ALIVE") {
+        createNotification("Player already alive", `${playerData.name} is already alive!`, 3000);
+    }
+}
+
 async function healPlayer() {
     const actionData = {
         playerId: playerData.id,
