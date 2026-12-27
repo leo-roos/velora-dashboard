@@ -112,6 +112,9 @@ $response = file_get_contents($url, false, $context);
 $data = json_decode($response);
 if (isset($data->data->player_id)) {
 	$_SESSION["player_id"] = $data->data->player_id;
+	$_SESSION["account_id"] = $data->data->account_id;
+	$_SESSION["account_name"] = $data->data->name;
+	$_SESSION["account_permissions"] = json_encode($data->data->permissions);
 } else {
 	$message = "Invalid discord ID. Please contact the developer.";
 	if (isset($data->message)) {

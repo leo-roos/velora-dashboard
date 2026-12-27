@@ -6,6 +6,10 @@
   --background-color-2: #ffffff31;
 }
 
+label:has(+ input:disabled) {
+  color: rgba(255, 255, 255, 0.631372549);
+}
+
 select, input {
   background: transparent;
   border: 1px solid var(--border-color);
@@ -13,9 +17,13 @@ select, input {
   border-radius: 5px;
   color: #fff;
 }
-select:hover, select:focus-visible, input:hover, input:focus-visible {
+select:not(select:disabled, input:disabled):hover, select:not(select:disabled, input:disabled):focus-visible, input:not(select:disabled, input:disabled):hover, input:not(select:disabled, input:disabled):focus-visible {
   outline: none;
   background-color: var(--background-color);
+}
+select:disabled, input:disabled {
+  color: rgba(255, 255, 255, 0.631372549);
+  border-color: var(--background-color);
 }
 select, input {
   transition: cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
@@ -28,11 +36,11 @@ select.changes {
   border-color: var(--border-color-2);
 }
 
-input[type=submit].changes, input.changes {
+input:not(input:disabled)[type=submit].changes, input:not(input:disabled).changes {
   border-color: var(--border-color-2);
   background-color: var(--border-color);
 }
-input[type=submit].changes:hover, input[type=submit].changes:focus-visible, input.changes:hover, input.changes:focus-visible {
+input:not(input:disabled)[type=submit].changes:hover, input:not(input:disabled)[type=submit].changes:focus-visible, input:not(input:disabled).changes:hover, input:not(input:disabled).changes:focus-visible {
   outline: none;
   background-color: var(--background-color);
 }
@@ -223,6 +231,52 @@ body {
     opacity: 1;
   }
 }
+.dashboard .content.admins {
+  gap: 10px;
+  overflow-y: hidden;
+}
+.dashboard .content.admins .stat#admins-list {
+  width: 100%;
+  overflow-y: hidden;
+}
+.dashboard .content.admins .stat#admins-list .content {
+  max-height: -moz-fit-content;
+  max-height: fit-content;
+}
+.dashboard .content.admins .stat#admins-list .content .no-content {
+  padding: 10px;
+}
+
+.content.admins .search {
+  background: transparent;
+  color: #fff;
+  padding: 10px 15px;
+  box-sizing: content-box;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+}
+.content.admins .search:focus {
+  border-color: rgba(255, 255, 255, 0.5843137255);
+}
+.content.admins .search {
+  transition: border-color cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
+}
+.content.admins .search:focus-visible {
+  outline: none;
+}
+
+#admin-account-form {
+  overflow-y: auto;
+}
+#admin-account-form .admin-account-permissions {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+#admin-account-form .admin-account-permissions > div div {
+  margin-left: 20px;
+}
+
 .dashboard .content.players {
   gap: 10px;
   overflow-y: hidden;
@@ -926,6 +980,8 @@ body {
   display: flex;
   flex-direction: column;
   gap: 5px;
+  max-height: 90%;
+  overflow: hidden;
 }
 .modal-container .modal .close {
   position: absolute;
@@ -954,6 +1010,7 @@ body {
 }
 .modal-container .modal .modal-content {
   flex-grow: 1;
+  overflow-y: auto;
 }
 .modal-container .modal .modal-content .actions {
   display: flex;

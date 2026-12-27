@@ -37,7 +37,8 @@
         </div>
         <div class="name">
             <?php
-                echo htmlspecialchars($_SESSION['discord_data']['global_name']);
+                // echo htmlspecialchars($_SESSION['discord_data']['global_name']);
+                echo htmlspecialchars($_SESSION["account_name"]);
             ?>
         </div>
     </div>

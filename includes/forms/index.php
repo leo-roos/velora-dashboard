@@ -1,3 +1,4 @@
+<?php require "admin-account/script.php"; ?>
 <?php require "ban-player/script.php"; ?>
 <?php require "kick-player/script.php"; ?>
 <?php require "community-service/script.php"; ?>
