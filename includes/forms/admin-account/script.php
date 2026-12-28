@@ -13,7 +13,7 @@ function loadAdminAccountForm() {
     formEl.querySelector("input[name=admin-account-player-id]").value = accountData.player_id;
     nameEl.value = accountData.account_name;
 
-    const permissions = <?= json_encode($defaultPermissions) ?>;
+    const permissions = structuredClone(accountData.permissions);
 
     function isPermissionsChanged() {
         let changed = false;
@@ -50,6 +50,7 @@ function loadAdminAccountForm() {
 
             parentInput.checked = checkedCount === inputsEl.length;
             parentInput.indeterminate = checkedCount !== 0 && checkedCount !== inputsEl.length;
+            formElSubmit.classList.toggle("changes", isPermissionsChanged() || nameEl.value != accountData.account_name)
         }
         parentInput.addEventListener("change", function(event) {
             inputsEl.forEach(input => {
@@ -59,7 +60,6 @@ function loadAdminAccountForm() {
             });
 
             updateInput();
-            formElSubmit.classList.toggle("changes", isPermissionsChanged() || nameEl.value != accountData.account_name)
         });
         inputsEl.forEach(input => {
             const subKey = input.id.split("-")[4];
@@ -68,7 +68,6 @@ function loadAdminAccountForm() {
                 permissions[category][subKey] = input.checked;
                 updateInput();
 
-                formElSubmit.classList.toggle("changes", isPermissionsChanged() || nameEl.value != accountData.account_name)
             });
         });
         updateInput();
