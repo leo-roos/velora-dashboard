@@ -1,15 +1,19 @@
 <?php
 $defaultPermissions = [
     "players" => [
-        "ban" => true,
-        "kick" => true
+        "ban" => false,
+        "kick" => false
     ]
 ];
 
-function getCheckBoxHTML($key, $value) {
+function getCheckBoxHTML($key, $value, $parent = null) {
+    $parentPart = ($parent !== null) ? "-$parent" : '';
+    $id = "admin-account-permissions{$parentPart}-{$key}";
+    $label = ucfirst($key);
+
     return "<div>
-        <input type=\"checkbox\" id=\"admin-account-permissions-$key\" name=\"admin-account-permissions\" value=\"$key\" />
-        <label for=\"admin-account-permissions-$key\">$key</label>
+        <input type=\"checkbox\" id=\"$id\" name=\"admin-account-permissions[]\" value=\"$key\" />
+        <label for=\"$id\">$label</label>
     </div>";
 }
 ?>
@@ -26,15 +30,23 @@ function getCheckBoxHTML($key, $value) {
     
     <div class="admin-account-permissions">
         <label>Player Permissions</label>
-        <?php foreach ($defaultPermissions as $key => $value): ?>
-            <?php if(gettype($value) != "array"): ?>
-                <?= getCheckBoxHTML($key, $value); ?>
-            <?php else: ?>
-                <?php foreach ($value as $key2 => $value2): ?>
-                    <?= getCheckBoxHTML($key2, $value2); ?>
-                <?php endforeach; ?>
-            <?php endif; ?>
-        <?php endforeach; ?>
+        <?php foreach ($defaultPermissions as $key => $value) {
+            if(gettype($value) != "array") {
+                echo getCheckBoxHTML($key, $value, null);
+            } else {
+                $id = "admin-account-permissions-{$key}";
+                echo "<div class=\"category\">
+                    <input type=\"checkbox\" id=\"$id\" name=\"admin-account-permissions[]\" value=\"$key\" />
+                    <label for=\"$id\">" . ucfirst($key) . "</label>
+                    <div class=\"inputs\">
+                    ";
+                foreach ($value as $key2 => $value2) {
+                    echo getCheckBoxHTML($key2, $value2, $key);
+                }
+                echo "</div>";
+                echo "</div>";
+            }
+        } ?>
     </div>
 
     <input type="submit" value="Submit">
