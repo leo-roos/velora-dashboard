@@ -1,22 +1,3 @@
-<?php
-
-$url = "https://fivem.lajo.dev/velora/api/get-player-accounts";
-$options = [
-    "http" => [
-        "method" => "POST",
-        "header" =>
-            "Authorization: Bearer " . API_KEY . "\r\n" .
-            "Content-Type: application/json\r\n" .
-            "Accept: application/json\r\n",
-    ]
-];
-
-$context = stream_context_create($options);
-$response = file_get_contents($url, false, $context);
-$accounts = json_decode($response)->data;
-
-?>
-
 <div class="hero">
     <div class="title">Accounts Dashboard</div>
 </div>
@@ -36,7 +17,6 @@ renderScrollCard([
 ?>
 
 <script>
-const accountsList = <?= json_encode($accounts); ?>;
 const searchel = document.querySelector(".content.admins input.search");
 searchel.addEventListener("input", function(data) {
     updateAccounts();
@@ -44,7 +24,7 @@ searchel.addEventListener("input", function(data) {
 
 let accountData;
 function handleAccountClick(account_id) {
-    const account = accountsList.find((a) => a.account_id == account_id);
+    const account = serverData.adminAccounts.find((a) => a.account_id == account_id);
     if (!account) return;
     accountData = account;
     
@@ -56,23 +36,23 @@ function handleAccountClick(account_id) {
 const content = document.querySelector(".stat#admins-list .content");
 function updateAccounts() {
     let innerHTML = "";
-    accountsList
+    serverData.adminAccounts
         .filter((account) => {
             const search = searchel.value.toLowerCase();
             return (
-                account.name.toLowerCase().includes(search) || 
+                account.account_name.toLowerCase().includes(search) || 
                 account.account_id.toString().includes(search)
             );
         })
         .forEach((account) => {
         innerHTML += `
-            <a onclick="handleAccountClick(${account.account_id})" href="#" class="item">${account.name} (${account.account_id})</a>
+            <a onclick="handleAccountClick(${account.account_id})" href="#" class="item">${account.account_name} (${account.account_id})</a>
         `;
     });
     if (innerHTML == "") {
         innerHTML = `<div class="no-content">No accounts was found with the search: "${searchel.value}"</div>`;
     }
-    if (accountsList.length == 0) {
+    if (serverData.adminAccounts.length == 0) {
         innerHTML = `<div class="no-content">No accounts are registered</div>`;
     }
     if (content.innerHTML != innerHTML) {
