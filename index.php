@@ -17,26 +17,8 @@ $page = NAVIGATION["/"];
 if (isset(NAVIGATION[$currentPage])) {
 	$page = NAVIGATION[$currentPage];
 }
-
-$serverData = file_get_contents("http://localhost:5173/velora-dashboard/api/server/");
-$serverData = json_decode($serverData);
+require_once "functions.js.php";
 ?>
-
-<script>
-	const _serverData = <?php echo var_export(json_encode($serverData)); ?>
-
-	let serverData;
-	if (_serverData) {
-		serverData = JSON.parse(_serverData);
-	}
-
-	const dataUpdateFunctions = [];
-	function addDataUpdater(func) {
-		dataUpdateFunctions.push(func);
-	}
-</script>
-
-<?php require_once "functions.js.php" ?>
 
 <div id="container">
     <?php include_once __DIR__ . "/includes/components/modal.php"; ?>

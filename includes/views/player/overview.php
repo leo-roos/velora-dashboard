@@ -63,7 +63,7 @@
             $accountName = $value["name"];
             renderCard([
                 "id" => "account$value[name]",
-                "title" => $serverData->accounts->$accountName->label,
+                "title" => $serverData->moneyAccounts->$accountName->label,
                 "icon" => "fa-light fa-$value[icon]",
                 "inputs" => [
                     [

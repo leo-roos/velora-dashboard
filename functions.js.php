@@ -1,4 +1,55 @@
+<?php 
+$serverData = file_get_contents("http://localhost:5173/velora-dashboard/api/server/");
+$serverData = json_decode($serverData);
+
+if (isset($playerValue)) {
+    foreach ($serverData->players as $key => $value) {
+        if ($value->id == $playerValue) {
+            $playerData = $value;
+        }
+    }
+}
+if (isset($logValue)) {
+    foreach ($serverData->logs as $key => $value) {
+        if ($value->action_id == $logValue) {
+            $logData = $value;
+        }
+    }
+}
+
+?>
+
 <script>
+const _serverData = <?php echo var_export(json_encode($serverData)); ?>
+
+let serverData;
+let playerData;
+let logData;
+if (_serverData) {
+    serverData = JSON.parse(_serverData);
+    <?php if(isset($playerData)): ?>
+        playerData = serverData.players.find((p) => p.id == <?php echo $playerData->id; ?>);
+    <?php endif; ?>
+    <?php if(isset($logData)): ?>
+        logData = serverData.logs.find((p) => p.action_id == <?php echo $logData->action_id; ?>);
+    <?php endif; ?>
+}
+
+const dataUpdateFunctions = [];
+
+function addDataUpdater(func) {
+    dataUpdateFunctions.push(func);
+}
+
+addDataUpdater(function() {
+    <?php if(isset($playerData)): ?>
+        playerData = serverData.players.find((p) => p.id == <?php echo $playerData->id; ?>);
+    <?php endif; ?>
+    <?php if(isset($logData)): ?>
+        logData = serverData.logs.find((p) => p.action_id == <?php echo $logData->action_id; ?>);
+    <?php endif; ?>
+})
+
 function hasCommunityService(playerId) {
     return 10; // returns amount of community-service
 }

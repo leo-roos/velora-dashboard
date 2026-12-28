@@ -22,23 +22,16 @@ if (!isset($playerValue)) {
 include __DIR__ . "/../includes/layouts/head.php";
 include __DIR__ . "/../config.nav.php";
 
-$currentPage;
-$page;
-
-$serverData = file_get_contents("http://localhost:5173/velora-dashboard/api/server/");
-$serverData = json_decode($serverData);
-
-foreach ($serverData->players as $key => $value) {
-    if ($value->id == $playerValue) {
-        $playerData = $value;
-    }
-}
+require_once "actions.php";
+require_once "../functions.js.php";
 
 if (!isset($playerData)) {
     header("Location: " . BASE_URL . "/?page=players");
     exit();
 }
 
+$currentPage;
+$page;
 foreach (NAVIGATION as $item) {
     if ($item['url'] === "players") {
         $currentPage = $item["url"];
@@ -47,31 +40,8 @@ foreach (NAVIGATION as $item) {
         break;
     }
 }
+
 ?>
-
-<script>
-const _serverData = <?php echo var_export(json_encode($serverData)); ?>
-
-let serverData;
-let playerData;
-if (_serverData) {
-    serverData = JSON.parse(_serverData);
-    playerData = serverData.players.find((p) => p.id == <?php echo $playerData->id; ?>);
-}
-
-const dataUpdateFunctions = [];
-
-function addDataUpdater(func) {
-    dataUpdateFunctions.push(func);
-}
-
-addDataUpdater(function() {
-    playerData = serverData.players.find((p) => p.id == <?php echo $playerData->id; ?>);
-})
-</script>
-
-<?php require_once "actions.php" ?>
-<?php require_once "../functions.js.php" ?>
 
 <div id="container">
     <?php include_once "../includes/components/modal.php"; ?>

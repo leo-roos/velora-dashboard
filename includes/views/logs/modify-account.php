@@ -2,7 +2,7 @@
     <?php renderCard([
         "title" => "Account",
         "icon" => "fa-light fa-building-columns",
-        "value" => $serverData->accounts->{$logData->data->accountName}->label,
+        "value" => $serverData->moneyAccounts->{$logData->data->accountName}->label,
     ]) ?>
 </div>
 <div class="row column-1">
