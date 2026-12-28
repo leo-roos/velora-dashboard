@@ -15,7 +15,7 @@ function loadAdminAccountForm() {
 
     const permissions = structuredClone(accountData.permissions);
 
-    function isPermissionsChanged() {
+    function isFormValid() {
         let changed = false;
         for (const key in accountData.permissions) {
             if (!Object.hasOwn(accountData.permissions, key)) continue;
@@ -34,8 +34,13 @@ function loadAdminAccountForm() {
             }
         }
 
+        formElSubmit.classList.toggle("changes", (changed || nameEl.value != accountData.account_name) && nameEl.value.length < 255 && nameEl.value.length > 0)
         return changed;
     }
+
+    nameEl.addEventListener("input", function(event) {
+        isFormValid();
+    })
 
     parentPermissionsInputsEl.forEach(parentInput => {
         const inputsEl = parentInput.parentElement.querySelectorAll(".inputs input[type=checkbox]")
@@ -50,7 +55,7 @@ function loadAdminAccountForm() {
 
             parentInput.checked = checkedCount === inputsEl.length;
             parentInput.indeterminate = checkedCount !== 0 && checkedCount !== inputsEl.length;
-            formElSubmit.classList.toggle("changes", isPermissionsChanged() || nameEl.value != accountData.account_name)
+            isFormValid();
         }
         parentInput.addEventListener("change", function(event) {
             inputsEl.forEach(input => {
@@ -67,7 +72,6 @@ function loadAdminAccountForm() {
             input.addEventListener("change", function(event) {
                 permissions[category][subKey] = input.checked;
                 updateInput();
-
             });
         });
         updateInput();
@@ -76,34 +80,29 @@ function loadAdminAccountForm() {
     formEl.addEventListener("submit", async function(event) {
         event.preventDefault();
 
-        const isPermissionsValueChanged = isPermissionsChanged();
+        const IsValid = isFormValid();
 
-        if(!isPermissionsValueChanged && nameEl.value == accountData.account_name) {
+        if(!IsValid || nameEl.value.length > 255 || nameEl.value.length == 0) {
             return;
         }
 
-        // if (reasonEl.value == "" || amountEl == "") return;
-        // if (amountEl.value <= 0) {
-        //     return;
-        // }
-
-        // const actionData = {
-        //     playerId: playerData.id,
-        //     reason: reasonEl.value,
-        //     amount: amountEl.value,
-        //     additional_info: additionalInfoEl.value,
-        // }
-        // const json = await sendAction("admin-account-player", actionData);
-        // console.log("Response body:", json);
+        const actionData = {
+            account_id: accountData.account_id,
+            player_id: accountData.player_id,
+            newName: nameEl.value,
+            newPermissions: permissions,
+        }
+        const json = await sendAction("change-admin-account-data", actionData);
+        console.log("Response body:", json);
 
         // if (json?.data?.code == "PLAYER_KICKED") {
         //     console.log(json.message)
         //     createNotification("Player community serviced", "You have community serviced Leo for 7 days.", 1000);
         // }
 
-        // closeModal();
+        closeModal();
 
-        // await setServerData();
+        await setServerData();
     })
 }
 </script>
