@@ -82,15 +82,25 @@ function loadAdminAccountForm() {
 
         const IsValid = isFormValid();
 
-        if(!IsValid || nameEl.value.length > 255 || nameEl.value.length == 0) {
+        let newName;
+        let newPermissions;
+
+        if(IsValid) {
+            newPermissions = permissions;
+        }
+        if(nameEl.value != accountData.account_name && (nameEl.value.length < 255 || nameEl.value.length != 0)) {
+            newName = nameEl.value;
+        }
+
+        if (newPermissions == null && newName == null) {
             return;
         }
 
         const actionData = {
             account_id: accountData.account_id,
             player_id: accountData.player_id,
-            newName: nameEl.value,
-            newPermissions: permissions,
+            newName: newName,
+            newPermissions: newPermissions,
         }
         const json = await sendAction("change-admin-account-data", actionData);
         console.log("Response body:", json);

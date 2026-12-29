@@ -23,15 +23,17 @@ if (isset($logValue)) {
 const _serverData = <?php echo var_export(json_encode($serverData)); ?>
 
 let serverData;
+let adminAccountData;
 let playerData;
 let logData;
 if (_serverData) {
     serverData = JSON.parse(_serverData);
+    adminAccountData = serverData.adminAccounts.find((adminAccount) => adminAccount.account_id == <?= $_SESSION["account_id"] ?>)
     <?php if(isset($playerData)): ?>
-        playerData = serverData.players.find((p) => p.id == <?php echo $playerData->id; ?>);
+        playerData = serverData.players.find((p) => p.id == <?= $playerData->id; ?>);
     <?php endif; ?>
     <?php if(isset($logData)): ?>
-        logData = serverData.logs.find((p) => p.action_id == <?php echo $logData->action_id; ?>);
+        logData = serverData.logs.find((log) => log.action_id == <?= $logData->action_id; ?>);
     <?php endif; ?>
 }
 
@@ -42,11 +44,12 @@ function addDataUpdater(func) {
 }
 
 addDataUpdater(function() {
+    adminAccountData = serverData.adminAccounts.find((adminAccount) => adminAccount.account_id == <?= $_SESSION["account_id"] ?>)
     <?php if(isset($playerData)): ?>
-        playerData = serverData.players.find((p) => p.id == <?php echo $playerData->id; ?>);
+        playerData = serverData.players.find((p) => p.id == <?= $playerData->id; ?>);
     <?php endif; ?>
     <?php if(isset($logData)): ?>
-        logData = serverData.logs.find((p) => p.action_id == <?php echo $logData->action_id; ?>);
+        logData = serverData.logs.find((log) => log.action_id == <?= $logData->action_id; ?>);
     <?php endif; ?>
 })
 
