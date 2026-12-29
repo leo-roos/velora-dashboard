@@ -1,6 +1,7 @@
 <?php
 $typeFilters = [
     "ban-player" => "Ban",
+    "change-admin-account-data" => "Change Account Data",
     "change-ban-data" => "Change Ban Data",
     "kick-player" => "Kick",
     "modify-job" => "Modify Job",

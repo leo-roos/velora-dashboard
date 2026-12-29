@@ -17,21 +17,19 @@ function loadAdminAccountForm() {
 
     function isFormValid() {
         let changed = false;
-        for (const key in accountData.permissions) {
-            if (!Object.hasOwn(accountData.permissions, key)) continue;
-            
-            const element = accountData.permissions[key];
+        
+        for (const key in permissions) {
+            for (const subKey in permissions[key]) {
+                const currentValue = permissions[key][subKey];
+                const oldValue = accountData.permissions[key]?.[subKey] ?? false;
 
-            for (const subKey in element) {
-                if (!Object.hasOwn(element, subKey)) continue;
-                
-                const subElement = element[subKey];
-                
-                if (subElement != permissions[key][subKey]) {
+                if (currentValue != oldValue) {
                     changed = true;
                     break;
                 }
             }
+
+            if (changed) break;
         }
 
         formElSubmit.classList.toggle("changes", (changed || nameEl.value != accountData.account_name) && nameEl.value.length < 255 && nameEl.value.length > 0)

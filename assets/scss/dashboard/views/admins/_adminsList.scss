@@ -37,25 +37,26 @@
 
 #admin-account-form {
     overflow-y: auto;
-    .admin-account-permissions {
-        margin-top: 5px;
-        display: flex;
-        flex-direction: column;
-        gap: 5px;
-        & > label {
-            font-size: 18px;
-            font-weight: 600;
+}
+
+.admin-account-permissions {
+    margin-top: 5px;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    & > label {
+        font-size: 18px;
+        font-weight: 600;
+    }
+    .category {
+        div {
+            margin-left: 20px;
+            &.inputs {
+                margin-left: 0;
+            }
         }
-        .category {
-            div {
-                margin-left: 20px;
-                &.inputs {
-                    margin-left: 0;
-                }
-            }
-            & > label {
-                font-weight: 600;
-            }
+        & > label {
+            font-weight: 600;
         }
     }
 }

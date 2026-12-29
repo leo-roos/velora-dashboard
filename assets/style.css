@@ -268,23 +268,24 @@ body {
 #admin-account-form {
   overflow-y: auto;
 }
-#admin-account-form .admin-account-permissions {
+
+.admin-account-permissions {
   margin-top: 5px;
   display: flex;
   flex-direction: column;
   gap: 5px;
 }
-#admin-account-form .admin-account-permissions > label {
+.admin-account-permissions > label {
   font-size: 18px;
   font-weight: 600;
 }
-#admin-account-form .admin-account-permissions .category div {
+.admin-account-permissions .category div {
   margin-left: 20px;
 }
-#admin-account-form .admin-account-permissions .category div.inputs {
+.admin-account-permissions .category div.inputs {
   margin-left: 0;
 }
-#admin-account-form .admin-account-permissions .category > label {
+.admin-account-permissions .category > label {
   font-weight: 600;
 }
 

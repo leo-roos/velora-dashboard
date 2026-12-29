@@ -15,6 +15,9 @@
             <?php if(isset($value)) {
                 echo htmlspecialchars($value ?? "");
             } ?>
+            <?php if(isset($content)) {
+                echo $content ?? "";
+            } ?>
             <?php if(isset($progress)): ?>
                 <div class="text"><?= htmlspecialchars($progress) ?>%</div>
                 <div class="bar">

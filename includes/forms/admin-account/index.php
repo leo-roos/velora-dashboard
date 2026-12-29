@@ -2,11 +2,16 @@
 $defaultPermissions = [
     "players" => [
         "ban" => false,
-        "kick" => false
+        "kick" => false,
+        "communityService" => false,
+        "revive" => false,
+        "kill" => false,
+        "heal" => false,
+        "armour" => false,
     ]
 ];
 
-function getCheckBoxHTML($key, $value, $parent = null) {
+function formGetCheckBoxHTML($key, $value, $parent = null) {
     $parentPart = ($parent !== null) ? "-$parent" : '';
     $id = "admin-account-permissions{$parentPart}-{$key}";
     $label = ucfirst($key);
@@ -32,7 +37,7 @@ function getCheckBoxHTML($key, $value, $parent = null) {
         <label>Player Permissions</label>
         <?php foreach ($defaultPermissions as $key => $value) {
             if(gettype($value) != "array") {
-                echo getCheckBoxHTML($key, $value, null);
+                echo formGetCheckBoxHTML($key, $value, null);
             } else {
                 $id = "admin-account-permissions-{$key}";
                 echo "<div class=\"category\">
@@ -41,7 +46,7 @@ function getCheckBoxHTML($key, $value, $parent = null) {
                     <div class=\"inputs\">
                     ";
                 foreach ($value as $key2 => $value2) {
-                    echo getCheckBoxHTML($key2, $value2, $key);
+                    echo formGetCheckBoxHTML($key2, $value2, $key);
                 }
                 echo "</div>";
                 echo "</div>";

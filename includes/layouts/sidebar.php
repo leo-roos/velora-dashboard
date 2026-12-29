@@ -51,7 +51,6 @@ addDataUpdater(function() {
     if (oldAdminAccountData != JSON.stringify(adminAccountData)) {
         oldAdminAccountData = JSON.stringify(adminAccountData);
         loggedInNameEl.textContent = adminAccountData.account_name
-        console.log(loggedInNameEl.value)
     }
 })
 </script>
