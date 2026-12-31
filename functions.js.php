@@ -2,6 +2,13 @@
 $serverData = file_get_contents("http://localhost:5173/velora-dashboard/api/server/");
 $serverData = json_decode($serverData);
 
+$adminAccountData = null;
+foreach ($serverData->adminAccounts as $key => $value) {
+    if ($value->account_id == $_SESSION["account_id"]) {
+        $adminAccountData = $value;
+    }
+}
+
 if (isset($playerValue)) {
     foreach ($serverData->players as $key => $value) {
         if ($value->id == $playerValue) {
