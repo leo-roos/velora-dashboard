@@ -10,6 +10,7 @@ foreach ($serverData->adminAccounts as $key => $value) {
 }
 
 if (isset($playerValue)) {
+    $playerData = null;
     foreach ($serverData->players as $key => $value) {
         if ($value->id == $playerValue) {
             $playerData = $value;
@@ -17,6 +18,7 @@ if (isset($playerValue)) {
     }
 }
 if (isset($logValue)) {
+    $logData = null;
     foreach ($serverData->logs as $key => $value) {
         if ($value->action_id == $logValue) {
             $logData = $value;
@@ -27,22 +29,10 @@ if (isset($logValue)) {
 ?>
 
 <script>
-const _serverData = <?php echo var_export(json_encode($serverData)); ?>
-
-let serverData;
-let adminAccountData;
-let playerData;
-let logData;
-if (_serverData) {
-    serverData = JSON.parse(_serverData);
-    adminAccountData = serverData.adminAccounts.find((adminAccount) => adminAccount.account_id == <?= $_SESSION["account_id"] ?>)
-    <?php if(isset($playerData)): ?>
-        playerData = serverData.players.find((p) => p.id == <?= $playerData->id; ?>);
-    <?php endif; ?>
-    <?php if(isset($logData)): ?>
-        logData = serverData.logs.find((log) => log.action_id == <?= $logData->action_id; ?>);
-    <?php endif; ?>
-}
+let serverData = <?= json_encode($serverData) ?>;
+<?php if(isset($adminAccountData)) echo "let adminAccountData = " . json_encode($adminAccountData) . ";";?>
+<?php if(isset($playerData)) echo "let playerData = " . json_encode($playerData) . ";";?>
+<?php if(isset($logData)) echo "let logData = " . json_encode($logData) . ";";?>
 
 const dataUpdateFunctions = [];
 
