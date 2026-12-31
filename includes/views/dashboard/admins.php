@@ -61,7 +61,7 @@ function updateAccounts() {
 }
 
 addDataUpdater(function(oldData) {
-    if (JSON.stringify(serverData.adminAccounts) == JSON.stringify(oldData.adminAccounts)) {
+    if (JSON.stringify(serverData.adminAccounts) != JSON.stringify(oldData.adminAccounts)) {
         updateAccounts();
     }
 })
