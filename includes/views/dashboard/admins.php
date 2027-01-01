@@ -12,7 +12,7 @@ $fakeElements = array_map(
 );
 renderScrollCard([
     "id" => "admins-list",
-    "elements" => $fakeElements
+    "elements" => []
 ]);
 ?>
 

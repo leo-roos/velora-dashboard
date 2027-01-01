@@ -12,7 +12,7 @@ select, input {
     color: #fff;
 
     // &:not(:disabled):not([type=submit]) {
-    &:not(&:disabled) {
+    &:not(&.disabled):not(:disabled) {
         &:hover,
         &:focus-visible {
             outline: none;

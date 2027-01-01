@@ -11,10 +11,18 @@ foreach ($serverData->adminAccounts as $key => $value) {
 
 if (isset($playerValue)) {
     $playerData = null;
+    $playerAccountData = null;
     foreach ($serverData->players as $key => $value) {
         if ($value->id == $playerValue) {
             $playerData = $value;
         }
+    }
+    if (isset($playerData)) {
+        foreach ($serverData->adminAccounts as $key => $value) {
+            if ($value->player_id == $playerData->player_id) {
+                $playerAccountData = $value;
+            }
+        }  
     }
 }
 if (isset($logValue)) {
@@ -32,6 +40,7 @@ if (isset($logValue)) {
 let serverData = <?= json_encode($serverData) ?>;
 <?php if(isset($adminAccountData)) echo "let adminAccountData = " . json_encode($adminAccountData) . ";";?>
 <?php if(isset($playerData)) echo "let playerData = " . json_encode($playerData) . ";";?>
+<?php if(isset($playerAccountData)) echo "let playerAccountData = " . json_encode($playerAccountData) . ";";?>
 <?php if(isset($logData)) echo "let logData = " . json_encode($logData) . ";";?>
 
 const dataUpdateFunctions = [];

@@ -40,7 +40,6 @@ foreach (NAVIGATION as $item) {
         break;
     }
 }
-
 ?>
 
 <div id="container">
@@ -122,6 +121,11 @@ foreach (NAVIGATION as $item) {
                     <button class="filter">
                         Identifiers
                     </button>
+                    <?php if(isset($playerAccountData)): ?>
+                        <button class="filter">
+                            Account
+                        </button>
+                    <?php endif; ?>
                 </div>
 
                 <!-- <div class="title"></div> -->
@@ -134,8 +138,15 @@ foreach (NAVIGATION as $item) {
                         </div>
                         <div class="right">
                             <div class="player">
-                                <div class="name"><?php echo htmlspecialchars($playerData->name) ?></div>
-                                <div class="id">Player Id: <?php echo htmlspecialchars($playerData->id) ?></div>
+                                <div class="name">
+                                    <?php echo htmlspecialchars($playerData->name) ?>
+                                    <?php if(isset($playerAccountData)) {
+                                        echo "($playerAccountData->account_name)";
+                                    } ?>
+                                </div>
+                                <div class="id">
+                                    Player Id: <?php echo htmlspecialchars($playerData->id) ?>
+                                </div>
                             </div>
 
                             <div class="badges">
@@ -189,6 +200,10 @@ foreach (NAVIGATION as $item) {
                         "identifiers",
                     ];
 
+                    if(isset($playerAccountData)) {
+                        array_push($pages, "account");
+                    }
+
                     foreach ($pages as $key => $value) {
                         echo "<div class=\"page\" id=\"$value\">";
                         include_once "../includes/views/player/$value.php";
@@ -204,6 +219,10 @@ foreach (NAVIGATION as $item) {
 
 <script>
 let activeFilter = "overview";
+
+<?php if (isset($_GET["page"]) && $_GET["page"] == "account") {
+    echo "activeFilter = \"$_GET[page]\";";
+} ?>
 // let activeFilter = "identifiers";
 // let activeFilter = "inventory";
 const pageTitle = document.querySelector(".content.player .title");

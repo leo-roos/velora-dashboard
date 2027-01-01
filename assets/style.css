@@ -17,7 +17,7 @@ select, input {
   border-radius: 5px;
   color: #fff;
 }
-select:not(select:disabled, input:disabled):hover, select:not(select:disabled, input:disabled):focus-visible, input:not(select:disabled, input:disabled):hover, input:not(select:disabled, input:disabled):focus-visible {
+select:not(select.disabled, input.disabled):not(:disabled):hover, select:not(select.disabled, input.disabled):not(:disabled):focus-visible, input:not(select.disabled, input.disabled):not(:disabled):hover, input:not(select.disabled, input.disabled):not(:disabled):focus-visible {
   outline: none;
   background-color: var(--background-color);
 }
@@ -319,8 +319,30 @@ body {
   outline: none;
 }
 
-#admin-account-form {
+.player-account {
   overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.player-account label,
+.player-account input,
+.player-account select {
+  max-width: 100%;
+  max-height: 50px;
+  overflow: hidden;
+  transition: all 0.25s ease-in-out;
+}
+.player-account input[type=submit] {
+  margin-top: auto;
+}
+.player-account .hidden {
+  max-height: 0;
+  opacity: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-top: -5px;
+  pointer-events: none;
 }
 
 .admin-account-permissions {
