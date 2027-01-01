@@ -13,7 +13,7 @@ if (isset($playerValue)) {
     $playerData = null;
     $playerAccountData = null;
     foreach ($serverData->players as $key => $value) {
-        if ($value->id == $playerValue) {
+        if ($value->player_id == $playerValue) {
             $playerData = $value;
         }
     }
@@ -52,7 +52,10 @@ function addDataUpdater(func) {
 addDataUpdater(function() {
     adminAccountData = serverData.adminAccounts.find((adminAccount) => adminAccount.account_id == <?= $_SESSION["account_id"] ?>)
     <?php if(isset($playerData)): ?>
-        playerData = serverData.players.find((p) => p.id == <?= $playerData->id; ?>);
+        playerData = serverData.players.find((p) => p.player_id == <?= $playerData->player_id; ?>);
+    <?php endif; ?>
+    <?php if(isset($playerAccountData)): ?>
+        playerAccountData = serverData.adminAccounts.find((admin) => admin.account_id == <?= $playerAccountData->account_id; ?>);
     <?php endif; ?>
     <?php if(isset($logData)): ?>
         logData = serverData.logs.find((log) => log.action_id == <?= $logData->action_id; ?>);

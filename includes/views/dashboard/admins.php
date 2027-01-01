@@ -46,7 +46,7 @@ function updateAccounts() {
         })
         .forEach((account) => {
         innerHTML += `
-            <a onclick="handleAccountClick(${account.account_id})" href="#" class="item">${account.account_name} (${account.account_id})</a>
+            <a href="./players/${account.account_id}" class="item">${account.account_name} (${account.account_id})</a>
         `;
     });
     if (innerHTML == "") {

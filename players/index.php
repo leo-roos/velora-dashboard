@@ -87,10 +87,10 @@ foreach (NAVIGATION as $item) {
                                 );
                             })
                             .forEach((player) => {
-                            innerHTML += `
-                                <a href="./${player.id}" class="item">${player.name} (${player.id})</a>
-                            `;
-                        });
+                                innerHTML += `
+                                    <a href="./${player.player_id}" class="item">${player.name} (${player.id})</a>
+                                `;
+                            });
                         if (innerHTML == "") {
                             innerHTML = `<div class="no-content">No players was found with the search: "${searchValue}"</div>`;
                         }

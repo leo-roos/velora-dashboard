@@ -39,7 +39,7 @@ function updatePlayers() {
         })
         .forEach((player) => {
         innerHTML += `
-            <a href="players/${player.id}" class="item">${player.name} (${player.id})</a>
+            <a href="players/${player.player_id}" class="item">${player.name} (${player.id})</a>
         `;
     });
     if (innerHTML == "") {
