@@ -121,6 +121,9 @@ foreach (NAVIGATION as $item) {
                     <button class="filter">
                         Identifiers
                     </button>
+                    <button class="filter">
+                        Logs
+                    </button>
                     <?php if(isset($playerAccountData)): ?>
                         <button class="filter">
                             Account
@@ -198,6 +201,7 @@ foreach (NAVIGATION as $item) {
                         "inventory",
                         "vehicles",
                         "identifiers",
+                        "logs",
                     ];
 
                     if(isset($playerAccountData)) {
@@ -220,13 +224,21 @@ foreach (NAVIGATION as $item) {
 <script>
 let activeFilter = "overview";
 
-<?php if (isset($_GET["page"]) && $_GET["page"] == "account") {
-    echo "activeFilter = \"$_GET[page]\";";
+<?php if (isset($_GET["page"])) {
+    $selectedPage = null;
+    foreach ($pages as $key => $value) {
+        if ($value == $_GET["page"]) {
+            $selectedPage = $value;
+        }
+    }
+    if (isset($selectedPage)) {
+        echo "activeFilter = \"$selectedPage\";";
+    }
 } ?>
 // let activeFilter = "identifiers";
 // let activeFilter = "inventory";
 const pageTitle = document.querySelector(".content.player .title");
-const filters = document.querySelectorAll(".content.player .filters .filter");
+const filters = document.querySelectorAll(".content.player .container > .filters .filter");
 const pages = document.querySelectorAll(".content.player .page");
 filters.forEach(filter => {
     filter.id = filter.textContent.trim().toLowerCase();

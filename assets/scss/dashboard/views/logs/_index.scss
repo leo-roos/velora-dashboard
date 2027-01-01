@@ -1,6 +1,6 @@
 @use "chosenLog";
 
-.dashboard .content.logbook {
+.page-container .page#logs, .dashboard .content.logbook {
     gap: 10px;
 
     & > .title {
