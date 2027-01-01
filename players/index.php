@@ -40,6 +40,23 @@ foreach (NAVIGATION as $item) {
         break;
     }
 }
+
+
+$pages = [];
+
+if ($playerData->online == true) {
+    $pages = [
+        "Overview" => "overview",
+        "Inventory" => "inventory",
+        "Vehicles" => "vehicles",
+        "Identifiers" => "identifiers"
+    ];
+}
+
+$pages["Logs"] = "logs";
+if(isset($playerAccountData)) {
+    $pages["Account"] = "account";
+}
 ?>
 
 <div id="container">
@@ -109,26 +126,11 @@ foreach (NAVIGATION as $item) {
             </div>
             <div class="container">
                 <div class="filters">
-                    <button class="filter">
-                        Overview
-                    </button>
-                    <button class="filter">
-                        Inventory
-                    </button>
-                    <button class="filter">
-                        Vehicles
-                    </button>
-                    <button class="filter">
-                        Identifiers
-                    </button>
-                    <button class="filter">
-                        Logs
-                    </button>
-                    <?php if(isset($playerAccountData)): ?>
+                    <?php foreach ($pages as $key => $value): ?>
                         <button class="filter">
-                            Account
+                            <?= $key ?>
                         </button>
-                    <?php endif; ?>
+                    <?php endforeach; ?>
                 </div>
 
                 <!-- <div class="title"></div> -->
@@ -155,6 +157,7 @@ foreach (NAVIGATION as $item) {
                             <div class="badges">
                                 <?php include "../includes/components/badges/admin.php"; ?>
                                 <?php include "../includes/components/badges/banned.php"; ?>
+                                <?php include "../includes/components/badges/connecting.php"; ?>
                                 <?php include "../includes/components/badges/community-service.php"; ?>
                                 <?php include "../includes/components/badges/vip.php"; ?>
                             </div>
@@ -183,31 +186,23 @@ foreach (NAVIGATION as $item) {
                                     }
                                 }
 
-                                addDataUpdater(function() {
+                                addDataUpdater(function(oldData) {
                                     const dateNow = new Date();
                                     const newBanData = serverData.bans.find((ban) => ban.player_id == playerData.player_id && ban.active == 1 && ban.banned_till > Math.floor(dateNow.getTime()/1000))
                                     if (JSON.stringify(newBanData) != JSON.stringify(banData)) {
                                         banData = newBanData;
                                         updateBanBadge();
                                     }
+                                    
+                                    const connectingBadgeEl = badgesEl.querySelector(".connecting");
+                                    connectingBadgeEl.textContent = `Player Connecting`;
+                                    connectingBadgeEl.classList.toggle("shown", playerData.connecting);
                                 })
                             </script>
                         </div>
                     </div>
 
                     <?php
-                    $pages = [
-                        "overview",
-                        "inventory",
-                        "vehicles",
-                        "identifiers",
-                        "logs",
-                    ];
-
-                    if(isset($playerAccountData)) {
-                        array_push($pages, "account");
-                    }
-
                     foreach ($pages as $key => $value) {
                         echo "<div class=\"page\" id=\"$value\">";
                         include_once "../includes/views/player/$value.php";
@@ -222,7 +217,7 @@ foreach (NAVIGATION as $item) {
 </div>
 
 <script>
-let activeFilter = "overview";
+let activeFilter = "<?= $pages[array_key_first($pages)]; ?>";
 
 <?php if (isset($_GET["page"])) {
     $selectedPage = null;
@@ -235,8 +230,6 @@ let activeFilter = "overview";
         echo "activeFilter = \"$selectedPage\";";
     }
 } ?>
-// let activeFilter = "identifiers";
-// let activeFilter = "inventory";
 const pageTitle = document.querySelector(".content.player .title");
 const filters = document.querySelectorAll(".content.player .container > .filters .filter");
 const pages = document.querySelectorAll(".content.player .page");
