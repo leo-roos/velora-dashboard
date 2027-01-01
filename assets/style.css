@@ -36,11 +36,11 @@ select.changes {
   border-color: var(--border-color-2);
 }
 
-input:not(input:disabled)[type=submit].changes, input:not(input:disabled).changes {
+input:not(:disabled)[type=submit].changes, input:not(:disabled).changes {
   border-color: var(--border-color-2);
   background-color: var(--border-color);
 }
-input:not(input:disabled)[type=submit].changes:hover, input:not(input:disabled)[type=submit].changes:focus-visible, input:not(input:disabled).changes:hover, input:not(input:disabled).changes:focus-visible {
+input:not(:disabled)[type=submit].changes:hover, input:not(:disabled)[type=submit].changes:focus-visible, input:not(:disabled).changes:hover, input:not(:disabled).changes:focus-visible {
   outline: none;
   background-color: var(--background-color);
 }
@@ -56,6 +56,60 @@ input {
 }
 input[type=number] {
   -moz-appearance: textfield;
+}
+input[type=submit] {
+  cursor: default;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  cursor: pointer;
+  background: transparent;
+  border-radius: 5px;
+  padding: 5px 10px;
+  border: 1px solid var(--border-color);
+  transition: background-color cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s, transform cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s, border cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
+}
+input[type=submit].no-border {
+  border-color: transparent;
+}
+input[type=submit].disabled {
+  cursor: not-allowed;
+  color: rgba(255, 255, 255, 0.5764705882);
+}
+input[type=submit] {
+  text-decoration: none;
+}
+input[type=submit]:hover:not(input[type=submit].disabled) {
+  border-color: var(--border-color-2);
+  background-color: var(--background-color);
+}
+input[type=submit]:hover:not(input[type=submit].disabled) i, input[type=submit]:hover:not(input[type=submit].disabled) .label {
+  color: #fff;
+}
+input[type=submit].changes {
+  cursor: pointer;
+  color: #fff;
+  border-color: var(--border-color-2);
+  background-color: var(--border-color);
+}
+input[type=submit].changes:hover, input[type=submit].changes:focus-visible {
+  outline: none;
+  background-color: var(--background-color);
+}
+input[type=submit] i {
+  flex-shrink: 0;
+}
+input[type=submit] .label {
+  font-weight: 500;
+  font-size: 17px;
+  width: -moz-fit-content;
+  width: fit-content;
+}
+input[type=submit] i, input[type=submit] .label {
+  color: rgba(255, 255, 255, 0.7294117647);
+  transition: color cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
 }
 
 .button {
