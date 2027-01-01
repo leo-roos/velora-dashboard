@@ -37,8 +37,20 @@
         </div>
         <div class="name">
             <?php
-                echo htmlspecialchars($_SESSION['discord_data']['global_name']);
+                // echo htmlspecialchars($_SESSION['discord_data']['global_name']);
+                echo htmlspecialchars($adminAccountData->account_name);
             ?>
         </div>
     </div>
 </div>
+
+<script type="module">
+const loggedInNameEl = document.querySelector(".sidebar .loggedin .name");
+let oldAdminAccountData;
+addDataUpdater(function() {
+    if (oldAdminAccountData != JSON.stringify(adminAccountData)) {
+        oldAdminAccountData = JSON.stringify(adminAccountData);
+        loggedInNameEl.textContent = adminAccountData.account_name
+    }
+})
+</script>

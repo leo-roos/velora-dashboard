@@ -9,7 +9,7 @@ if ($_SERVER['REQUEST_METHOD'] != 'POST') {
 
 $headers = getallheaders();
 $authorization = $headers["Authorization"] ?? '';
-$cacheFile = __DIR__ . "/../../../storage/cache/apidata.json";
+$cacheFile = __DIR__ . "/../../../storage/cache/serverData.json";
 
 if ($authorization != ("Bearer " . API_KEY)) {
     exit();
@@ -27,11 +27,12 @@ if (isset($payload)) {
     if (file_exists($cacheFile)) {
         $cacheData = file_get_contents($cacheFile);
         $cacheData = json_decode($cacheData, true);
-    }
-    if ((int) $data["version"] <= (int) $cacheData["version"]) {
-        http_response_code(200);
-        echo json_encode(["status" => "skipped", "message" => "Server is already up to date with this version."]);
-        exit();
+        
+        if ((int) $data["version"] <= (int) $cacheData["version"]) {
+            http_response_code(200);
+            echo json_encode(["status" => "skipped", "message" => "Server is already up to date with this version."]);
+            exit();
+        }
     }
 
     file_put_contents($cacheFile, json_encode($data, JSON_PRETTY_PRINT));

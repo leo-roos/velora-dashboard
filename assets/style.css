@@ -6,6 +6,10 @@
   --background-color-2: #ffffff31;
 }
 
+label:has(+ input:disabled) {
+  color: rgba(255, 255, 255, 0.631372549);
+}
+
 select, input {
   background: transparent;
   border: 1px solid var(--border-color);
@@ -13,9 +17,13 @@ select, input {
   border-radius: 5px;
   color: #fff;
 }
-select:hover, select:focus-visible, input:hover, input:focus-visible {
+select:not(select.disabled, input.disabled):not(:disabled):hover, select:not(select.disabled, input.disabled):not(:disabled):focus-visible, input:not(select.disabled, input.disabled):not(:disabled):hover, input:not(select.disabled, input.disabled):not(:disabled):focus-visible {
   outline: none;
   background-color: var(--background-color);
+}
+select:disabled, input:disabled {
+  color: rgba(255, 255, 255, 0.631372549);
+  border-color: var(--background-color);
 }
 select, input {
   transition: cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
@@ -28,11 +36,11 @@ select.changes {
   border-color: var(--border-color-2);
 }
 
-input[type=submit].changes, input.changes {
+input:not(:disabled)[type=submit].changes, input:not(:disabled).changes {
   border-color: var(--border-color-2);
   background-color: var(--border-color);
 }
-input[type=submit].changes:hover, input[type=submit].changes:focus-visible, input.changes:hover, input.changes:focus-visible {
+input:not(:disabled)[type=submit].changes:hover, input:not(:disabled)[type=submit].changes:focus-visible, input:not(:disabled).changes:hover, input:not(:disabled).changes:focus-visible {
   outline: none;
   background-color: var(--background-color);
 }
@@ -48,6 +56,60 @@ input {
 }
 input[type=number] {
   -moz-appearance: textfield;
+}
+input[type=submit] {
+  cursor: default;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;
+  color: #fff;
+  cursor: pointer;
+  background: transparent;
+  border-radius: 5px;
+  padding: 5px 10px;
+  border: 1px solid var(--border-color);
+  transition: background-color cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s, transform cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s, border cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
+}
+input[type=submit].no-border {
+  border-color: transparent;
+}
+input[type=submit].disabled {
+  cursor: not-allowed;
+  color: rgba(255, 255, 255, 0.5764705882);
+}
+input[type=submit] {
+  text-decoration: none;
+}
+input[type=submit]:hover:not(input[type=submit].disabled) {
+  border-color: var(--border-color-2);
+  background-color: var(--background-color);
+}
+input[type=submit]:hover:not(input[type=submit].disabled) i, input[type=submit]:hover:not(input[type=submit].disabled) .label {
+  color: #fff;
+}
+input[type=submit].changes {
+  cursor: pointer;
+  color: #fff;
+  border-color: var(--border-color-2);
+  background-color: var(--border-color);
+}
+input[type=submit].changes:hover, input[type=submit].changes:focus-visible {
+  outline: none;
+  background-color: var(--background-color);
+}
+input[type=submit] i {
+  flex-shrink: 0;
+}
+input[type=submit] .label {
+  font-weight: 500;
+  font-size: 17px;
+  width: -moz-fit-content;
+  width: fit-content;
+}
+input[type=submit] i, input[type=submit] .label {
+  color: rgba(255, 255, 255, 0.7294117647);
+  transition: color cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
 }
 
 .button {
@@ -223,6 +285,86 @@ body {
     opacity: 1;
   }
 }
+.dashboard .content.admins {
+  gap: 10px;
+  overflow-y: hidden;
+}
+.dashboard .content.admins .stat#admins-list {
+  width: 100%;
+  overflow-y: hidden;
+}
+.dashboard .content.admins .stat#admins-list .content {
+  max-height: -moz-fit-content;
+  max-height: fit-content;
+}
+.dashboard .content.admins .stat#admins-list .content .no-content {
+  padding: 10px;
+}
+
+.content.admins .search {
+  background: transparent;
+  color: #fff;
+  padding: 10px 15px;
+  box-sizing: content-box;
+  border: 1px solid var(--border-color);
+  border-radius: 5px;
+}
+.content.admins .search:focus {
+  border-color: rgba(255, 255, 255, 0.5843137255);
+}
+.content.admins .search {
+  transition: border-color cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
+}
+.content.admins .search:focus-visible {
+  outline: none;
+}
+
+.player-account {
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.player-account label,
+.player-account input,
+.player-account select {
+  max-width: 100%;
+  max-height: 50px;
+  overflow: hidden;
+  transition: all 0.25s ease-in-out;
+}
+.player-account input[type=submit] {
+  margin-top: auto;
+}
+.player-account .hidden {
+  max-height: 0;
+  opacity: 0;
+  padding-top: 0;
+  padding-bottom: 0;
+  margin-top: -5px;
+  pointer-events: none;
+}
+
+.admin-account-permissions {
+  margin-top: 5px;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+.admin-account-permissions > label {
+  font-size: 18px;
+  font-weight: 600;
+}
+.admin-account-permissions .category div {
+  margin-left: 20px;
+}
+.admin-account-permissions .category div.inputs {
+  margin-left: 0;
+}
+.admin-account-permissions .category > label {
+  font-weight: 600;
+}
+
 .dashboard .content.players {
   gap: 10px;
   overflow-y: hidden;
@@ -318,7 +460,7 @@ body {
   max-height: 100%;
   overflow-y: auto;
 }
-.dashboard .content.player .filters {
+.dashboard .content.player .container > .filters {
   display: flex;
   flex-direction: row;
   gap: 5px;
@@ -327,7 +469,7 @@ body {
   justify-content: center;
   border-radius: 5px;
 }
-.dashboard .content.player .filters .filter {
+.dashboard .content.player .container > .filters .filter {
   cursor: pointer;
   background-color: transparent;
   border-radius: 5px;
@@ -336,7 +478,7 @@ body {
   transition: background-color cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
   color: #fff;
 }
-.dashboard .content.player .filters .filter.active, .dashboard .content.player .filters .filter:hover {
+.dashboard .content.player .container > .filters .filter.active, .dashboard .content.player .container > .filters .filter:hover {
   background-color: var(--background-color);
 }
 .dashboard .content.player > .title {
@@ -466,7 +608,7 @@ body {
   width: calc(100% / 6);
 }
 
-.dashboard .content.player .action, .page-container .page#overview .action {
+.dashboard .content.player .page-container .page#overview .action {
   display: flex;
   flex-direction: row;
   align-items: center;
@@ -479,64 +621,64 @@ body {
   border: 1px solid var(--border-color);
   transition: background-color cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s, transform cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s, border cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
 }
-.dashboard .content.player .action.no-border, .page-container .page#overview .action.no-border {
+.dashboard .content.player .page-container .page#overview .action.no-border {
   border-color: transparent;
 }
-.dashboard .content.player .action.disabled, .page-container .page#overview .action.disabled {
+.dashboard .content.player .page-container .page#overview .action.disabled {
   cursor: not-allowed;
   color: rgba(255, 255, 255, 0.5764705882);
 }
-.dashboard .content.player .action, .page-container .page#overview .action {
+.dashboard .content.player .page-container .page#overview .action {
   text-decoration: none;
 }
-.dashboard .content.player .action:hover:not(.dashboard .content.player .action.disabled, .page-container .page#overview .action.disabled), .page-container .page#overview .action:hover:not(.dashboard .content.player .action.disabled, .page-container .page#overview .action.disabled) {
+.dashboard .content.player .page-container .page#overview .action:hover:not(.dashboard .content.player .page-container .page#overview .action.disabled) {
   border-color: var(--border-color-2);
   background-color: var(--background-color);
 }
-.dashboard .content.player .action:hover:not(.dashboard .content.player .action.disabled, .page-container .page#overview .action.disabled) i, .dashboard .content.player .action:hover:not(.dashboard .content.player .action.disabled, .page-container .page#overview .action.disabled) .label, .page-container .page#overview .action:hover:not(.dashboard .content.player .action.disabled, .page-container .page#overview .action.disabled) i, .page-container .page#overview .action:hover:not(.dashboard .content.player .action.disabled, .page-container .page#overview .action.disabled) .label {
+.dashboard .content.player .page-container .page#overview .action:hover:not(.dashboard .content.player .page-container .page#overview .action.disabled) i, .dashboard .content.player .page-container .page#overview .action:hover:not(.dashboard .content.player .page-container .page#overview .action.disabled) .label {
   color: #fff;
 }
-.dashboard .content.player .action.changes, .page-container .page#overview .action.changes {
+.dashboard .content.player .page-container .page#overview .action.changes {
   cursor: pointer;
   color: #fff;
   border-color: var(--border-color-2);
   background-color: var(--border-color);
 }
-.dashboard .content.player .action.changes:hover, .dashboard .content.player .action.changes:focus-visible, .page-container .page#overview .action.changes:hover, .page-container .page#overview .action.changes:focus-visible {
+.dashboard .content.player .page-container .page#overview .action.changes:hover, .dashboard .content.player .page-container .page#overview .action.changes:focus-visible {
   outline: none;
   background-color: var(--background-color);
 }
-.dashboard .content.player .action i, .page-container .page#overview .action i {
+.dashboard .content.player .page-container .page#overview .action i {
   flex-shrink: 0;
 }
-.dashboard .content.player .action .label, .page-container .page#overview .action .label {
+.dashboard .content.player .page-container .page#overview .action .label {
   font-weight: 500;
   font-size: 17px;
   width: -moz-fit-content;
   width: fit-content;
 }
-.dashboard .content.player .action i, .dashboard .content.player .action .label, .page-container .page#overview .action i, .page-container .page#overview .action .label {
+.dashboard .content.player .page-container .page#overview .action i, .dashboard .content.player .page-container .page#overview .action .label {
   color: rgba(255, 255, 255, 0.7294117647);
   transition: color cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
 }
-.dashboard .content.player .action, .page-container .page#overview .action {
+.dashboard .content.player .page-container .page#overview .action {
   justify-content: center;
 }
 
-.dashboard .content.player .title, .page-container .page#inventory .title {
+.dashboard .content.player .page-container .page#inventory .title {
   display: flex;
   flex-direction: row;
 }
-.dashboard .content.player .title .right, .page-container .page#inventory .title .right {
+.dashboard .content.player .page-container .page#inventory .title .right {
   margin-left: auto;
   display: flex;
   flex-direction: row;
   gap: 10px;
 }
-.dashboard .content.player .search-inventory-container, .page-container .page#inventory .search-inventory-container {
+.dashboard .content.player .page-container .page#inventory .search-inventory-container {
   display: flex;
 }
-.dashboard .content.player .search-inventory-container #search-inventory-input, .page-container .page#inventory .search-inventory-container #search-inventory-input {
+.dashboard .content.player .page-container .page#inventory .search-inventory-container #search-inventory-input {
   width: 100%;
   background: transparent;
   color: #fff;
@@ -545,52 +687,56 @@ body {
   border: 1px solid var(--border-color);
   border-radius: 5px;
 }
-.dashboard .content.player .search-inventory-container #search-inventory-input:focus, .page-container .page#inventory .search-inventory-container #search-inventory-input:focus {
+.dashboard .content.player .page-container .page#inventory .search-inventory-container #search-inventory-input:focus {
   border-color: rgba(255, 255, 255, 0.5843137255);
 }
-.dashboard .content.player .search-inventory-container #search-inventory-input, .page-container .page#inventory .search-inventory-container #search-inventory-input {
+.dashboard .content.player .page-container .page#inventory .search-inventory-container #search-inventory-input {
   transition: border-color cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
 }
-.dashboard .content.player .search-inventory-container #search-inventory-input:focus-visible, .page-container .page#inventory .search-inventory-container #search-inventory-input:focus-visible {
+.dashboard .content.player .page-container .page#inventory .search-inventory-container #search-inventory-input:focus-visible {
   outline: none;
 }
-.dashboard .content.player #no-content.hidden, .page-container .page#inventory #no-content.hidden {
+.dashboard .content.player .page-container .page#inventory #no-content.hidden {
   display: none;
 }
-.dashboard .content.player, .page-container .page#inventory {
+.dashboard .content.player .page-container .page#inventory {
   overflow-y: hidden;
 }
-.dashboard .content.player form#inventory-form, .page-container .page#inventory form#inventory-form {
+.dashboard .content.player .page-container .page#inventory form#inventory-form {
   display: flex;
   flex-direction: column;
   gap: 5px;
   overflow-y: scroll;
 }
-.dashboard .content.player form#inventory-form.hidden, .page-container .page#inventory form#inventory-form.hidden {
+.dashboard .content.player .page-container .page#inventory form#inventory-form.hidden {
   display: none;
 }
-.dashboard .content.player form#inventory-form .item, .page-container .page#inventory form#inventory-form .item {
+.dashboard .content.player .page-container .page#inventory form#inventory-form .item {
   display: flex;
   flex-direction: row;
   gap: 5px;
   align-items: center;
 }
-.dashboard .content.player form#inventory-form .item.hidden, .page-container .page#inventory form#inventory-form .item.hidden {
+.dashboard .content.player .page-container .page#inventory form#inventory-form .item.hidden {
   display: none;
 }
-.dashboard .content.player form#inventory-form .item label, .page-container .page#inventory form#inventory-form .item label {
+.dashboard .content.player .page-container .page#inventory form#inventory-form .item label {
   flex-grow: 1;
 }
-.dashboard .content.player form#inventory-form .item input, .page-container .page#inventory form#inventory-form .item input {
+.dashboard .content.player .page-container .page#inventory form#inventory-form .item input {
   margin-left: auto;
 }
-.dashboard .content.player form#inventory-form .item, .page-container .page#inventory form#inventory-form .item {
+.dashboard .content.player .page-container .page#inventory form#inventory-form .item {
   padding: 5px 10px;
   transition: background-color cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
   border-radius: 5px;
 }
-.dashboard .content.player form#inventory-form .item:hover, .page-container .page#inventory form#inventory-form .item:hover {
+.dashboard .content.player .page-container .page#inventory form#inventory-form .item:hover {
   background-color: var(--background-color);
+}
+
+.dashboard .content.player .page-container .page#logs .hero {
+  display: none;
 }
 
 .dashboard .content.log {
@@ -619,31 +765,31 @@ body {
   width: 100%;
 }
 
-.dashboard .content.logbook {
+.page-container .page#logs, .dashboard .content.logbook {
   gap: 10px;
 }
-.dashboard .content.logbook > .title {
+.page-container .page#logs > .title, .dashboard .content.logbook > .title {
   font-size: 18px;
   font-weight: 500;
 }
-.dashboard .content.logbook .filters {
+.page-container .page#logs .filters, .dashboard .content.logbook .filters {
   display: flex;
   flex-direction: row;
   gap: 10px;
 }
-.dashboard .content.logbook .filters .filter {
+.page-container .page#logs .filters .filter, .dashboard .content.logbook .filters .filter {
   display: flex;
   flex-direction: column;
   gap: 5px;
 }
-.dashboard .content.logbook .filters .filter label {
+.page-container .page#logs .filters .filter label, .dashboard .content.logbook .filters .filter label {
   font-size: 14px;
   font-weight: 400;
 }
-.dashboard .content.logbook {
+.page-container .page#logs, .dashboard .content.logbook {
   overflow-y: hidden;
 }
-.dashboard .content.logbook #logbook-container {
+.page-container .page#logs #logbook-container, .dashboard .content.logbook #logbook-container {
   border: 1px solid var(--border-color);
   width: 100%;
   border-radius: 5px;
@@ -658,26 +804,26 @@ body {
   position: relative;
   overflow-y: auto;
 }
-.dashboard .content.logbook #logbook-container .logbook-table {
+.page-container .page#logs #logbook-container .logbook-table, .dashboard .content.logbook #logbook-container .logbook-table {
   display: table;
   width: 100%;
 }
-.dashboard .content.logbook #logbook-container .logbook-table .cell.id {
+.page-container .page#logs #logbook-container .logbook-table .cell.id, .dashboard .content.logbook #logbook-container .logbook-table .cell.id {
   min-width: 5%;
 }
-.dashboard .content.logbook #logbook-container .logbook-table .cell.action {
+.page-container .page#logs #logbook-container .logbook-table .cell.action, .dashboard .content.logbook #logbook-container .logbook-table .cell.action {
   min-width: 20%;
 }
-.dashboard .content.logbook #logbook-container .logbook-table .cell.staff {
+.page-container .page#logs #logbook-container .logbook-table .cell.staff, .dashboard .content.logbook #logbook-container .logbook-table .cell.staff {
   min-width: 25%;
 }
-.dashboard .content.logbook #logbook-container .logbook-table .cell.target {
+.page-container .page#logs #logbook-container .logbook-table .cell.target, .dashboard .content.logbook #logbook-container .logbook-table .cell.target {
   min-width: 25%;
 }
-.dashboard .content.logbook #logbook-container .logbook-table .cell.date {
+.page-container .page#logs #logbook-container .logbook-table .cell.date, .dashboard .content.logbook #logbook-container .logbook-table .cell.date {
   min-width: 25%;
 }
-.dashboard .content.logbook #logbook-container .logbook-table .item {
+.page-container .page#logs #logbook-container .logbook-table .item, .dashboard .content.logbook #logbook-container .logbook-table .item {
   display: table-row;
   cursor: pointer;
   padding: 10px;
@@ -685,45 +831,47 @@ body {
   border: 1px solid transparent;
   transition: background-color cubic-bezier(0.175, 0.885, 0.32, 1.275) 0.25s;
 }
-.dashboard .content.logbook #logbook-container .logbook-table .item:hover {
+.page-container .page#logs #logbook-container .logbook-table .item:hover, .dashboard .content.logbook #logbook-container .logbook-table .item:hover {
   border-color: var(--border-color);
   background-color: var(--background-color);
 }
-.dashboard .content.logbook #logbook-container .logbook-table .item:hover i,
+.page-container .page#logs #logbook-container .logbook-table .item:hover i,
+.page-container .page#logs #logbook-container .logbook-table .item:hover .label, .dashboard .content.logbook #logbook-container .logbook-table .item:hover i,
 .dashboard .content.logbook #logbook-container .logbook-table .item:hover .label {
   color: #fff;
 }
-.dashboard .content.logbook #logbook-container .logbook-table .item .cell {
+.page-container .page#logs #logbook-container .logbook-table .item .cell, .dashboard .content.logbook #logbook-container .logbook-table .item .cell {
   border-top: 1px solid transparent;
   border-bottom: 1px solid transparent;
   transition: background-color 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275), border-color 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
-.dashboard .content.logbook #logbook-container .logbook-table .item .cell:first-child {
+.page-container .page#logs #logbook-container .logbook-table .item .cell:first-child, .dashboard .content.logbook #logbook-container .logbook-table .item .cell:first-child {
   border-left: 1px solid transparent;
   border-top-left-radius: 5px;
   border-bottom-left-radius: 5px;
 }
-.dashboard .content.logbook #logbook-container .logbook-table .item .cell:last-child {
+.page-container .page#logs #logbook-container .logbook-table .item .cell:last-child, .dashboard .content.logbook #logbook-container .logbook-table .item .cell:last-child {
   border-right: 1px solid transparent;
   border-top-right-radius: 5px;
   border-bottom-right-radius: 5px;
 }
-.dashboard .content.logbook #logbook-container .logbook-table .item:hover .cell {
+.page-container .page#logs #logbook-container .logbook-table .item:hover .cell, .dashboard .content.logbook #logbook-container .logbook-table .item:hover .cell {
   border-color: var(--border-color);
   background-color: var(--background-color);
 }
-.dashboard .content.logbook #logbook-container .logbook-table .item:hover i,
+.page-container .page#logs #logbook-container .logbook-table .item:hover i,
+.page-container .page#logs #logbook-container .logbook-table .item:hover .label, .dashboard .content.logbook #logbook-container .logbook-table .item:hover i,
 .dashboard .content.logbook #logbook-container .logbook-table .item:hover .label {
   color: #fff;
 }
-.dashboard .content.logbook #logbook-container .logbook-table .row {
+.page-container .page#logs #logbook-container .logbook-table .row, .dashboard .content.logbook #logbook-container .logbook-table .row {
   display: table-row;
 }
-.dashboard .content.logbook #logbook-container .logbook-table .cell {
+.page-container .page#logs #logbook-container .logbook-table .cell, .dashboard .content.logbook #logbook-container .logbook-table .cell {
   display: table-cell;
   padding: 8px;
 }
-.dashboard .content.logbook #logbook-container .no-content {
+.page-container .page#logs #logbook-container .no-content, .dashboard .content.logbook #logbook-container .no-content {
   padding: 10px;
 }
 
@@ -926,6 +1074,8 @@ body {
   display: flex;
   flex-direction: column;
   gap: 5px;
+  max-height: 90%;
+  overflow: hidden;
 }
 .modal-container .modal .close {
   position: absolute;
@@ -954,6 +1104,7 @@ body {
 }
 .modal-container .modal .modal-content {
   flex-grow: 1;
+  overflow-y: auto;
 }
 .modal-container .modal .modal-content .actions {
   display: flex;

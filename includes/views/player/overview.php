@@ -63,7 +63,7 @@
             $accountName = $value["name"];
             renderCard([
                 "id" => "account$value[name]",
-                "title" => $serverData->accounts->$accountName->label,
+                "title" => $serverData->moneyAccounts->$accountName->label,
                 "icon" => "fa-light fa-$value[icon]",
                 "inputs" => [
                     [
@@ -265,5 +265,3 @@
     <button class="action">example</button>
     <button class="action">example</button>
 </div>
-
-<?php require_once __DIR__ . "/../../forms/index.php"; ?>

@@ -1,5 +1,9 @@
 @use 'mixins' as mixins;
 
+label:has(+ input:disabled) {
+    color: #ffffffa1;
+}
+
 select, input {
     background: transparent;
     border: 1px solid var(--border-color);
@@ -7,10 +11,17 @@ select, input {
     border-radius: 5px;
     color: #fff;
 
-    &:hover,
-    &:focus-visible {
-        outline: none;
-        background-color: var(--background-color);
+    // &:not(:disabled):not([type=submit]) {
+    &:not(&.disabled):not(:disabled) {
+        &:hover,
+        &:focus-visible {
+            outline: none;
+            background-color: var(--background-color);
+        }
+    }
+    &:disabled {
+        color: #ffffffa1;
+        border-color: var(--background-color);
     }
 
     transition: cubic-bezier(0.175, 0.885, 0.32, 1.275) .25s;
@@ -25,14 +36,16 @@ select {
     }
 }
 input {
-    &[type=submit].changes, &.changes {
-        border-color: var(--border-color-2);
-        background-color: var(--border-color);
+    &:not(:disabled) {
+        &[type=submit].changes, &.changes {
+            border-color: var(--border-color-2);
+            background-color: var(--border-color);
 
-        &:hover,
-        &:focus-visible {
-            outline: none;
-            background-color: var(--background-color);
+            &:hover,
+            &:focus-visible {
+                outline: none;
+                background-color: var(--background-color);
+            }
         }
     }
 
@@ -46,6 +59,10 @@ input {
     /* Firefox */
     &[type=number] {
         -moz-appearance: textfield;
+    }
+    &[type=submit] {
+        cursor: default;
+        @include mixins.button;
     }
 }
 

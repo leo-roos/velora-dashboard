@@ -1,41 +1,34 @@
 <?php if (isset($logData->data->oldBanReason) && isset($logData->data->newBanReason)): ?>
 <div class="row column-1">
     <?php renderCard([
-                "id" => "old-ban-reason",
-                "title" => "Old Ban Reason",
-                "icon" => "fa-light fa-text",
-            ]) ?>
+        "title" => "Old Ban Reason",
+        "icon" => "fa-light fa-text",
+        "value" => $logData->data->oldBanReason,
+    ]) ?>
 </div>
 <div class="row column-1">
     <?php renderCard([
-                "id" => "new-ban-reason",
-                "title" => "New Ban Reason",
-                "icon" => "fa-light fa-text",
-            ]) ?>
+        "title" => "New Ban Reason",
+        "icon" => "fa-light fa-text",
+        "value" => $logData->data->newBanReason,
+    ]) ?>
 </div>
-
-<script type="module">
-const oldBanReasonValueEl = document.querySelector(".stat#old-ban-reason .value")
-const newBanReasonValueEl = document.querySelector(".stat#new-ban-reason .value")
-oldBanReasonValueEl.textContent = logData.data.oldBanReason
-newBanReasonValueEl.textContent = logData.data.newBanReason
-</script>
 <?php endif; ?>
 
 <?php if (isset($logData->data->oldBanDate) && isset($logData->data->newBanDate)): ?>
 <div class="row column-1">
     <?php renderCard([
-            "id" => "old-ban-expiry",
-            "title" => "Old Ban Expiry",
-            "icon" => "fa-light fa-calendar",
-        ]) ?>
+        "id" => "old-ban-expiry",
+        "title" => "Old Ban Expiry",
+        "icon" => "fa-light fa-calendar",
+    ]) ?>
 </div>
 <div class="row column-1">
     <?php renderCard([
-            "id" => "new-ban-expiry",
-            "title" => "New Ban Expiry",
-            "icon" => "fa-light fa-calendar",
-        ]) ?>
+        "id" => "new-ban-expiry",
+        "title" => "New Ban Expiry",
+        "icon" => "fa-light fa-calendar",
+    ]) ?>
 </div>
 
 <script type="module">

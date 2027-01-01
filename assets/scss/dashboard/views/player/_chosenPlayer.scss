@@ -36,27 +36,27 @@
         flex-grow: 1;
         max-height: 100%;
         overflow-y: auto;
-    }
 
-    .filters {
-        display: flex;
-        flex-direction: row;
-        gap: 5px;
-        border: 1px solid var(--border-color);
-        padding: 5px;
-        justify-content: center;
-        border-radius: 5px;
-
-        .filter {
-            cursor: pointer;
-            background-color: transparent;
-            border-radius: 5px;
-            padding: 5px 10px;
+        & > .filters {
+            display: flex;
+            flex-direction: row;
+            gap: 5px;
             border: 1px solid var(--border-color);
-            transition: background-color cubic-bezier(0.175, 0.885, 0.32, 1.275) .25s;
-            color: #fff;
-            &.active, &:hover {
-                background-color: var(--background-color);
+            padding: 5px;
+            justify-content: center;
+            border-radius: 5px;
+
+            .filter {
+                cursor: pointer;
+                background-color: transparent;
+                border-radius: 5px;
+                padding: 5px 10px;
+                border: 1px solid var(--border-color);
+                transition: background-color cubic-bezier(0.175, 0.885, 0.32, 1.275) .25s;
+                color: #fff;
+                &.active, &:hover {
+                    background-color: var(--background-color);
+                }
             }
         }
     }
@@ -188,7 +188,7 @@
     }
 }
 
-.dashboard .content.player, .page-container .page#overview {
+.dashboard .content.player .page-container .page#overview {
     .action {
         @include mixins.button;
         justify-content: center;
@@ -204,8 +204,7 @@
         // }
     }
 }
-
-.dashboard .content.player, .page-container .page#inventory {
+.dashboard .content.player .page-container .page#inventory {
     .title {
         display: flex;
         flex-direction: row;
@@ -280,5 +279,11 @@
                 background-color: var(--background-color);
             }
         }
+    }
+}
+
+.dashboard .content.player .page-container .page#logs {
+    .hero {
+        display: none;
     }
 }

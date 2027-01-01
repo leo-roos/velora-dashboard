@@ -26,7 +26,7 @@
     </div>
 </div>
 
-<input class="search" type="search" name="search" id="search" placeholder="Search" required autocomplete="off">
+<input class="search log-search" type="search" name="search" placeholder="Search" required autocomplete="off">
 
 <div id="logbook-container">
     <div class="logbook-table">
@@ -46,7 +46,7 @@
     </div>
 </div>
 
-<script>
+<script type="module">
 const logBookTable = document.querySelector("#logbook-container .logbook-table");
 let activeFilters = {
     "type": "all",
@@ -56,11 +56,11 @@ let activeFilters = {
         sort: defaultSortBy.sort
     }
 };
-const searchLogBookTable = document.querySelector("input.search");
+const searchLogBookTable = document.querySelector("input.log-search");
 const typeSelect = document.querySelector(".filters .filter #filter-type");
 const sortBySelect = document.querySelector(".filters .filter #filter-sort-by");
 searchLogBookTable.addEventListener("input", function(data) {
-    activeFilters.search = search.value;
+    activeFilters.search = searchLogBookTable.value;
     updateLogs();
 });
 
@@ -107,6 +107,17 @@ function updateLogs() {
                     return false;
                 }
             }
+            <?php if (isset($playerData)): ?>
+            if (playerData != null) {
+                const includesPlayer = (
+                    log.staff_id?.toString().includes(<?= $playerData->player_id ?>) ||
+                    log.target_id?.toString().includes(<?= $playerData->player_id ?>)
+                )
+                if (includesPlayer == false) {
+                    return false;
+                }
+            }
+            <?php endif; ?>
             return (
                 log.staff_name.toLowerCase().includes(search) ||
                 log.target_name?.toString().includes(search) ||
@@ -130,7 +141,7 @@ function updateLogs() {
             const actionDate = new Date(log.action_date * 1000);
 
             innerHTML += `
-                <a href="logs/${log.action_id}" class="row item">
+                <a href="<?= BASE_URL ?>/logs/${log.action_id}" class="row item">
                     <div class="cell id">${log.action_id}</div>
                     <div class="cell action">${typeFilters[log.type] || log.type}</div>
                     <div class="cell staff">${log.staff_name}</div>
